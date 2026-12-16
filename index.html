@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Betslip Screenshot Tracker</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #131a2a;
+      --panel-2: #1a2338;
+      --border: #26324d;
+      --text: #e6edf7;
+      --muted: #8ea0c2;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button.secondary { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+    button.success { background: var(--green); color: #052e16; }
+    button.danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.small { padding: 5px 10px; font-size: 0.78rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .card-header h2 { font-size: 1.05rem; font-weight: 700; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Dropzone & Scan Review */
+    .dropzone {
+      border: 2px dashed var(--border);
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .dropzone p { font-size: 0.94rem; font-weight: 600; margin-bottom: 4px; }
+    .dropzone span { font-size: 0.78rem; color: var(--muted); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .ocr-preview-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .ocr-preview-flex { display: flex; gap: 12px; align-items: center; }
+    .ocr-preview-flex img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .ocr-status { font-size: 0.84rem; color: var(--muted); }
+
+    .pending-review {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pending-meta { display: flex; gap: 8px; margin-bottom: 10px; }
+    .pending-leg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--panel-2);
+      padding: 9px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .pending-leg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    input, select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+    }
+
+    /* Live Games */
+    .games-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .game-mini {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .game-mini.finished {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+    .game-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .badge-live { color: var(--green); }
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin: 4px 0;
+    }
+
+    .spotlight-game {
+      background: linear-gradient(135deg, #162038, #111827);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .sb-team { flex: 1; }
+    .sb-team .abbr { font-size: 1.25rem; font-weight: 800; }
+    .sb-team .name { font-size: 0.78rem; color: var(--muted); }
+    .sb-score { font-size: 2rem; font-weight: 800; letter-spacing: 1px; }
+    .sb-clock {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .box-preview {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box-player {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Betslip Styling */
+    .slip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .slip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slip-title { font-weight: 700; font-size: 1rem; }
+    .slip-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .leg {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+    .leg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .leg-desc { font-weight: 600; font-size: 0.9rem; }
+    .leg-game { font-size: 0.75rem; color: var(--muted); }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-hit { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .st-win { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .st-trail { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .st-miss { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .st-pre { background: rgba(142, 160, 194, 0.18); color: var(--muted); }
+
+    .progress-wrap {
+      background: #0b0f19;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .progress-bar { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+    .progress-bar.hit { background: var(--green); }
+    .progress-bar.miss { background: var(--red); }
+
+    .leg-stat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .empty { color: var(--muted); font-size: 0.86rem; text-align: center; padding: 20px; }
+    details summary { cursor: pointer; font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Live Betslip & Game Tracker</h1>
+        <p>Supports Fanatics, FanDuel, DraftKings, BetMGM, PrizePicks & Caesars screenshots</p>
+      </div>
+      <div class="controls">
+        <div class="timer-pill">
+          <span class="pulse" id="pulseDot"></span>
+          <span id="countdownText">Next refresh: 5s</span>
+        </div>
+        <select id="refreshRateSelect" onchange="changeRefreshRate()" title="Auto-refresh speed">
+          <option value="5000">Every 5s (Fastest)</option>
+          <option value="10000">Every 10s</option>
+          <option value="15000">Every 15s</option>
+          <option value="30000">Every 30s</option>
+          <option value="60000">Every 60s</option>
+        </select>
+        <button onclick="manualRefresh()">Refresh Now</button>
+        <button class="secondary" id="pauseBtn" onclick="toggleAutoRefresh()">Pause Auto</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT COLUMN: ACTIVE LIVE GAMES (FINISHED GAMES AUTO-HIDE FROM HERE) -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Live & Upcoming Games</h2>
+            <span id="lastUpdated" style="font-size:0.78rem; color:var(--muted);">--</span>
+          </div>
+          <div id="activeGamesContainer">
+            <div class="empty">No active games tracked yet. Upload a betslip screenshot on the right to start tracking!</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Scoreboard Browser (Live First • Completed at Bottom)</h2>
+          </div>
+          <div class="tabs">
+            <div class="tab active" data-league="nba" onclick="switchLeague('nba')">NBA</div>
+            <div class="tab" data-league="nfl" onclick="switchLeague('nfl')">NFL</div>
+            <div class="tab" data-league="cfb" onclick="switchLeague('cfb')">CFB</div>
+            <div class="tab" data-league="demo" onclick="switchLeague('demo')">Simulated Live Demo</div>
+          </div>
+          <div id="scoreboardList" class="games-list">
+            <div class="empty">Loading games...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: UPLOAD SCREENSHOT & ACTIVE BETSLIPS -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Upload Betslip Screenshot</h2>
+            <span id="ocrEngineBadge" class="status-pill st-pre">Browser OCR Ready</span>
+          </div>
+
+          <div id="dropZone" class="dropzone" onclick="document.getElementById('slipImageInput').click()">
+            <p>Drop screenshot here, tap to choose photo, or press Ctrl+V</p>
+            <span>Works with Fanatics, FanDuel, DraftKings, BetMGM, PrizePicks & Caesars</span>
+            <input type="file" id="slipImageInput" accept="image/*" hidden onchange="handleImageFile(this.files[0])" />
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="autoTrackToggle" />
+            <span>Auto-track immediately after scan (skip review step)</span>
+          </label>
+
+          <div id="ocrPreviewBox" class="ocr-preview-box">
+            <div class="ocr-preview-flex">
+              <img id="slipPreviewImg" alt="Betslip preview" />
+              <div id="ocrStatus" class="ocr-status" style="flex:1;">Analyzing image...</div>
+            </div>
+
+            <div id="pendingSlipReview" class="pending-review">
+              <div class="pending-meta">
+                <input id="pendingSlipName" type="text" placeholder="Slip Name" style="flex:2;" />
+                <input id="pendingSlipWager" type="number" placeholder="$" style="flex:0.8;" />
+                <input id="pendingSlipOdds" type="text" placeholder="Odds" style="flex:1;" />
+              </div>
+              <div id="pendingLegsList"></div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="success" style="flex:1;" onclick="confirmPendingSlip()">Track This Betslip</button>
+                <button class="secondary" onclick="cancelPendingSlip()">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <details>
+            <summary>Optional: Add Free Gemini Vision Key (Recommended for Fanatics / SGP parlays)</summary>
+            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="geminiKeyInput" type="password" placeholder="Paste Google AI Studio key (AIza...)" style="flex:1;" onchange="saveGeminiKey()" />
+              <select id="geminiModelSelect" onchange="saveGeminiKey()">
+                <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              </select>
+            </div>
+            <p style="font-size:0.72rem; color:var(--muted); margin-top:5px;">
+              Get a free key at aistudio.google.com/apikey. Saved only inside your browser.
+            </p>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Betslips</h2>
+            <button class="small secondary" onclick="loadSampleBetslip()">+ Test Demo Slip</button>
+          </div>
+          <div id="betslipsContainer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. CONFIG & STATE
+    // ==========================================
+    const ESPN_ENDPOINTS = {
+      nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
+      nfl: "https://site.api.espn.com/apis/site/v2/sports/football/nfl",
+      cfb: "https://site.api.espn.com/apis/site/v2/sports/football/college-football"
+    };
+
+    let currentLeague = "nba";
+    let currentLeagueGames = [];
+    let scoreboardGames = {};
+    let gameSummaries = {};
+    let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
+    let pendingSlip = null;
+
+    let refreshIntervalMs = parseInt(localStorage.getItem("tracker_refresh_ms") || "5000", 10);
+    let nextRefreshAt = Date.now() + refreshIntervalMs;
+    let lastScoreboardFetchAt = 0;
+    let isAutoPaused = false;
+    let isRefreshing = false;
+    let demoTick = 0;
+
+    document.getElementById("refreshRateSelect").value = String(refreshIntervalMs);
+    document.getElementById("geminiKeyInput").value = localStorage.getItem("tracker_gemini_key") || "";
+    document.getElementById("geminiModelSelect").value = localStorage.getItem("tracker_gemini_model") || "gemini-3.8-flash";
+    updateOcrBadge();
+
+    function changeRefreshRate() {
+      refreshIntervalMs = parseInt(document.getElementById("refreshRateSelect").value, 10);
+      localStorage.setItem("tracker_refresh_ms", String(refreshIntervalMs));
+      nextRefreshAt = Date.now() + refreshIntervalMs;
+      updateCountdownLabel();
+    }
+
+    function saveGeminiKey() {
+      localStorage.setItem("tracker_gemini_key", document.getElementById("geminiKeyInput").value.trim());
+      localStorage.setItem("tracker_gemini_model", document.getElementById("geminiModelSelect").value);
+      updateOcrBadge();
+    }
+
+    function updateOcrBadge() {
+      const hasKey = !!localStorage.getItem("tracker_gemini_key");
+      const badge = document.getElementById("ocrEngineBadge");
+      badge.innerText = hasKey ? "Vision AI Active ⚡" : "Browser OCR Ready";
+      badge.className = `status-pill ${hasKey ? "st-hit" : "st-pre"}`;
+    }
+
+    // ==========================================
+    // 2. SCREENSHOT UPLOAD, PASTE & ANALYSIS
+    // ==========================================
+    const dropZone = document.getElementById("dropZone");
+    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+    });
+
+    document.addEventListener("paste", e => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          handleImageFile(item.getAsFile());
+          break;
+        }
+      }
+    });
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        document.getElementById("slipPreviewImg").src = dataUrl;
+        document.getElementById("ocrPreviewBox").style.display = "block";
+        document.getElementById("pendingSlipReview").style.display = "none";
+        document.getElementById("ocrStatus").innerText = "Scanning screenshot & loading NBA/NFL/CFB games...";
+
+        await Promise.all(["nba", "nfl", "cfb", "demo"].map(fetchLeagueScoreboard));
+
+        const apiKey = localStorage.getItem("tracker_gemini_key");
+        if (apiKey) {
+          await analyzeWithGeminiVision(dataUrl, apiKey);
+        } else {
+          await analyzeWithTesseractOCR(dataUrl);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function analyzeWithGeminiVision(dataUrl, apiKey) {
+      const model = localStorage.getItem("tracker_gemini_model") || "gemini-3.8-flash";
+      const base64Data = dataUrl.split(",")[1];
+      const mimeType = dataUrl.split(";")[0].split(":")[1];
+
+      const prompt = `Extract the sports betslip from this screenshot (including Fanatics Sportsbook, FanDuel, DraftKings, BetMGM, Caesars, or PrizePicks) into strict JSON matching this schema:
+{
+  "name": "short descriptive title including sportsbook if visible, e.g. Fanatics 3-Leg NBA SGP",
+  "wager": 25,
+  "odds": "+450",
+  "legs": [
+    {
+      "league": "nba" | "nfl" | "cfb",
+      "teamOrMatchup": "team name or abbreviation involved, e.g. BOS or Chiefs",
+      "type": "player_prop" | "moneyline" | "spread" | "total",
+      "team": "team abbreviation or name if moneyline or spread, else null",
+      "player": "Full Player Name if player_prop, else null",
+      "stat": "PTS" | "REB" | "AST" | "3PM" | "PRA" | "PASS_YDS" | "PASS_TD" | "RUSH_YDS" | "REC_YDS" | "REC" | "ANYTIME_TD" | null,
+      "direction": "over" | "under" | null,
+      "line": 24.5,
+      "description": "Human readable leg description"
+    }
+  ]
+}
+Important sportsbook rules:
+- Fanatics often shows 'Stake' (wager), 'To Pay'/'Est. Payout', 'Total Odds', 'Alt Points', 'Points + Rebounds + Assists' (PRA), 'To Score a Touchdown' / 'Anytime Touchdown Scorer', or 'Money Line'.
+- Convert milestone/alt lines like '10+ Points' or '20+ Alt Points' to direction:'over', line:9.5 or 19.5.
+- Convert 'To Score a Touchdown', 'Anytime TD', or '1+ TD' to stat:'ANYTIME_TD', direction:'over', line:0.5.
+- Ignore FanCash promotional text when picking the wager amount.`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+
+        if (!res.ok) throw new Error(`API HTTP ${res.status}`);
+        const json = await res.json();
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawText.replace(/```json|```/g, "").trim());
+        handleParsedSlip(parsed);
+      } catch (err) {
+        document.getElementById("ocrStatus").innerText = `Vision API failed (${err.message}). Switching to local browser OCR...`;
+        await analyzeWithTesseractOCR(dataUrl);
+      }
+    }
+
+    async function loadTesseractIfNeeded() {
+      if (window.Tesseract) return;
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    // Inverts dark-mode screenshots (e.g., Fanatics & DraftKings) so Tesseract reads white-on-black text cleanly
+    async function prepareImageForTesseract(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+
+          let totalLuma = 0;
+          let samples = 0;
+          for (let i = 0; i < d.length; i += 16) {
+            totalLuma += (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+            samples++;
+          }
+          if (samples > 0 && (totalLuma / samples) < 125) {
+            for (let i = 0; i < d.length; i += 4) {
+              d[i] = 255 - d[i];
+              d[i + 1] = 255 - d[i + 1];
+              d[i + 2] = 255 - d[i + 2];
+            }
+            ctx.putImageData(imgData, 0, 0);
+          }
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function analyzeWithTesseractOCR(dataUrl) {
+      try {
+        document.getElementById("ocrStatus").innerText = "Running local browser OCR...";
+        await loadTesseractIfNeeded();
+        const processedImg = await prepareImageForTesseract(dataUrl);
+        const { data: { text } } = await window.Tesseract.recognize(processedImg, "eng");
+
+        const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+        const stakeMatch = text.match(/(?:stake|wager|bet)\s*:?\s*\$(\d+(\.\d{1,2})?)/i) || text.match(/\$(\d+(\.\d{1,2})?)/);
+        const oddsMatch = text.match(/([+-]\d{3,4})/);
+        const isFanatics = /fanatics|fancash/i.test(text);
+
+        const extractedLegs = [];
+        const statLookup = [
+          { rx: /points?\s*\+\s*rebounds?\s*\+\s*assists?|pra/i, code: "PRA", league: "nba" },
+          { rx: /(?:alt\s+)?points?|pts/i, code: "PTS", league: "nba" },
+          { rx: /(?:alt\s+)?rebounds?|reb/i, code: "REB", league: "nba" },
+          { rx: /(?:alt\s+)?assists?|ast/i, code: "AST", league: "nba" },
+          { rx: /3-?pointers?|threes|3pm|3pt/i, code: "3PM", league: "nba" },
+          { rx: /passing\s*yards|pass\s*yds/i, code: "PASS_YDS", league: "nfl" },
+          { rx: /passing\s*tds?|pass\s*tds?/i, code: "PASS_TD", league: "nfl" },
+          { rx: /rushing\s*yards|rush\s*yds/i, code: "RUSH_YDS", league: "nfl" },
+          { rx: /receiving\s*yards|rec\s*yds/i, code: "REC_YDS", league: "nfl" },
+          { rx: /receptions/i, code: "REC", league: "nfl" },
+          { rx: /anytime\s*td|to\s*score\s*a\s*touchdown|touchdown\s*scorer/i, code: "ANYTIME_TD", league: "nfl" }
+        ];
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const propRx = /(over|under)\s+(\d+\.?\d*)\s*(.*)/i;
+          const plusRx = /(\d+)\+\s*(?:alt\s*)?(points?|rebounds?|assists?|yards|threes|receptions|touchdowns?)/i;
+          const spreadRx = /^([A-Za-z\s.]+)\s+([+-]\d+\.5|[+-]\d+)$/;
+          const mlRx = /^([A-Za-z\s.]+?)\s+(?:money\s*line|ml)\b/i;
+
+          if (propRx.test(line)) {
+            const m = line.match(propRx);
+            const dir = m[1].toLowerCase();
+            const num = parseFloat(m[2]);
+            const rest = m[3] || lines[i + 1] || "";
+            const statObj = statLookup.find(s => s.rx.test(line + " " + rest));
+            if (statObj) {
+              const possiblePlayer = (line.split(propRx)[0].replace(/[-•|]+$/, "").trim() || lines[i - 1] || "Player").replace(/[^a-zA-Z\s.'-]/g, "").trim();
+              extractedLegs.push({
+                league: statObj.league,
+                type: "player_prop",
+                player: possiblePlayer,
+                stat: statObj.code,
+                direction: dir,
+                line: num,
+                description: `${possiblePlayer} ${dir.toUpperCase()} ${num} ${statObj.code}`
+              });
+            } else if (/total|game/i.test(lines[i - 1] || "") || num > 35) {
+              extractedLegs.push({
+                league: "nba",
+                teamOrMatchup: lines[i - 1] || "",
+                type: "total",
+                direction: dir,
+                line: num,
+                description: `Game Total ${dir.toUpperCase()} ${num}`
+              });
+            }
+          } else if (plusRx.test(line)) {
+            const m = line.match(plusRx);
+            const num = parseInt(m[1], 10) - 0.5;
+            const statObj = statLookup.find(s => s.rx.test(m[2])) || { code: "PTS", league: "nba" };
+            const possiblePlayer = (line.split(plusRx)[0].trim() || lines[i - 1] || "Player").replace(/[^a-zA-Z\s.'-]/g, "").trim();
+            extractedLegs.push({
+              league: statObj.league,
+              type: "player_prop",
+              player: possiblePlayer,
+              stat: statObj.code,
+              direction: "over",
+              line: num,
+              description: `${possiblePlayer} OVER ${num} ${statObj.code}`
+            });
+          } else if (/anytime\s*td|to\s*score\s*a\s*touchdown|touchdown\s*scorer/i.test(line)) {
+            const possiblePlayer = (line.split(/to\s*score|anytime/i)[0].trim() || lines[i - 1] || "Player").replace(/[^a-zA-Z\s.'-]/g, "").trim();
+            extractedLegs.push({
+              league: "nfl",
+              type: "player_prop",
+              player: possiblePlayer,
+              stat: "ANYTIME_TD",
+              direction: "over",
+              line: 0.5,
+              description: `${possiblePlayer} Anytime TD`
+            });
+          } else if (mlRx.test(line) && !/parlay|sgp/i.test(line)) {
+            const team = line.match(mlRx)[1].trim();
+            extractedLegs.push({
+              league: "nba",
+              teamOrMatchup: team,
+              type: "moneyline",
+              team,
+              line: 0,
+              description: `${team} Moneyline`
+            });
+          } else if (spreadRx.test(line) && !/odds|payout|wager|stake|to pay/i.test(line)) {
+            const m = line.match(spreadRx);
+            const team = m[1].trim();
+            const val = parseFloat(m[2]);
+            if (Math.abs(val) <= 45) {
+              extractedLegs.push({
+                league: "nba",
+                teamOrMatchup: team,
+                type: "spread",
+                team,
+                line: val,
+                description: `${team} ${val > 0 ? "+" : ""}${val}`
+              });
+            }
+          }
+        }
+
+        handleParsedSlip({
+          name: isFanatics ? "Fanatics Betslip" : "Uploaded Screenshot Slip",
+          wager: stakeMatch ? parseFloat(stakeMatch[1]) : 25,
+          odds: oddsMatch ? oddsMatch[1] : "+300",
+          legs: extractedLegs
+        });
+      } catch (err) {
+        document.getElementById("ocrStatus").innerText = `OCR error: ${err.message}`;
+      }
+    }
+
+    function findMatchingGameKey(leg) {
+      const allGames = Object.values(scoreboardGames);
+      const hint = (leg.teamOrMatchup || leg.team || leg.description || "").toLowerCase();
+
+      const sorted = [...allGames].sort((a, b) => (a.league === leg.league ? -1 : 1));
+      for (const g of sorted) {
+        const checks = [g.away.abbr, g.away.name, g.home.abbr, g.home.name].map(s => s.toLowerCase());
+        if (checks.some(c => c.length >= 2 && hint.includes(c))) {
+          return { key: g.key, matched: true };
+        }
+      }
+
+      const fallback = sorted[0];
+      return { key: fallback ? fallback.key : "", matched: false };
+    }
+
+    function handleParsedSlip(parsed) {
+      let matchedCount = 0;
+      const mappedLegs = (parsed.legs || []).map(l => {
+        const match = findMatchingGameKey(l);
+        if (match.matched) matchedCount++;
+        return {
+          gameKey: match.key,
+          matched: match.matched,
+          type: l.type || "player_prop",
+          team: l.team || "",
+          player: l.player || "",
+          stat: l.stat || "PTS",
+          direction: l.direction || "over",
+          line: typeof l.line === "number" ? l.line : 0.5,
+          description: l.description || "Extracted Leg"
+        };
+      });
+
+      pendingSlip = {
+        name: parsed.name || "Uploaded Betslip",
+        wager: parsed.wager || 25,
+        odds: parsed.odds || "+300",
+        legs: mappedLegs
+      };
+
+      if (!mappedLegs.length) {
+        document.getElementById("ocrStatus").innerHTML = `<span style="color:var(--yellow)">Couldn't detect legs cleanly from this image.</span> Add your free Gemini Vision key below for best accuracy on Fanatics & SGP layouts.`;
+        document.getElementById("pendingSlipReview").style.display = "none";
+        return;
+      }
+
+      if (document.getElementById("autoTrackToggle").checked) {
+        confirmPendingSlip();
+        return;
+      }
+
+      document.getElementById("ocrStatus").innerHTML = `<strong style="color:var(--green)">Found ${mappedLegs.length} leg(s)</strong> • Matched ${matchedCount}/${mappedLegs.length} to live games.`;
+      renderPendingSlipReview();
+    }
+
+    function renderPendingSlipReview() {
+      if (!pendingSlip) return;
+      document.getElementById("pendingSlipReview").style.display = "block";
+      document.getElementById("pendingSlipName").value = pendingSlip.name;
+      document.getElementById("pendingSlipWager").value = pendingSlip.wager;
+      document.getElementById("pendingSlipOdds").value = pendingSlip.odds;
+
+      const gameOptions = Object.values(scoreboardGames).map(g =>
+        `<option value="${g.key}">[${g.league.toUpperCase()}] ${g.away.abbr} @ ${g.home.abbr} (${g.statusText})</option>`
+      ).join("");
+
+      document.getElementById("pendingLegsList").innerHTML = pendingSlip.legs.map((l, idx) => `
+        <div class="pending-leg-row">
+          <div class="pending-leg-top">
+            <strong>${l.description}</strong>
+            <button class="small danger" onclick="pendingSlip.legs.splice(${idx},1); renderPendingSlipReview();">Remove</button>
+          </div>
+          <select onchange="pendingSlip.legs[${idx}].gameKey = this.value">
+            ${gameOptions || '<option value="">No games available right now</option>'}
+          </select>
+        </div>
+      `).join("");
+
+      const selects = document.querySelectorAll("#pendingLegsList select");
+      pendingSlip.legs.forEach((l, i) => {
+        if (selects[i] && l.gameKey) selects[i].value = l.gameKey;
+      });
+    }
+
+    function confirmPendingSlip() {
+      if (!pendingSlip || !pendingSlip.legs.length) return;
+      const nameInput = document.getElementById("pendingSlipName").value.trim();
+      const wagerInput = parseFloat(document.getElementById("pendingSlipWager").value);
+      const oddsInput = document.getElementById("pendingSlipOdds").value.trim();
+
+      betslips.unshift({
+        id: Date.now(),
+        name: nameInput || pendingSlip.name,
+        wager: !isNaN(wagerInput) ? wagerInput : pendingSlip.wager,
+        odds: oddsInput || pendingSlip.odds,
+        legs: pendingSlip.legs
+      });
+
+      localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
+      cancelPendingSlip();
+      refreshAllTrackedData(true);
+    }
+
+    function cancelPendingSlip() {
+      pendingSlip = null;
+      document.getElementById("ocrPreviewBox").style.display = "none";
+      document.getElementById("pendingSlipReview").style.display = "none";
+      document.getElementById("slipImageInput").value = "";
+    }
+
+    // ==========================================
+    // 3. SIMULATED LIVE DEMO DATA
+    // ==========================================
+    function getSimulatedData() {
+      const q = Math.min(4, Math.floor(demoTick / 3) + 1);
+      const minsLeft = Math.max(0, 11 - (demoTick % 3) * 4);
+      const isFinal = demoTick >= 12;
+
+      return [
+        {
+          key: "demo:sim-nba-1",
+          league: "demo",
+          sport: "nba",
+          id: "sim-nba-1",
+          state: isFinal ? "post" : "in",
+          statusText: isFinal ? "Final" : `Q${q} ${minsLeft}:24`,
+          away: { abbr: "BOS", name: "Celtics", score: 24 + demoTick * 8 },
+          home: { abbr: "LAL", name: "Lakers", score: 22 + demoTick * 8 + (demoTick % 2 === 0 ? 3 : -1) },
+          players: {
+            "jayson tatum": { name: "Jayson Tatum", team: "BOS", PTS: 6 + demoTick * 3, REB: 2 + demoTick, AST: 1 + Math.floor(demoTick * 0.7), "3PM": Math.floor(demoTick * 0.6) },
+            "lebron james": { name: "LeBron James", team: "LAL", PTS: 5 + demoTick * 2.5, REB: 2 + Math.floor(demoTick * 0.8), AST: 2 + demoTick, "3PM": Math.floor(demoTick * 0.4) }
+          }
+        },
+        {
+          key: "demo:sim-nfl-1",
+          league: "demo",
+          sport: "nfl",
+          id: "sim-nfl-1",
+          state: isFinal ? "post" : "in",
+          statusText: isFinal ? "Final" : `Q${q} ${minsLeft}:05`,
+          away: { abbr: "KC", name: "Chiefs", score: 7 + Math.floor(demoTick * 2.5) },
+          home: { abbr: "BUF", name: "Bills", score: 7 + Math.floor(demoTick * 2.2) },
+          players: {
+            "patrick mahomes": { name: "Patrick Mahomes", team: "KC", PASS_YDS: 65 + demoTick * 24, PASS_TD: Math.floor(demoTick / 3), RUSH_YDS: 5 + demoTick * 2, ANYTIME_TD: 0 },
+            "josh allen": { name: "Josh Allen", team: "BUF", PASS_YDS: 58 + demoTick * 22, PASS_TD: Math.floor(demoTick / 4), RUSH_YDS: 12 + demoTick * 4, ANYTIME_TD: demoTick >= 4 ? 1 : 0 }
+          }
+        }
+      ];
+    }
+
+    // ==========================================
+    // 4. ESPN API FETCHING & PARSING
+    // ==========================================
+    async function fetchLeagueScoreboard(league) {
+      if (league === "demo") {
+        const sims = getSimulatedData();
+        sims.forEach(g => { scoreboardGames[g.key] = g; gameSummaries[g.key] = g; });
+        return sims;
+      }
+
+      try {
+        const res = await fetch(`${ESPN_ENDPOINTS[league]}/scoreboard`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        return (data.events || []).map(ev => {
+          const comp = ev.competitions[0];
+          const awayComp = comp.competitors.find(c => c.homeAway === "away") || comp.competitors[1];
+          const homeComp = comp.competitors.find(c => c.homeAway === "home") || comp.competitors[0];
+          const st = comp.status?.type || {};
+
+          const parsed = {
+            key: `${league}:${ev.id}`,
+            league,
+            sport: league,
+            id: ev.id,
+            state: st.state || "pre",
+            statusText: st.shortDetail || st.description || "Scheduled",
+            away: { abbr: awayComp.team.abbreviation, name: awayComp.team.shortDisplayName || awayComp.team.displayName, score: parseInt(awayComp.score || "0", 10) },
+            home: { abbr: homeComp.team.abbreviation, name: homeComp.team.shortDisplayName || homeComp.team.displayName, score: parseInt(homeComp.score || "0", 10) }
+          };
+          scoreboardGames[parsed.key] = parsed;
+          return parsed;
+        });
+      } catch (err) {
+        return [];
+      }
+    }
+
+    async function fetchGameSummary(league, eventId) {
+      const key = `${league}:${eventId}`;
+      if (league === "demo") {
+        getSimulatedData().forEach(g => { scoreboardGames[g.key] = g; gameSummaries[g.key] = g; });
+        return gameSummaries[key];
+      }
+
+      try {
+        const res = await fetch(`${ESPN_ENDPOINTS[league]}/summary?event=${eventId}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const baseGame = scoreboardGames[key] || { key, league, id: eventId };
+        const comp = data.header?.competitions?.[0];
+        if (comp) {
+          const awayComp = comp.competitors.find(c => c.homeAway === "away");
+          const homeComp = comp.competitors.find(c => c.homeAway === "home");
+          baseGame.state = comp.status?.type?.state || baseGame.state;
+          baseGame.statusText = comp.status?.type?.shortDetail || baseGame.statusText;
+          if (awayComp) baseGame.away.score = parseInt(awayComp.score || "0", 10);
+          if (homeComp) baseGame.home.score = parseInt(homeComp.score || "0", 10);
+        }
+
+        const playersMap = {};
+        (data.boxscore?.players || []).forEach(teamBlock => {
+          const teamAbbr = teamBlock.team?.abbreviation || "";
+          (teamBlock.statistics || []).forEach(statCat => {
+            const catName = (statCat.name || "").toLowerCase();
+            const labels = statCat.labels || statCat.keys || [];
+
+            (statCat.athletes || []).forEach(athRow => {
+              const name = athRow.athlete?.displayName || "";
+              if (!name) return;
+              const norm = name.toLowerCase();
+              if (!playersMap[norm]) {
+                playersMap[norm] = { name, team: teamAbbr, PTS: 0, REB: 0, AST: 0, "3PM": 0, PASS_YDS: 0, PASS_TD: 0, RUSH_YDS: 0, REC_YDS: 0, REC: 0, ANYTIME_TD: 0 };
+              }
+              const p = playersMap[norm];
+              const vals = athRow.stats || [];
+
+              labels.forEach((lbl, idx) => {
+                const raw = vals[idx];
+                if (raw === undefined || raw === "--") return;
+                const cleanLabel = lbl.toUpperCase();
+
+                if (league === "nba") {
+                  if (cleanLabel === "PTS") p.PTS = parseFloat(raw) || 0;
+                  if (cleanLabel === "REB") p.REB = parseFloat(raw) || 0;
+                  if (cleanLabel === "AST") p.AST = parseFloat(raw) || 0;
+                  if (cleanLabel === "3PT") p["3PM"] = parseFloat(String(raw).split("-")[0]) || 0;
+                } else {
+                  if (catName === "passing") {
+                    if (cleanLabel === "YDS") p.PASS_YDS = parseFloat(raw) || 0;
+                    if (cleanLabel === "TD") p.PASS_TD = parseFloat(raw) || 0;
+                  }
+                  if (catName === "rushing") {
+                    if (cleanLabel === "YDS") p.RUSH_YDS = parseFloat(raw) || 0;
+                    if (cleanLabel === "TD") p.ANYTIME_TD += parseFloat(raw) || 0;
+                  }
+                  if (catName === "receiving") {
+                    if (cleanLabel === "YDS") p.REC_YDS = parseFloat(raw) || 0;
+                    if (cleanLabel === "REC") p.REC = parseFloat(raw) || 0;
+                    if (cleanLabel === "TD") p.ANYTIME_TD += parseFloat(raw) || 0;
+                  }
+                }
+              });
+            });
+          });
+        });
+
+        baseGame.players = playersMap;
+        scoreboardGames[key] = baseGame;
+        gameSummaries[key] = baseGame;
+        return baseGame;
+      } catch (err) {
+        return scoreboardGames[key];
+      }
+    }
+
+    // ==========================================
+    // 5. EVALUATION & RENDERING
+    // ==========================================
+    function resolveTeamSide(game, teamQuery) {
+      const q = (teamQuery || "").trim().toLowerCase();
+      if (!q) return null;
+      const isAway = game.away.abbr.toLowerCase() === q || game.away.name.toLowerCase().includes(q) || q.includes(game.away.abbr.toLowerCase());
+      const isHome = game.home.abbr.toLowerCase() === q || game.home.name.toLowerCase().includes(q) || q.includes(game.home.abbr.toLowerCase());
+      if (isAway && !isHome) return { picked: game.away, opp: game.home };
+      if (isHome && !isAway) return { picked: game.home, opp: game.away };
+      return null;
+    }
+
+    function findPlayerStats(game, queryName) {
+      if (!game || !game.players || !queryName) return null;
+      const q = queryName.trim().toLowerCase();
+      if (game.players[q]) return game.players[q];
+      const matchKey = Object.keys(game.players).find(k => k.includes(q) || q.includes(k.split(" ").pop()));
+      return matchKey ? game.players[matchKey] : null;
+    }
+
+    function evaluateLeg(leg) {
+      const game = gameSummaries[leg.gameKey] || scoreboardGames[leg.gameKey];
+      if (!game) return { label: "Loading...", css: "st-pre", pct: 0, detail: "Waiting for feed" };
+      if (game.state === "pre") return { label: "Pre-Game", css: "st-pre", pct: 0, detail: `Starts: ${game.statusText}` };
+
+      const isFinal = game.state === "post";
+      const away = game.away, home = game.home;
+
+      if (leg.type === "moneyline") {
+        const side = resolveTeamSide(game, leg.team);
+        if (!side) return { label: "Team Unmatched", css: "st-pre", pct: 0, detail: `Could not match "${leg.team}"` };
+        const winning = side.picked.score > side.opp.score;
+        if (isFinal) return { label: winning ? "HIT ✅" : "MISSED ❌", css: winning ? "st-hit" : "st-miss", pct: winning ? 100 : 0, detail: `Final: ${side.picked.abbr} ${side.picked.score} - ${side.opp.abbr} ${side.opp.score}` };
+        return { label: winning ? "Leading 🟢" : "Trailing 🟡", css: winning ? "st-win" : "st-trail", pct: winning ? 75 : 35, detail: `Live: ${side.picked.abbr} ${side.picked.score} - ${side.opp.abbr} ${side.opp.score}` };
+      }
+
+      if (leg.type === "spread") {
+        const side = resolveTeamSide(game, leg.team);
+        if (!side) return { label: "Team Unmatched", css: "st-pre", pct: 0, detail: `Could not match "${leg.team}"` };
+        const margin = (side.picked.score + leg.line) - side.opp.score;
+        const covering = margin > 0;
+        if (isFinal) return { label: covering ? "HIT ✅" : "MISSED ❌", css: covering ? "st-hit" : "st-miss", pct: covering ? 100 : 0, detail: `Spread margin: ${margin > 0 ? "+" : ""}${margin.toFixed(1)}` };
+        return { label: covering ? "Covering 🟢" : "Trailing 🟡", css: covering ? "st-win" : "st-trail", pct: covering ? 75 : 30, detail: `Live spread margin: ${margin > 0 ? "+" : ""}${margin.toFixed(1)}` };
+      }
+
+      if (leg.type === "total") {
+        const totalPts = away.score + home.score;
+        const pct = Math.min(100, Math.round((totalPts / Math.max(1, leg.line)) * 100));
+        const isOver = leg.direction === "over";
+        if (isFinal || (isOver && totalPts > leg.line)) {
+          const won = isOver ? totalPts > leg.line : totalPts < leg.line;
+          return { label: won ? "CASHED ✅" : "MISSED ❌", css: won ? "st-hit" : "st-miss", pct: won ? 100 : pct, detail: `Combined: ${totalPts} / ${leg.line}` };
+        }
+        return { label: `Live: ${totalPts}`, css: "st-win", pct, detail: `Combined Score: ${totalPts} vs ${leg.direction.toUpperCase()} ${leg.line}` };
+      }
+
+      const pStats = findPlayerStats(game, leg.player);
+      let current = 0;
+      if (pStats) current = leg.stat === "PRA" ? (pStats.PTS + pStats.REB + pStats.AST) : (pStats[leg.stat] || 0);
+      const pct = Math.min(100, Math.round((current / Math.max(0.5, leg.line)) * 100));
+      const isOver = leg.direction === "over";
+
+      if (isOver && current > leg.line) return { label: "CASHED ✅", css: "st-hit", pct: 100, detail: `${current} / ${leg.line} ${leg.stat}` };
+      if (!isOver && current > leg.line) return { label: "MISSED ❌", css: "st-miss", pct: 100, detail: `${current} / ${leg.line} ${leg.stat}` };
+      if (isFinal) {
+        const won = isOver ? current > leg.line : current < leg.line;
+        return { label: won ? "HIT ✅" : "MISSED ❌", css: won ? "st-hit" : "st-miss", pct, detail: `Final: ${current} / ${leg.line} ${leg.stat}` };
+      }
+      return { label: `${current} / ${leg.line}`, css: isOver ? "st-win" : "st-trail", pct, detail: `${pStats ? pStats.name : leg.player}: ${current} ${leg.stat} (${game.statusText})` };
+    }
+
+    // Sort games within each sport: Live ("in") -> Upcoming ("pre") -> Finished ("post")
+    function renderScoreboard(games) {
+      const list = document.getElementById("scoreboardList");
+      if (!games.length) {
+        list.innerHTML = `<div class="empty">No games found for ${currentLeague.toUpperCase()} right now.</div>`;
+        return;
+      }
+
+      const stateOrder = { in: 0, pre: 1, post: 2 };
+      const sortedGames = [...games].sort((a, b) => (stateOrder[a.state] ?? 1) - (stateOrder[b.state] ?? 1));
+
+      list.innerHTML = sortedGames.map(g => {
+        const isDone = g.state === "post";
+        const isLive = g.state === "in";
+        return `
+          <div class="game-mini ${isDone ? "finished" : ""}">
+            <div class="game-status">
+              <span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : (isDone ? "FINAL" : g.statusText)}</span>
+              <span>${isLive ? g.statusText : g.league.toUpperCase()}</span>
+            </div>
+            <div class="team-row"><span>${g.away.abbr} (${g.away.name})</span><span>${g.away.score}</span></div>
+            <div class="team-row"><span>${g.home.abbr} (${g.home.name})</span><span>${g.home.score}</span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Only show active/upcoming games in the live feed; hide finished ("post") games
+    function renderActiveGames() {
+      const container = document.getElementById("activeGamesContainer");
+      const allTrackedKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))];
+
+      if (!allTrackedKeys.length) {
+        container.innerHTML = `<div class="empty">No active games tracked yet. Upload a betslip screenshot on the right to start!</div>`;
+        return;
+      }
+
+      const liveOrUpcomingKeys = allTrackedKeys.filter(key => {
+        const g = gameSummaries[key] || scoreboardGames[key];
+        return !g || g.state !== "post";
+      });
+
+      if (!liveOrUpcomingKeys.length) {
+        container.innerHTML = `<div class="empty">All games on your tracked betslips have finished and moved out of the live feed. Check your betslips on the right for final results!</div>`;
+        return;
+      }
+
+      container.innerHTML = liveOrUpcomingKeys.map(key => {
+        const g = gameSummaries[key] || scoreboardGames[key];
+        if (!g) return "";
+        const topPlayers = Object.values(g.players || {})
+          .sort((a, b) => ((b.PTS || b.PASS_YDS || b.RUSH_YDS || 0) - (a.PTS || a.PASS_YDS || a.RUSH_YDS || 0)))
+          .slice(0, 4);
+
+        return `
+          <div class="spotlight-game">
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--muted);">
+              <span>${g.league.toUpperCase()} • ${g.state === "in" ? '<strong style="color:var(--green)">LIVE TRACKING</strong>' : "UPCOMING"}</span>
+              <span class="sb-clock">${g.statusText}</span>
+            </div>
+            <div class="scoreboard">
+              <div class="sb-team"><div class="abbr">${g.away.abbr}</div><div class="name">${g.away.name}</div></div>
+              <div class="sb-score">${g.away.score} - ${g.home.score}</div>
+              <div class="sb-team"><div class="abbr">${g.home.abbr}</div><div class="name">${g.home.name}</div></div>
+            </div>
+            ${topPlayers.length ? `
+              <div class="box-preview">
+                ${topPlayers.map(p => {
+                  const statStr = g.sport === "nba" || g.league === "nba"
+                    ? `${p.PTS}p / ${p.REB}r / ${p.AST}a`
+                    : `${p.PASS_YDS ? p.PASS_YDS + ' pass ' : ''}${p.RUSH_YDS ? p.RUSH_YDS + ' rush ' : ''}${p.REC_YDS ? p.REC_YDS + ' rec' : ''}`;
+                  return `<div class="box-player"><span>${p.name} (${p.team})</span><strong>${statStr}</strong></div>`;
+                }).join("")}
+              </div>
+            ` : `<div style="font-size:0.78rem; color:var(--muted); text-align:center;">Box score stats populate once game starts.</div>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBetslips() {
+      const container = document.getElementById("betslipsContainer");
+      if (!betslips.length) {
+        container.innerHTML = `<div class="empty">No active betslips yet. Upload a screenshot above to track your bet!</div>`;
+        return;
+      }
+
+      container.innerHTML = betslips.map((slip, sIdx) => {
+        const evals = slip.legs.map(l => ({ leg: l, res: evaluateLeg(l) }));
+        const hits = evals.filter(e => e.res.css === "st-hit").length;
+        const misses = evals.filter(e => e.res.css === "st-miss").length;
+        let slipStatus = `${hits}/${slip.legs.length} Legs Cashed`;
+        if (misses > 0) slipStatus = "Busted ❌";
+        else if (hits === slip.legs.length) slipStatus = "PARLAY CASHED! 💰";
+
+        return `
+          <div class="slip">
+            <div class="slip-top">
+              <div>
+                <div class="slip-title">${slip.name} <span style="color:var(--accent); font-size:0.85rem;">(${slip.odds})</span></div>
+                <div class="slip-meta">Wager: $${slip.wager} • Status: <strong>${slipStatus}</strong></div>
+              </div>
+              <button class="small danger" onclick="deleteSlip(${sIdx})">Delete</button>
+            </div>
+            ${evals.map(({ leg, res }) => {
+              const g = scoreboardGames[leg.gameKey];
+              return `
+                <div class="leg">
+                  <div class="leg-top">
+                    <div>
+                      <div class="leg-desc">${leg.description}</div>
+                      <div class="leg-game">${g ? `${g.away.abbr} @ ${g.home.abbr}` : leg.gameKey}</div>
+                    </div>
+                    <span class="status-pill ${res.css}">${res.label}</span>
+                  </div>
+                  <div class="progress-wrap"><div class="progress-bar ${res.css === 'st-hit' ? 'hit' : res.css === 'st-miss' ? 'miss' : ''}" style="width:${res.pct}%"></div></div>
+                  <div class="leg-stat-line"><span>${res.detail}</span><span>${res.pct}%</span></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteSlip(idx) {
+      betslips.splice(idx, 1);
+      localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
+      renderBetslips();
+      renderActiveGames();
+    }
+
+    function loadSampleBetslip() {
+      switchLeague("demo");
+      betslips.unshift({
+        id: Date.now(),
+        name: "Fanatics Demo Live Parlay",
+        wager: 50,
+        odds: "+520",
+        legs: [
+          { gameKey: "demo:sim-nba-1", type: "player_prop", player: "Jayson Tatum", stat: "PTS", direction: "over", line: 14.5, description: "Jayson Tatum OVER 14.5 PTS" },
+          { gameKey: "demo:sim-nba-1", type: "spread", team: "BOS", line: -3.5, description: "BOS -3.5" },
+          { gameKey: "demo:sim-nfl-1", type: "player_prop", player: "Patrick Mahomes", stat: "PASS_YDS", direction: "over", line: 125.5, description: "Patrick Mahomes OVER 125.5 PASS_YDS" },
+          { gameKey: "demo:sim-nfl-1", type: "player_prop", player: "Josh Allen", stat: "ANYTIME_TD", direction: "over", line: 0.5, description: "Josh Allen OVER 0.5 ANYTIME_TD" }
+        ]
+      });
+      localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
+      refreshAllTrackedData(true);
+    }
+
+    // ==========================================
+    // 6. FAST 5-SECOND REFRESH ENGINE
+    // ==========================================
+    async function refreshAllTrackedData(forceScoreboard = false) {
+      if (isRefreshing) return;
+      isRefreshing = true;
+
+      try {
+        if (forceScoreboard || betslips.length === 0 || Date.now() - lastScoreboardFetchAt >= 30000) {
+          currentLeagueGames = await fetchLeagueScoreboard(currentLeague);
+          lastScoreboardFetchAt = Date.now();
+        }
+
+        // Only poll tracked games that are NOT already finished ("post")
+        const trackedPairs = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))]
+          .filter(key => {
+            const existing = gameSummaries[key] || scoreboardGames[key];
+            return !existing || existing.state !== "post";
+          });
+
+        await Promise.all(trackedPairs.map(key => {
+          const [lg, id] = key.split(":");
+          return fetchGameSummary(lg, id);
+        }));
+
+        renderScoreboard(currentLeagueGames);
+        renderActiveGames();
+        renderBetslips();
+        document.getElementById("lastUpdated").innerText = `Updated: ${new Date().toLocaleTimeString()}`;
+      } finally {
+        isRefreshing = false;
+      }
+    }
+
+    function switchLeague(league) {
+      currentLeague = league;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.league === league));
+      refreshAllTrackedData(true);
+    }
+
+    function triggerRefresh(forceScoreboard = false) {
+      demoTick++;
+      nextRefreshAt = Date.now() + refreshIntervalMs;
+      refreshAllTrackedData(forceScoreboard);
+    }
+
+    function manualRefresh() { triggerRefresh(true); }
+
+    function toggleAutoRefresh() {
+      isAutoPaused = !isAutoPaused;
+      document.getElementById("pauseBtn").innerText = isAutoPaused ? "Resume Auto" : "Pause Auto";
+      document.getElementById("pulseDot").style.background = isAutoPaused ? "var(--yellow)" : "var(--green)";
+    }
+
+    function updateCountdownLabel() {
+      const secs = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
+      document.getElementById("countdownText").innerText = isAutoPaused ? "Paused" : `Next refresh: ${secs}s`;
+    }
+
+    setInterval(() => {
+      if (isAutoPaused) {
+        nextRefreshAt = Date.now() + refreshIntervalMs;
+        updateCountdownLabel();
+        return;
+      }
+      if (Date.now() >= nextRefreshAt) triggerRefresh(false);
+      updateCountdownLabel();
+    }, 500);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !isAutoPaused && Date.now() >= nextRefreshAt) triggerRefresh(true);
+    });
+
+    refreshAllTrackedData(true);
+  </script>
+</body>
+</html>
