@@ -123,7 +123,6 @@
     }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Dropzone & Scan Review */
     .dropzone {
       border: 2px dashed var(--border);
       background: var(--panel-2);
@@ -195,7 +194,6 @@
       font-size: 0.82rem;
     }
 
-    /* Live Games */
     .games-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -279,7 +277,6 @@
       justify-content: space-between;
     }
 
-    /* Betslip Styling */
     .slip {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -376,7 +373,7 @@
     </header>
 
     <div class="grid">
-      <!-- LEFT COLUMN: ACTIVE LIVE GAMES (FINISHED GAMES AUTO-HIDE FROM HERE) -->
+      <!-- LEFT COLUMN -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -404,7 +401,7 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: UPLOAD SCREENSHOT & ACTIVE BETSLIPS -->
+      <!-- RIGHT COLUMN -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -443,8 +440,8 @@
             </div>
           </div>
 
-          <details>
-            <summary>Optional: Add Free Gemini Vision Key (Recommended for Fanatics / SGP parlays)</summary>
+          <details id="manualKeySettings">
+            <summary>Optional: Add Personal Gemini Vision Key</summary>
             <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
               <input id="geminiKeyInput" type="password" placeholder="Paste Google AI Studio key (AIza...)" style="flex:1;" onchange="saveGeminiKey()" />
               <select id="geminiModelSelect" onchange="saveGeminiKey()">
@@ -474,6 +471,10 @@
     // ==========================================
     // 1. CONFIG & STATE
     // ==========================================
+    // REPLACE THE TEXT INSIDE THE QUOTES BELOW WITH YOUR CLOUDFLARE WORKER LINK (include https://):
+    // Example: const SHARED_AI_PROXY_URL = "https://betslip-ai.john123.workers.dev";
+    const SHARED_AI_PROXY_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+
     const ESPN_ENDPOINTS = {
       nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
       nfl: "https://site.api.espn.com/apis/site/v2/sports/football/nfl",
@@ -494,6 +495,15 @@
     let isRefreshing = false;
     let demoTick = 0;
 
+    function hasSharedProxy() {
+      return (
+        SHARED_AI_PROXY_URL &&
+        SHARED_AI_PROXY_URL.startsWith("https://") &&
+        !SHARED_AI_PROXY_URL.includes("PASTE_YOUR") &&
+        !SHARED_AI_PROXY_URL.includes("YOUR-SUBDOMAIN")
+      );
+    }
+
     document.getElementById("refreshRateSelect").value = String(refreshIntervalMs);
     document.getElementById("geminiKeyInput").value = localStorage.getItem("tracker_gemini_key") || "";
     document.getElementById("geminiModelSelect").value = localStorage.getItem("tracker_gemini_model") || "gemini-3.8-flash";
@@ -513,10 +523,14 @@
     }
 
     function updateOcrBadge() {
-      const hasKey = !!localStorage.getItem("tracker_gemini_key");
+      const proxyReady = hasSharedProxy();
+      const hasPersonalKey = !!localStorage.getItem("tracker_gemini_key");
       const badge = document.getElementById("ocrEngineBadge");
-      badge.innerText = hasKey ? "Vision AI Active ⚡" : "Browser OCR Ready";
-      badge.className = `status-pill ${hasKey ? "st-hit" : "st-pre"}`;
+      badge.innerText = (proxyReady || hasPersonalKey) ? "Vision AI Active ⚡" : "Browser OCR Ready";
+      badge.className = `status-pill ${(proxyReady || hasPersonalKey) ? "st-hit" : "st-pre"}`;
+      if (proxyReady) {
+        document.getElementById("manualKeySettings").style.display = "none";
+      }
     }
 
     // ==========================================
@@ -553,9 +567,10 @@
 
         await Promise.all(["nba", "nfl", "cfb", "demo"].map(fetchLeagueScoreboard));
 
+        const proxyReady = hasSharedProxy();
         const apiKey = localStorage.getItem("tracker_gemini_key");
-        if (apiKey) {
-          await analyzeWithGeminiVision(dataUrl, apiKey);
+        if (proxyReady || apiKey) {
+          await analyzeWithGeminiVision(dataUrl, apiKey, proxyReady);
         } else {
           await analyzeWithTesseractOCR(dataUrl);
         }
@@ -563,12 +578,21 @@
       reader.readAsDataURL(file);
     }
 
-    async function analyzeWithGeminiVision(dataUrl, apiKey) {
+    async function analyzeWithGeminiVision(dataUrl, apiKey, useProxy) {
       const model = localStorage.getItem("tracker_gemini_model") || "gemini-3.8-flash";
       const base64Data = dataUrl.split(",")[1];
       const mimeType = dataUrl.split(";")[0].split(":")[1];
 
-      const prompt = `Extract the sports betslip from this screenshot (including Fanatics Sportsbook, FanDuel, DraftKings, BetMGM, Caesars, or PrizePicks) into strict JSON matching this schema:
+      try {
+        let res;
+        if (useProxy) {
+          res = await fetch(SHARED_AI_PROXY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mimeType, base64Data })
+          });
+        } else {
+          const prompt = `Extract the sports betslip from this screenshot (including Fanatics Sportsbook, FanDuel, DraftKings, BetMGM, Caesars, or PrizePicks) into strict JSON matching this schema:
 {
   "name": "short descriptive title including sportsbook if visible, e.g. Fanatics 3-Leg NBA SGP",
   "wager": 25,
@@ -587,29 +611,22 @@
     }
   ]
 }
-Important sportsbook rules:
-- Fanatics often shows 'Stake' (wager), 'To Pay'/'Est. Payout', 'Total Odds', 'Alt Points', 'Points + Rebounds + Assists' (PRA), 'To Score a Touchdown' / 'Anytime Touchdown Scorer', or 'Money Line'.
-- Convert milestone/alt lines like '10+ Points' or '20+ Alt Points' to direction:'over', line:9.5 or 19.5.
-- Convert 'To Score a Touchdown', 'Anytime TD', or '1+ TD' to stat:'ANYTIME_TD', direction:'over', line:0.5.
-- Ignore FanCash promotional text when picking the wager amount.`;
+Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'To Score a Touchdown'/'Anytime TD' to stat:'ANYTIME_TD', direction:'over', line:0.5.`;
 
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: mimeType, data: base64Data } }
-              ]
-            }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
+          res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+        }
 
         if (!res.ok) throw new Error(`API HTTP ${res.status}`);
         const json = await res.json();
@@ -633,7 +650,6 @@ Important sportsbook rules:
       });
     }
 
-    // Inverts dark-mode screenshots (e.g., Fanatics & DraftKings) so Tesseract reads white-on-black text cleanly
     async function prepareImageForTesseract(dataUrl) {
       return new Promise(resolve => {
         const img = new Image();
@@ -833,7 +849,7 @@ Important sportsbook rules:
       };
 
       if (!mappedLegs.length) {
-        document.getElementById("ocrStatus").innerHTML = `<span style="color:var(--yellow)">Couldn't detect legs cleanly from this image.</span> Add your free Gemini Vision key below for best accuracy on Fanatics & SGP layouts.`;
+        document.getElementById("ocrStatus").innerHTML = `<span style="color:var(--yellow)">Couldn't detect legs cleanly from this image.</span> Try a clearer screenshot of your slip.`;
         document.getElementById("pendingSlipReview").style.display = "none";
         return;
       }
@@ -1132,7 +1148,6 @@ Important sportsbook rules:
       return { label: `${current} / ${leg.line}`, css: isOver ? "st-win" : "st-trail", pct, detail: `${pStats ? pStats.name : leg.player}: ${current} ${leg.stat} (${game.statusText})` };
     }
 
-    // Sort games within each sport: Live ("in") -> Upcoming ("pre") -> Finished ("post")
     function renderScoreboard(games) {
       const list = document.getElementById("scoreboardList");
       if (!games.length) {
@@ -1159,7 +1174,6 @@ Important sportsbook rules:
       }).join("");
     }
 
-    // Only show active/upcoming games in the live feed; hide finished ("post") games
     function renderActiveGames() {
       const container = document.getElementById("activeGamesContainer");
       const allTrackedKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))];
@@ -1295,7 +1309,6 @@ Important sportsbook rules:
           lastScoreboardFetchAt = Date.now();
         }
 
-        // Only poll tracked games that are NOT already finished ("post")
         const trackedPairs = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))]
           .filter(key => {
             const existing = gameSummaries[key] || scoreboardGames[key];
