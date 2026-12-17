@@ -1,3 +1,16 @@
+
+still not showing season totals for stats, just shows a -
+also when the favorites collapses, i want to just see team names, when it expands, show season stat leaders instead of the -, everything looks good right now
+2:06 PM
+Found why it was showing **`—`**: in ESPN's `byathlete` feed, `gamesPlayed` (`GP`) sits inside the **`general`** category instead of `offensive`/`defensive`, so `gp` was reading as `0` when calculating NBA season totals—and ESPN also paginates `byathlete` at 50–100 players per page.
+
+Here is the fixed **`index.html`**:
+* **Fixed Season Totals (Multi-Page + Cross-Category `GP` + Core API Backup):** Now reads `GP` across all categories, fetches multiple pages of ESPN's leaderboard so every NBA/NFL team is included, and falls back to ESPN's team leaders core API (converting `http://` refs to `https://` for GitHub Pages) for CFB/NFL coverage.
+* **Collapsed View Shows Team Names Only:** When collapsed, **Favorite Team Monitor** stays slim and displays **just your favorite team names** (`★ Team Name`). Clicking **`Expand`** opens the full square with the team's season stat leaders (hidden while live, returning once the game finishes).
+
+Click **Copy** at the top-right of the box below and replace **`index.html`** in GitHub:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,10 +155,10 @@
     .bet-highlight-row.bh-miss { border-left-color: var(--red); background: rgba(239,68,68,0.08); }
     .bet-highlight-row.bh-trail { border-left-color: var(--amber); background: rgba(245,158,11,0.07); }
 
-    /* FAVORITE TEAM SEASON TOTALS */
+    /* FAVORITE TEAM MONITOR */
     .fav-picker-box { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-top: 9px; gap: 8px; flex-wrap: wrap; align-items: center; }
     .fav-picker-box.open { display: flex; }
-    .fav-chips-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .fav-chips-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .fav-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid rgba(245,158,11,0.38); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #fbbf24; }
     .fav-chip button { background: transparent; color: var(--muted); border: none; padding: 0 2px; font-size: 0.8rem; }
     .fav-chip button:hover { color: #fca5a5; }
@@ -347,7 +360,7 @@
         <div id="scoreboardList" class="games-list"><div class="empty">Loading games...</div></div>
       </div>
 
-      <!-- 4. SHRUNK / EXPANDABLE FULL FAVORITE TEAM MONITOR -->
+      <!-- 4. COLLAPSED = TEAM NAMES ONLY | EXPANDED = FULL SQUARE + SEASON STAT LEADERS -->
       <div id="section-favs" class="card compact-empty">
         <div class="card-header">
           <h2>Favorite Team Monitor <span id="favGamesCountPill" class="status-pill st-pre">0</span></h2>
@@ -364,10 +377,8 @@
           <button class="small success" onclick="addFavoriteTeam()">Add Favorite</button>
           <button class="small secondary" onclick="toggleFavPicker()">Close</button>
         </div>
-        <div id="favBodyPanel" style="display:none;">
-          <div id="favSavedChips" class="fav-chips-row"></div>
-          <div id="favGamesContainer"></div>
-        </div>
+        <div id="favSavedChips" class="fav-chips-row" style="display:none;"></div>
+        <div id="favGamesContainer" style="display:none;"></div>
       </div>
     </section>
 
@@ -405,6 +416,11 @@
       nba: "basketball/nba",
       nfl: "football/nfl",
       cfb: "football/college-football"
+    };
+    const CORE_PATHS = {
+      nba: "basketball/leagues/nba",
+      nfl: "football/leagues/nfl",
+      cfb: "football/leagues/college-football"
     };
     const ESPN_ENDPOINTS = {
       nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
@@ -475,9 +491,7 @@
     let currentView = "tracker", currentLeague = "nba", scoreboardTab = "upcoming", currentLeagueGames = [];
     let scoreboardGames = {}, gameSummaries = {}, leagueFetchTimes = {};
     let yesterdayCache = {}, leagueTeamsCache = {}, upcomingScanCache = {};
-    let favSeasonStatsCache = {}; // { "nba:2": { ts, postGameId, leaders: [{label, val}] } }
-    let byAthleteCache = {}; // { nba: { ts, athletes: [] } }
-    let prevFavGameStates = {};
+    let favSeasonStatsCache = {}, byAthleteCache = {}, prevFavGameStates = {};
 
     let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
     let slipHistory = JSON.parse(localStorage.getItem("liveslip_history_v1") || "[]");
@@ -565,42 +579,21 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        // "Ka-" mechanical cash drawer click + short latch
-        const bufSize = Math.floor(ctx.sampleRate * 0.045);
-        const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
+        const ctx = new AudioCtx(), now = ctx.currentTime;
+        const bufSize = Math.floor(ctx.sampleRate * 0.045), noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate), data = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
-        const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuf;
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(1800, now);
-        filter.Q.setValueAtTime(2.5, now);
-        const clickGain = ctx.createGain();
-        clickGain.gain.setValueAtTime(0.28, now);
-        clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-        noise.connect(filter); filter.connect(clickGain); clickGain.connect(ctx.destination);
-        noise.start(now);
+        const noise = ctx.createBufferSource(); noise.buffer = noiseBuf;
+        const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(1800, now); filter.Q.setValueAtTime(2.5, now);
+        const clickGain = ctx.createGain(); clickGain.gain.setValueAtTime(0.28, now); clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        noise.connect(filter); filter.connect(clickGain); clickGain.connect(ctx.destination); noise.start(now);
 
-        // "-CHING!" shimmering metallic register bell harmonics
         const bellStart = now + 0.085;
-        [
-          { freq: 1174.66, dur: 0.42, vol: 0.14 },
-          { freq: 1567.98, dur: 0.52, vol: 0.16 },
-          { freq: 2349.32, dur: 0.62, vol: 0.12 },
-          { freq: 3135.96, dur: 0.55, vol: 0.08 }
-        ].forEach(p => {
+        [{ freq: 1174.66, dur: 0.42, vol: 0.14 }, { freq: 1567.98, dur: 0.52, vol: 0.16 }, { freq: 2349.32, dur: 0.62, vol: 0.12 }, { freq: 3135.96, dur: 0.55, vol: 0.08 }].forEach(p => {
           const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(p.freq, bellStart);
-          g.gain.setValueAtTime(0.001, bellStart);
-          g.gain.linearRampToValueAtTime(p.vol, bellStart + 0.008);
+          osc.type = "triangle"; osc.frequency.setValueAtTime(p.freq, bellStart);
+          g.gain.setValueAtTime(0.001, bellStart); g.gain.linearRampToValueAtTime(p.vol, bellStart + 0.008);
           g.gain.exponentialRampToValueAtTime(0.0008, bellStart + p.dur);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(bellStart); osc.stop(bellStart + p.dur + 0.02);
+          osc.connect(g); g.connect(ctx.destination); osc.start(bellStart); osc.stop(bellStart + p.dur + 0.02);
         });
       } catch (_) {}
     }
@@ -1176,7 +1169,7 @@
       }).join("");
     }
 
-    // FAVORITE TEAM SEASON TOTALS (FAVORITE TEAM ONLY, HIDDEN WHILE LIVE)
+    // FAVORITE TEAM SEASON TOTALS (MULTI-PAGE BYATHLETE + CROSS-CATEGORY GP + CORE API BACKUP)
     function collectStandingsEntries(node, map) {
       if (!node || typeof node !== "object") return;
       (node.standings?.entries || []).forEach(entry => {
@@ -1266,108 +1259,140 @@
       return fav.id || fav.abbr;
     }
 
-    function extractLeadersFromTeamStatsJson(data, league) {
-      const playerTotals = {};
-      const ensureP = (name) => {
-        if (!playerTotals[name]) playerTotals[name] = { name, PTS:0, REB:0, AST:0, STL:0, BLK:0, PASS_YDS:0, PASS_TD:0, RUSH_YDS:0, RUSH_TD:0, REC_YDS:0, REC_TD:0, TACKLES_TOT:0 };
-        return playerTotals[name];
-      };
+    function athleteBelongsToFav(athObj, fav, numericTeamId) {
+      const a = athObj?.athlete || {};
+      if (numericTeamId && /^\d+$/.test(String(numericTeamId)) && a.teamId && String(a.teamId) === String(numericTeamId)) return true;
+      const tShort = (a.teamShortName || "").toLowerCase();
+      const favAbbr = (fav.abbr || "").toLowerCase();
+      if (tShort && favAbbr) {
+        if (tShort === favAbbr) return true;
+        if ((TEAM_ALIASES[tShort] || tShort) === (TEAM_ALIASES[favAbbr] || favAbbr)) return true;
+      }
+      const tName = (a.teamName || "").toLowerCase();
+      const fName = (fav.name || "").toLowerCase();
+      if (tName && fName && (fName.includes(tName) || tName.includes(fName))) return true;
+      return false;
+    }
 
-      // Format A: results -> categories -> leaders/athletes
-      const results = Array.isArray(data.results) ? data.results : (data.results?.categories ? data.results.categories : []);
-      results.forEach(cat => {
-        const cName = String(cat.name || cat.displayName || "").toLowerCase();
-        const labels = cat.labels || [], names = cat.names || [];
-        (cat.athletes || cat.leaders || []).forEach(row => {
-          const nm = row.athlete?.displayName || row.athlete?.shortName || row.displayName;
-          if (!nm) return;
-          const p = ensureP(nm);
-          const vals = row.totals || row.stats || row.values || [];
-          const gpIdx = names.indexOf("gamesPlayed");
-          const gp = gpIdx !== -1 ? (parseFloat(vals[gpIdx]) || 0) : 0;
-          const count = Math.max(labels.length, names.length, vals.length);
-          for (let i = 0; i < count; i++) {
-            const val = parseFloat(String(vals[i] ?? "").replace(/,/g, "")) || 0;
-            const nKey = String(names[i] || "").toLowerCase();
-            const lKey = String(labels[i] || "").toUpperCase();
+    function parseByAthleteRecords(rootCategories, athletesList, league) {
+      const playerTotals = {};
+      const catMeta = {};
+      (rootCategories || []).forEach(c => { catMeta[c.name] = { labels: c.labels || [], names: c.names || [] }; });
+
+      (athletesList || []).forEach(ath => {
+        const nm = ath.athlete?.displayName || ath.athlete?.shortName;
+        if (!nm) return;
+        if (!playerTotals[nm]) {
+          playerTotals[nm] = { name: nm, PTS:0, REB:0, AST:0, STL:0, BLK:0, PASS_YDS:0, PASS_TD:0, RUSH_YDS:0, RUSH_TD:0, REC_YDS:0, REC_TD:0, TACKLES_TOT:0 };
+        }
+        const p = playerTotals[nm];
+
+        // 1) Grab Games Played across ALL categories on this athlete (because GP lives in "general" for NBA!)
+        let athGp = 0;
+        (ath.categories || []).forEach(ac => {
+          const meta = catMeta[ac.name] || { labels: ac.labels || [], names: ac.names || [] };
+          const vals = ac.totals || ac.values || ac.stats || [];
+          let gpIdx = meta.names.findIndex(n => String(n).toLowerCase() === "gamesplayed");
+          if (gpIdx === -1) gpIdx = meta.labels.findIndex(l => String(l).toUpperCase() === "GP");
+          if (gpIdx !== -1) athGp = Math.max(athGp, parseFloat(String(vals[gpIdx] ?? "").replace(/,/g, "")) || 0);
+        });
+
+        // 2) Extract stats across all categories
+        (ath.categories || []).forEach(ac => {
+          const meta = catMeta[ac.name] || { labels: ac.labels || [], names: ac.names || [] };
+          const vals = ac.totals || ac.values || ac.stats || [];
+          const cName = String(ac.name || "").toLowerCase();
+
+          vals.forEach((rawV, i) => {
+            const val = parseFloat(String(rawV ?? "").replace(/,/g, "")) || 0;
+            const nKey = String(meta.names[i] || "").toLowerCase();
+            const lKey = String(meta.labels[i] || "").toUpperCase();
+
             if (league === "nba") {
-              if (nKey === "points" || lKey === "PTS") p.PTS = Math.max(p.PTS, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
-              else if (nKey === "avgpoints" && gp && !p.PTS) p.PTS = Math.round(val * gp);
-              else if (nKey === "rebounds" || nKey === "totalrebounds" || lKey === "REB") p.REB = Math.max(p.REB, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
-              else if (nKey === "avgrebounds" && gp && !p.REB) p.REB = Math.round(val * gp);
-              else if (nKey === "assists" || lKey === "AST") p.AST = Math.max(p.AST, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
-              else if (nKey === "avgassists" && gp && !p.AST) p.AST = Math.round(val * gp);
-              else if (nKey === "steals" || lKey === "STL") p.STL = Math.max(p.STL, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
-              else if (nKey === "avgsteals" && gp && !p.STL) p.STL = Math.round(val * gp);
-              else if (nKey === "blocks" || lKey === "BLK") p.BLK = Math.max(p.BLK, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
-              else if (nKey === "avgblocks" && gp && !p.BLK) p.BLK = Math.round(val * gp);
+              if (nKey === "points" || (lKey === "PTS" && !nKey.startsWith("avg"))) p.PTS = Math.max(p.PTS, val);
+              else if ((nKey === "avgpoints" || (lKey === "PTS" && nKey.startsWith("avg"))) && athGp && !p.PTS) p.PTS = Math.round(val * athGp);
+              else if (nKey === "rebounds" || nKey === "totalrebounds" || (lKey === "REB" && !nKey.startsWith("avg"))) p.REB = Math.max(p.REB, val);
+              else if ((nKey === "avgrebounds" || nKey === "avgtotalrebounds" || (lKey === "REB" && nKey.startsWith("avg"))) && athGp && !p.REB) p.REB = Math.round(val * athGp);
+              else if (nKey === "assists" || (lKey === "AST" && !nKey.startsWith("avg"))) p.AST = Math.max(p.AST, val);
+              else if ((nKey === "avgassists" || (lKey === "AST" && nKey.startsWith("avg"))) && athGp && !p.AST) p.AST = Math.round(val * athGp);
+              else if (nKey === "steals" || (lKey === "STL" && !nKey.startsWith("avg"))) p.STL = Math.max(p.STL, val);
+              else if ((nKey === "avgsteals" || (lKey === "STL" && nKey.startsWith("avg"))) && athGp && !p.STL) p.STL = Math.round(val * athGp);
+              else if (nKey === "blocks" || (lKey === "BLK" && !nKey.startsWith("avg"))) p.BLK = Math.max(p.BLK, val);
+              else if ((nKey === "avgblocks" || (lKey === "BLK" && nKey.startsWith("avg"))) && athGp && !p.BLK) p.BLK = Math.round(val * athGp);
             } else {
-              if (cName.includes("passing")) {
-                if (nKey.includes("passingyards") || lKey === "YDS") p.PASS_YDS = Math.max(p.PASS_YDS, val);
-                if (nKey.includes("passingtouchdowns") || lKey === "TD") p.PASS_TD = Math.max(p.PASS_TD, val);
-              } else if (cName.includes("rushing")) {
-                if (nKey.includes("rushingyards") || lKey === "YDS") p.RUSH_YDS = Math.max(p.RUSH_YDS, val);
-                if (nKey.includes("rushingtouchdowns") || lKey === "TD") p.RUSH_TD = Math.max(p.RUSH_TD, val);
-              } else if (cName.includes("receiving")) {
-                if (nKey.includes("receivingyards") || lKey === "YDS") p.REC_YDS = Math.max(p.REC_YDS, val);
-                if (nKey.includes("receivingtouchdowns") || lKey === "TD") p.REC_TD = Math.max(p.REC_TD, val);
+              if (cName.includes("pass")) {
+                if (nKey.includes("yards") || lKey === "YDS") p.PASS_YDS = Math.max(p.PASS_YDS, val);
+                if (nKey.includes("touchdown") || lKey === "TD") p.PASS_TD = Math.max(p.PASS_TD, val);
+              } else if (cName.includes("rush")) {
+                if (nKey.includes("yards") || lKey === "YDS") p.RUSH_YDS = Math.max(p.RUSH_YDS, val);
+                if (nKey.includes("touchdown") || lKey === "TD") p.RUSH_TD = Math.max(p.RUSH_TD, val);
+              } else if (cName.includes("receiv")) {
+                if (nKey.includes("yards") || lKey === "YDS") p.REC_YDS = Math.max(p.REC_YDS, val);
+                if (nKey.includes("touchdown") || lKey === "TD") p.REC_TD = Math.max(p.REC_TD, val);
               } else if (cName.includes("defens")) {
                 if (nKey.includes("totaltackles") || lKey === "TOT") p.TACKLES_TOT = Math.max(p.TACKLES_TOT, val);
               }
             }
-          }
-        });
-      });
-
-      // Format B: byathlete / root categories + athletes array
-      const rootCats = Array.isArray(data.categories) ? data.categories : [];
-      if (rootCats.length && Array.isArray(data.athletes)) {
-        const catMeta = {};
-        rootCats.forEach(c => { catMeta[c.name] = { labels: c.labels || [], names: c.names || [] }; });
-        data.athletes.forEach(ath => {
-          const nm = ath.athlete?.displayName || ath.athlete?.shortName;
-          if (!nm) return;
-          const p = ensureP(nm);
-          (ath.categories || []).forEach(ac => {
-            const meta = catMeta[ac.name] || { labels: ac.labels || [], names: ac.names || [] };
-            const vals = ac.totals || ac.stats || [];
-            const gpIdx = meta.names.indexOf("gamesPlayed");
-            const gp = gpIdx !== -1 ? (parseFloat(vals[gpIdx]) || 0) : 0;
-            const cName = String(ac.name || "").toLowerCase();
-            vals.forEach((rawV, i) => {
-              const val = parseFloat(String(rawV ?? "").replace(/,/g, "")) || 0;
-              const nKey = String(meta.names[i] || "").toLowerCase();
-              const lKey = String(meta.labels[i] || "").toUpperCase();
-              if (league === "nba") {
-                if (nKey === "points" || lKey === "PTS") p.PTS = Math.max(p.PTS, val);
-                else if (nKey === "avgpoints" && gp && !p.PTS) p.PTS = Math.round(val * gp);
-                else if (nKey === "rebounds" || nKey === "totalrebounds" || lKey === "REB") p.REB = Math.max(p.REB, val);
-                else if (nKey === "avgrebounds" && gp && !p.REB) p.REB = Math.round(val * gp);
-                else if (nKey === "assists" || lKey === "AST") p.AST = Math.max(p.AST, val);
-                else if (nKey === "avgassists" && gp && !p.AST) p.AST = Math.round(val * gp);
-                else if (nKey === "steals" || lKey === "STL") p.STL = Math.max(p.STL, val);
-                else if (nKey === "avgsteals" && gp && !p.STL) p.STL = Math.round(val * gp);
-                else if (nKey === "blocks" || lKey === "BLK") p.BLK = Math.max(p.BLK, val);
-                else if (nKey === "avgblocks" && gp && !p.BLK) p.BLK = Math.round(val * gp);
-              } else {
-                if (cName.includes("pass")) {
-                  if (nKey.includes("yards") || lKey === "YDS") p.PASS_YDS = Math.max(p.PASS_YDS, val);
-                  if (nKey.includes("touchdown") || lKey === "TD") p.PASS_TD = Math.max(p.PASS_TD, val);
-                } else if (cName.includes("rush")) {
-                  if (nKey.includes("yards") || lKey === "YDS") p.RUSH_YDS = Math.max(p.RUSH_YDS, val);
-                  if (nKey.includes("touchdown") || lKey === "TD") p.RUSH_TD = Math.max(p.RUSH_TD, val);
-                } else if (cName.includes("receiv")) {
-                  if (nKey.includes("yards") || lKey === "YDS") p.REC_YDS = Math.max(p.REC_YDS, val);
-                  if (nKey.includes("touchdown") || lKey === "TD") p.REC_TD = Math.max(p.REC_TD, val);
-                } else if (cName.includes("defens")) {
-                  if (nKey.includes("totaltackles") || lKey === "TOT") p.TACKLES_TOT = Math.max(p.TACKLES_TOT, val);
-                }
-              }
-            });
           });
         });
-      }
+      });
       return Object.values(playerTotals);
+    }
+
+    async function fetchByAthleteDataset(sportPath, queryParams, cacheKey) {
+      const existing = byAthleteCache[cacheKey];
+      if (existing && (Date.now() - existing.ts < 300000)) return existing.data;
+
+      const base = `https://site.web.api.espn.com/apis/common/v3/sports/${sportPath}/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&limit=100${queryParams}`;
+      const res1 = await fetch(`${base}&page=1`);
+      if (!res1.ok) return null;
+      const d1 = await res1.json();
+      const totalPages = Math.min(6, d1.pagination?.pages || 1);
+      let allAthletes = [...(d1.athletes || [])];
+
+      if (totalPages > 1) {
+        const rest = await Promise.all(
+          Array.from({ length: totalPages - 1 }, (_, idx) => fetch(`${base}&page=${idx + 2}`).then(r => r.ok ? r.json() : null).catch(() => null))
+        );
+        rest.forEach(dj => { if (dj?.athletes) allAthletes.push(...dj.athletes); });
+      }
+      const combined = { categories: d1.categories || [], athletes: allAthletes };
+      byAthleteCache[cacheKey] = { ts: Date.now(), data: combined };
+      return combined;
+    }
+
+    async function fetchCoreTeamLeaders(fav, teamId) {
+      const yr = fav.league === "nba" ? (new Date().getMonth() >= 9 ? new Date().getFullYear() + 1 : new Date().getFullYear()) : new Date().getFullYear();
+      const corePath = CORE_PATHS[fav.league];
+      const outMap = {};
+      for (const seasonTry of [yr, yr - 1]) {
+        try {
+          const res = await fetch(`https://sports.core.api.espn.com/v2/sports/${corePath}/seasons/${seasonTry}/types/2/teams/${teamId}/leaders`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const cats = data.categories || [];
+          if (!cats.length) continue;
+
+          // Fetch top athlete names in parallel (ensure HTTPS for GitHub Pages)
+          const refs = new Set();
+          cats.forEach(c => { const ref = c.leaders?.[0]?.athlete?.$ref; if (ref) refs.add(ref.replace(/^http:\/\//i, "https://")); });
+          const nameMap = {};
+          await Promise.all([...refs].map(async u => {
+            try { const ar = await fetch(u); if (ar.ok) { const aj = await ar.json(); nameMap[u] = aj.shortName || aj.displayName || ""; } } catch (_) {}
+          }));
+
+          cats.forEach(c => {
+            const top = c.leaders?.[0]; if (!top) return;
+            const ref = (top.athlete?.$ref || "").replace(/^http:\/\//i, "https://");
+            const nm = nameMap[ref] || "";
+            const valStr = top.displayValue || String(top.value ?? "");
+            const cn = String(c.name || "").toLowerCase();
+            if (nm && valStr) outMap[cn] = `${nm} (${valStr})`;
+          });
+          if (Object.keys(outMap).length) break;
+        } catch (_) {}
+      }
+      return outMap;
     }
 
     function pickTopLeader(players, field) {
@@ -1384,67 +1409,34 @@
       return `${nm} (${best.toLocaleString()})`;
     }
 
-    function formatSeasonLeadersList(players, league, gameFallbackLeaders = []) {
-      const fields = league === "nba"
-        ? [["PTS","PTS"],["REB","REB"],["AST","AST"],["STL","STL"],["BLK","BLK"]]
-        : [["Pass Yds","PASS_YDS"],["Pass TD","PASS_TD"],["Rush Yds","RUSH_YDS"],["Rush TD","RUSH_TD"],["Rec Yds","REC_YDS"],["Rec TD","REC_TD"],["Tackles","TACKLES_TOT"]];
-
-      return fields.map(([label, field]) => {
-        let val = pickTopLeader(players, field);
-        if (!val && gameFallbackLeaders.length) {
-          const mapName = { PTS:"points", REB:"rebounds", AST:"assists", PASS_YDS:"passingYards", RUSH_YDS:"rushingYards", REC_YDS:"receivingYards" }[field];
-          const found = mapName && gameFallbackLeaders.find(l => l.name === mapName)?.leaders?.[0];
-          if (found) val = `${found.athlete?.shortName || found.athlete?.displayName || ""} (${found.displayValue})`;
-        }
-        return { label, val: val || "—" };
-      });
-    }
-
     async function fetchFavoriteTeamSeasonTotals(fav, currentPostGameId = "") {
       const cacheKey = `${fav.league}:${fav.abbr || fav.id}`;
       const existing = favSeasonStatsCache[cacheKey];
       const postChanged = currentPostGameId && existing?.postGameId !== currentPostGameId;
       if (existing && !postChanged && (Date.now() - existing.ts < 300000)) return;
 
+      if (!leagueTeamsCache[fav.league]) await loadTeamsForLeague(fav.league);
       const teamId = resolveNumericTeamId(fav);
       const sportPath = SPORT_PATHS[fav.league];
       let players = [];
 
-      // 1. Try team athlete season statistics (site.web.api.espn.com allows browser CORS)
-      try {
-        const res = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/athletes/statistics`);
-        if (res.ok) players = extractLeadersFromTeamStatsJson(await res.json(), fav.league);
-      } catch (_) {}
-
-      // 2. Fallback to common v3 byathlete filtered for this team (NBA & NFL)
-      if (!players.length && fav.league === "nba") {
+      if (fav.league === "nba") {
         try {
-          if (!byAthleteCache.nba || (Date.now() - byAthleteCache.nba.ts > 300000)) {
-            const res = await fetch(`https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=600&sort=offensive.avgPoints:desc`);
-            if (res.ok) byAthleteCache.nba = { ts: Date.now(), data: await res.json() };
-          }
-          const d = byAthleteCache.nba?.data;
+          const d = await fetchByAthleteDataset(sportPath, "&sort=offensive.avgPoints:desc", "nba");
           if (d?.athletes) {
-            const filtered = d.athletes.filter(a => String(a.athlete?.teamId) === String(teamId) || (a.athlete?.teamShortName || "").toLowerCase() === fav.abbr.toLowerCase());
-            players = extractLeadersFromTeamStatsJson({ categories: d.categories, athletes: filtered }, "nba");
+            const filtered = d.athletes.filter(a => athleteBelongsToFav(a, fav, teamId));
+            players = parseByAthleteRecords(d.categories, filtered, "nba");
           }
         } catch (_) {}
-      }
-
-      if (!players.length && (fav.league === "nfl" || fav.league === "cfb")) {
+      } else {
         const cats = ["offense:passing", "offense:rushing", "offense:receiving", "defense:defensive"];
         const mergedPlayers = {};
         await Promise.all(cats.map(async cat => {
           try {
-            const ck = `${fav.league}:${cat}`;
-            if (!byAthleteCache[ck] || (Date.now() - byAthleteCache[ck].ts > 300000)) {
-              const res = await fetch(`https://site.web.api.espn.com/apis/common/v3/sports/${sportPath}/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=500&category=${encodeURIComponent(cat)}`);
-              if (res.ok) byAthleteCache[ck] = { ts: Date.now(), data: await res.json() };
-            }
-            const d = byAthleteCache[ck]?.data;
+            const d = await fetchByAthleteDataset(sportPath, `&category=${encodeURIComponent(cat)}`, `${fav.league}:${cat}`);
             if (d?.athletes) {
-              const filtered = d.athletes.filter(a => String(a.athlete?.teamId) === String(teamId) || (a.athlete?.teamShortName || "").toLowerCase() === fav.abbr.toLowerCase());
-              extractLeadersFromTeamStatsJson({ categories: d.categories, athletes: filtered }, fav.league).forEach(p => {
+              const filtered = d.athletes.filter(a => athleteBelongsToFav(a, fav, teamId));
+              parseByAthleteRecords(d.categories, filtered, fav.league).forEach(p => {
                 mergedPlayers[p.name] = mergedPlayers[p.name]
                   ? Object.fromEntries(Object.entries(p).map(([k, v]) => [k, k === "name" ? v : Math.max(v, mergedPlayers[p.name][k] || 0)]))
                   : p;
@@ -1455,15 +1447,46 @@
         players = Object.values(mergedPlayers);
       }
 
+      const fields = fav.league === "nba"
+        ? [["PTS","PTS"],["REB","REB"],["AST","AST"],["STL","STL"],["BLK","BLK"]]
+        : [["Pass Yds","PASS_YDS"],["Pass TD","PASS_TD"],["Rush Yds","RUSH_YDS"],["Rush TD","RUSH_TD"],["Rec Yds","REC_YDS"],["Rec TD","REC_TD"],["Tackles","TACKLES_TOT"]];
+
+      let leadersList = fields.map(([label, field]) => ({ label, field, val: pickTopLeader(players, field) }));
+
+      // If any stats are still missing (common for CFB teams outside top-500 byathlete), try ESPN Core Team Leaders
+      if (leadersList.some(l => !l.val) && /^\d+$/.test(String(teamId))) {
+        const coreMap = await fetchCoreTeamLeaders(fav, teamId);
+        const coreLookup = {
+          PTS: ["pointspergame", "points"], REB: ["reboundspergame", "rebounds"], AST: ["assistspergame", "assists"],
+          STL: ["stealspergame", "steals"], BLK: ["blockspergame", "blocks"],
+          PASS_YDS: ["passingyards", "passingleader"], PASS_TD: ["passingtouchdowns"],
+          RUSH_YDS: ["rushingyards", "rushingleader"], RUSH_TD: ["rushingtouchdowns"],
+          REC_YDS: ["receivingyards", "receivingleader"], REC_TD: ["receivingtouchdowns"], TACKLES_TOT: ["totaltackles", "tackles"]
+        };
+        leadersList = leadersList.map(item => {
+          if (item.val) return item;
+          const tryKeys = coreLookup[item.field] || [];
+          const hitKey = tryKeys.find(k => coreMap[k]);
+          return { ...item, val: hitKey ? coreMap[hitKey] : null };
+        });
+      }
+
+      // Final fallback to pre-game scoreboard leaders if still missing
       const todayGame = getFavoriteGamesOnScoreboard().find(g => g.league === fav.league && (teamMatchesFav(g.away, fav) || teamMatchesFav(g.home, fav)));
-      const fallbackLeaders = todayGame && todayGame.state === "pre"
-        ? (teamMatchesFav(todayGame.away, fav) ? todayGame.away.leaders : todayGame.home.leaders)
+      const sbLeaders = (todayGame && todayGame.state === "pre")
+        ? (teamMatchesFav(todayGame.away, fav) ? todayGame.away.leaders : todayGame.home.leaders) || []
         : [];
+      leadersList = leadersList.map(item => {
+        if (item.val) return { label: item.label, val: item.val };
+        const mapName = { PTS:"points", REB:"rebounds", AST:"assists", PASS_YDS:"passingYards", RUSH_YDS:"rushingYards", REC_YDS:"receivingYards" }[item.field];
+        const found = mapName && sbLeaders.find(l => l.name === mapName)?.leaders?.[0];
+        return { label: item.label, val: found ? `${found.athlete?.shortName || found.athlete?.displayName || ""} (${found.displayValue})` : "—" };
+      });
 
       favSeasonStatsCache[cacheKey] = {
         ts: Date.now(),
         postGameId: currentPostGameId || existing?.postGameId || "",
-        leaders: formatSeasonLeadersList(players, fav.league, fallbackLeaders || [])
+        leaders: leadersList
       };
     }
 
@@ -1480,12 +1503,11 @@
     }
 
     function renderFavoriteMonitor() {
-      const card = document.getElementById("section-favs"), body = document.getElementById("favBodyPanel");
-      const chipsRow = document.getElementById("favSavedChips"), container = document.getElementById("favGamesContainer");
-      const pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
+      const card = document.getElementById("section-favs"), chipsRow = document.getElementById("favSavedChips");
+      const container = document.getElementById("favGamesContainer"), pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
 
       if (!favTeams.length) {
-        card.classList.add("compact-empty"); body.style.display = "none"; toggleBtn.style.display = "none";
+        card.classList.add("compact-empty"); chipsRow.style.display = "none"; container.style.display = "none"; toggleBtn.style.display = "none";
         pill.innerText = "0"; pill.className = "status-pill st-pre"; return;
       }
 
@@ -1496,22 +1518,26 @@
       toggleBtn.style.display = "inline-block";
       toggleBtn.innerText = favCollapsed ? "Expand" : "Collapse";
 
-      if (favCollapsed) {
-        card.classList.add("compact-empty"); body.style.display = "none"; return;
-      }
-
-      card.classList.remove("compact-empty"); body.style.display = "block";
+      // ALWAYS show team name chips (both when collapsed = team names only, and when expanded!)
+      chipsRow.style.display = "flex";
       chipsRow.innerHTML = favTeams.map((f, idx) =>
         `<span class="fav-chip"><span>★ ${f.league.toUpperCase()}: ${esc(f.name || f.abbr)}</span><button title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button></span>`
       ).join("");
 
+      if (favCollapsed) {
+        card.classList.remove("compact-empty");
+        container.style.display = "none";
+        return;
+      }
+
+      card.classList.remove("compact-empty");
+      container.style.display = "block";
       container.innerHTML = `<div class="spotlight-grid">` + favTeams.map(fav => {
         const gRaw = favGames.find(gm => gm.league === fav.league && (teamMatchesFav(gm.away, fav) || teamMatchesFav(gm.home, fav)));
         const g = gRaw ? (gameSummaries[gRaw.key] || gRaw) : null;
         const seasonCache = favSeasonStatsCache[`${fav.league}:${fav.abbr || fav.id}`];
         const leaders = seasonCache?.leaders || [];
 
-        // If team is NOT playing today (Off Day) -> show favorite team info + next game + Season Totals
         if (!g) {
           const tmInfo = (leagueTeamsCache[fav.league]?.teams || []).find(t => t.abbr.toLowerCase() === fav.abbr.toLowerCase() || t.id === fav.id);
           const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
@@ -1539,8 +1565,6 @@
         const aFav = teamMatchesFav(g.away, fav), hFav = teamMatchesFav(g.home, fav);
         const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
         const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
-
-        // Show Season Totals ONLY for the favorite team, and ONLY when NOT live (pre or post)
         const showSeasonTotals = g.state !== "in";
 
         return `
@@ -1966,7 +1990,6 @@
         });
         const allSummaryKeys = [...new Set([...slipKeys, ...favLiveKeys])];
 
-        // Fetch season totals ONLY for non-live favorite teams when expanded, and refresh if a game just finalized
         const seasonPromises = !favCollapsed ? favTeams.map(fav => {
           const fg = favGames.find(gm => gm.league === fav.league && (teamMatchesFav(gm.away, fav) || teamMatchesFav(gm.home, fav)));
           if (fg && fg.state === "in") {
