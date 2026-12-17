@@ -12,144 +12,135 @@
       --red: #ef4444; --red-soft: rgba(239,68,68,0.16); --slate-soft: rgba(139,157,195,0.15); --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 48%);
-      color: var(--text); line-height: 1.45; min-height: 100vh; padding: 18px; font-variant-numeric: tabular-nums;
+      color: var(--text); line-height: 1.45; min-height: 100vh; padding: 16px; font-variant-numeric: tabular-nums;
     }
     .container { max-width: 1400px; margin: 0 auto; }
     header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-      background: rgba(14,21,37,0.9); backdrop-filter: blur(10px); border: 1px solid var(--border);
-      padding: 14px 18px; border-radius: var(--radius); margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(14,21,37,0.92); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      padding: 12px 16px; border-radius: var(--radius); margin-bottom: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .logo-mark {
-      width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6, #10b981);
-      display: grid; place-items: center; font-weight: 900; font-size: 1rem; color: #04101f; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.96rem; color: #04101f; flex-shrink: 0;
     }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.78rem; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.76rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .timer-pill {
-      display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
     }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.4s infinite; }
     @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.35); } 100% { opacity: 1; transform: scale(1); } }
     button {
-      background: var(--accent); color: #fff; border: 1px solid transparent; padding: 8px 13px; border-radius: 9px;
-      font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s ease;
+      background: var(--accent); color: #fff; border: 1px solid transparent; padding: 7px 12px; border-radius: 9px;
+      font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s ease;
     }
     button:hover { opacity: 0.92; } button:active { transform: scale(0.98); }
     button.secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
     button.secondary:hover { border-color: var(--border-hi); }
     button.success { background: var(--green); color: #04281a; font-weight: 700; }
     button.danger { background: var(--red-soft); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
-    button.small { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
+    button.small { padding: 4px 9px; font-size: 0.74rem; border-radius: 7px; }
     button.active-pill { background: var(--green-soft); color: #34d399; border-color: rgba(16,185,129,0.4); }
+    button.focus-on { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.45); }
     input, select {
       background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 10px; border-radius: 8px; font-size: 0.82rem; outline: none;
+      padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; outline: none;
     }
     input:focus, select:focus { border-color: var(--accent); }
-    .top-bar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .main-nav { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 5px; border-radius: 11px; }
-    .nav-btn { background: transparent; color: var(--muted); border: none; padding: 7px 15px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+
+    /* NAV & SWEAT STRIP */
+    .top-bar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .main-nav { display: flex; gap: 5px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 11px; }
+    .nav-btn { background: transparent; color: var(--muted); border: none; padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--accent); color: #fff; }
-    .nav-count { display: inline-block; background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 999px; font-size: 0.72rem; margin-left: 4px; }
-    .sweat-strip { display: none; flex-wrap: wrap; gap: 10px; flex: 1; justify-content: flex-end; }
-    .sweat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; display: flex; flex-direction: column; min-width: 112px; }
-    .sweat-chip span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .sweat-chip strong { font-size: 0.95rem; font-weight: 800; }
-    .view-section { display: none; } .view-section.active { display: block; }
-    .tracker-top-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 16px; align-items: start; margin-bottom: 16px; }
-    @media (max-width: 980px) { .tracker-top-grid { grid-template-columns: 1fr; } }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-    .card.compact-empty { padding: 12px 16px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .card.compact-empty .card-header { margin-bottom: 0; }
-    .card-header h2 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .dropzone {
-      border: 2px dashed var(--border-hi); background: linear-gradient(180deg, rgba(21,31,52,0.8), rgba(14,21,37,0.8));
-      border-radius: 12px; padding: 20px 16px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    .nav-count { display: inline-block; background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; margin-left: 4px; }
+    .sweat-strip { display: none; flex-wrap: wrap; gap: 8px; flex: 1; justify-content: flex-end; }
+    .sweat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 11px; display: flex; flex-direction: column; min-width: 104px; }
+    .sweat-chip span { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sweat-chip strong { font-size: 0.9rem; font-weight: 800; }
+
+    /* MOBILE QUICK-JUMP BAR */
+    .mobile-jump-bar {
+      display: none; position: sticky; top: 8px; z-index: 40;
+      background: rgba(14,21,37,0.95); backdrop-filter: blur(10px); border: 1px solid var(--border-hi);
+      border-radius: 11px; padding: 6px; gap: 6px; margin-bottom: 12px; justify-content: space-between;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(59,130,246,0.08); }
-    .dropzone p { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
-    .dropzone span { font-size: 0.76rem; color: var(--muted); }
-    .upload-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .toggle-row { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--muted); cursor: pointer; }
+    .mobile-jump-bar button { flex: 1; padding: 6px 4px; font-size: 0.74rem; text-align: center; }
+    @media (max-width: 780px) { .mobile-jump-bar { display: flex; } }
+
+    .view-section { display: none; } .view-section.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+    .card.compact-empty { padding: 11px 16px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .card.compact-empty .card-header { margin-bottom: 0; }
+    .card-header h2 { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    /* FOCUS MODE */
+    body.focus-mode #section-upload,
+    body.focus-mode #section-scoreboard,
+    body.focus-mode #section-favs,
+    body.focus-mode .mobile-jump-bar { display: none !important; }
+
+    /* SLIM TOP UPLOAD STRIP */
+    .upload-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .dropzone-slim {
+      flex: 1; min-width: 240px; border: 1.5px dashed var(--border-hi); background: var(--surface-2);
+      border-radius: 10px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .dropzone-slim:hover, .dropzone-slim.dragover { border-color: var(--accent); background: rgba(59,130,246,0.09); }
+    .dropzone-slim strong { font-size: 0.84rem; }
+    .dropzone-slim span { font-size: 0.72rem; color: var(--muted); }
+    .upload-actions-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toggle-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--muted); cursor: pointer; }
+
     .ocr-preview-box { display: none; margin-top: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px; }
     .ocr-preview-flex { display: flex; gap: 12px; align-items: center; }
-    .ocr-preview-flex img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
-    .ocr-status { font-size: 0.82rem; color: var(--muted); flex: 1; }
-    .pending-review { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .ocr-preview-flex img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .ocr-status { font-size: 0.8rem; color: var(--muted); flex: 1; }
+    .pending-review { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .pending-meta { display: grid; grid-template-columns: 2fr 0.9fr 0.9fr; gap: 8px; margin-bottom: 10px; }
-    .pending-leg-card { background: var(--surface-2); border: 1px solid var(--border); padding: 10px; border-radius: 9px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px; }
-    .pending-leg-row-grid { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.7fr auto; gap: 6px; align-items: center; }
+    .pending-leg-card { background: var(--surface-2); border: 1px solid var(--border); padding: 9px; border-radius: 9px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .pending-leg-row-grid { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr auto; gap: 6px; align-items: center; }
     @media (max-width: 680px) { .pending-meta, .pending-leg-row-grid { grid-template-columns: 1fr 1fr; } .pending-meta { grid-template-columns: 1fr; } }
 
-    /* SCOREBOARD TABS */
-    .sb-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .subtabs { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--border); padding: 3px; border-radius: 9px; }
-    .subtab { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .subtab.active { background: var(--surface-2); color: var(--text); }
-
-    .games-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
-    .game-mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px; }
-    .game-mini.has-bet { border-color: rgba(16,185,129,0.55); box-shadow: inset 0 0 0 1px rgba(16,185,129,0.18); }
-    .game-mini.finished { background: rgba(21,31,52,0.65); border-style: dashed; }
-    .game-status { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; gap: 6px; }
-    .badge-live { color: var(--green); }
-    .bet-badge { background: var(--green-soft); color: #34d399; padding: 1px 6px; border-radius: 999px; font-size: 0.65rem; font-weight: 800; }
-    .team-row { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.85rem; margin: 3px 0; gap: 6px; }
-    .rec-tag { font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
-
-    /* FAVORITE TEAM MONITOR */
-    .fav-picker-box { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 10px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .fav-picker-box.open { display: flex; }
-    .fav-chips-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-    .fav-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .fav-chip button { background: transparent; color: var(--muted); border: none; padding: 0 2px; font-size: 0.82rem; }
-    .fav-chip button:hover { color: #fca5a5; }
-    .fav-offday-line { font-size: 0.78rem; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .fav-next-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; color: var(--text); }
-
-    .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
-    .spotlight-game { background: linear-gradient(145deg, #131d34, #0d1322); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .spotlight-game.fav-highlight { border-color: rgba(245,158,11,0.45); }
-    .scoreboard { display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 10px; margin: 10px 0 4px; }
-    .sb-team { flex: 1; } .sb-team .abbr { font-size: 1.16rem; font-weight: 800; } .sb-team .name { font-size: 0.73rem; color: var(--muted); }
-    .sb-score { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
-    .sb-clock { background: var(--accent-soft); color: #93c5fd; padding: 3px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
-    .leaders-grid { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .leaders-grid { grid-template-columns: 1fr; } }
-    .leaders-col-title { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
-    .leader-item { background: rgba(7,11,20,0.55); border: 1px solid rgba(36,50,79,0.65); border-radius: 7px; padding: 5px 8px; margin-bottom: 5px; font-size: 0.75rem; display: flex; justify-content: space-between; gap: 6px; }
-
-    /* PAIRED BETSLIP + GAMES CROSS-TRACKER */
-    .paired-slips-stack { display: flex; flex-direction: column; gap: 16px; }
+    /* PAIRED BETSLIPS & CROSS-TRACK */
+    .paired-slips-stack { display: flex; flex-direction: column; gap: 14px; }
     .slip-pair-row {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 14px;
-      align-items: start;
-      background: rgba(14, 21, 37, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      display: grid; grid-template-columns: 1fr 1.12fr; gap: 12px; align-items: start;
+      background: rgba(14,21,37,0.55); border: 1px solid var(--border); border-radius: 13px; padding: 11px;
     }
+    .slip-pair-row.busted-dim { opacity: 0.65; }
+    .slip-pair-row.busted-dim:hover { opacity: 0.95; }
     @media (max-width: 960px) { .slip-pair-row { grid-template-columns: 1fr; } }
     .paired-games-col { display: flex; flex-direction: column; gap: 10px; }
-    .paired-col-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .paired-col-label { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .bet-highlight-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .spotlight-game { background: linear-gradient(145deg, #131d34, #0d1322); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .scoreboard { display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 10px; margin: 8px 0 4px; }
+    .sb-team { flex: 1; } .sb-team .abbr { font-size: 1.15rem; font-weight: 800; } .sb-team .name { font-size: 0.72rem; color: var(--muted); }
+    .sb-score { font-size: 1.75rem; font-weight: 800; letter-spacing: 0.5px; }
+    .sb-clock { background: var(--accent-soft); color: #93c5fd; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+
+    .linescore-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.7rem; color: var(--muted); background: rgba(7,11,20,0.45); border-radius: 6px; overflow: hidden; }
+    .linescore-table th, .linescore-table td { padding: 3px 6px; text-align: center; border-bottom: 1px solid rgba(36,50,79,0.45); }
+    .linescore-table th:first-child, .linescore-table td:first-child { text-align: left; font-weight: 700; color: var(--text); }
+    .linescore-table tr:last-child td { border-bottom: none; }
+    .last-play-line { margin-top: 7px; padding: 5px 8px; background: rgba(59,130,246,0.08); border-left: 2px solid var(--accent); border-radius: 5px; font-size: 0.72rem; color: #cbd5e1; }
+
+    .bet-highlight-box { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .bet-highlight-row {
       background: rgba(7,11,20,0.65); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.79rem; gap: 8px;
+      padding: 6px 9px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; gap: 8px;
     }
     .bet-highlight-row.bh-hit { border-left-color: var(--green); background: rgba(16,185,129,0.08); }
     .bet-highlight-row.bh-miss { border-left-color: var(--red); background: rgba(239,68,68,0.08); }
@@ -158,41 +149,77 @@
     /* SLIP CARDS */
     .slips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; align-items: start; }
     @media (max-width: 480px) { .slips-grid { grid-template-columns: 1fr; } }
-    .slip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .slip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
     .slip.slip-won { border-color: rgba(16,185,129,0.55); } .slip.slip-lost { border-color: rgba(239,68,68,0.4); }
-    .slip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .slip-title { font-weight: 800; font-size: 0.96rem; } .slip-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .slip-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .slip-legs-wrap { margin-top: 10px; }
+    .slip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .slip-title { font-weight: 800; font-size: 0.94rem; } .slip-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .slip-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .slip-legs-wrap { margin-top: 9px; }
     .slip-pair-row.collapsed .slip-legs-wrap,
     .slip-pair-row.collapsed .bet-highlight-box,
+    .slip-pair-row.collapsed .linescore-table,
+    .slip-pair-row.collapsed .last-play-line,
     .slip.collapsed .slip-legs-wrap { display: none; }
-    .leg { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; margin-bottom: 8px; }
+    .leg { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; margin-bottom: 7px; }
     .leg:last-child { margin-bottom: 0; }
-    .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
-    .leg-desc { font-weight: 700; font-size: 0.86rem; } .leg-game { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
-    .status-pill { font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+    .leg-desc { font-weight: 700; font-size: 0.84rem; } .leg-game { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+    .status-pill { font-size: 0.69rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
     .st-hit { background: var(--green-soft); color: #34d399; } .st-win { background: var(--accent-soft); color: #60a5fa; }
     .st-trail { background: var(--amber-soft); color: #fbbf24; } .st-miss { background: var(--red-soft); color: #f87171; }
     .st-push { background: var(--slate-soft); color: #cbd5e1; } .st-pre { background: var(--slate-soft); color: var(--muted); }
-    .progress-wrap { background: var(--bg); height: 6px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-wrap { background: var(--bg); height: 6px; border-radius: 999px; overflow: hidden; margin-top: 5px; }
     .progress-bar { height: 100%; background: var(--accent); transition: width 0.35s ease; }
     .progress-bar.hit { background: var(--green); } .progress-bar.miss { background: var(--red); } .progress-bar.push { background: #94a3b8; }
-    .leg-stat-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); margin-top: 5px; gap: 8px; }
+    .leg-stat-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; gap: 8px; }
     .pace-tag { color: #93c5fd; font-weight: 600; white-space: nowrap; }
-    .settle-box { margin-top: 10px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.78rem; }
+    .settle-box { margin-top: 9px; padding: 9px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; font-size: 0.76rem; }
+
+    /* SCOREBOARD + COMPACT FAVORITE TEAMS UNDERNEATH */
+    .sb-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .subtabs { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--border); padding: 3px; border-radius: 9px; }
+    .subtab { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .subtab.active { background: var(--surface-2); color: var(--text); }
+    .games-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 9px; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+    .game-mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .game-mini.has-bet { border-color: rgba(16,185,129,0.55); box-shadow: inset 0 0 0 1px rgba(16,185,129,0.18); }
+    .game-mini.has-fav { border-color: rgba(245,158,11,0.5); }
+    .game-mini.finished { background: rgba(21,31,52,0.65); border-style: dashed; }
+    .game-status { display: flex; justify-content: space-between; align-items: center; font-size: 0.69rem; color: var(--muted); margin-bottom: 5px; font-weight: 700; gap: 5px; }
+    .badge-live { color: var(--green); }
+    .bet-badge { background: var(--green-soft); color: #34d399; padding: 1px 6px; border-radius: 999px; font-size: 0.64rem; font-weight: 800; }
+    .team-row { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.84rem; margin: 2px 0; gap: 6px; }
+    .fav-name-hi { color: #fbbf24; }
+    .rec-tag { font-size: 0.7rem; font-weight: 600; color: var(--muted); margin-left: 3px; }
+
+    /* COLLAPSIBLE COMPACT FAVORITE TEAM BAR */
+    .fav-picker-box { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-top: 9px; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .fav-picker-box.open { display: flex; }
+    .fav-list-compact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .fav-team-pill {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2);
+      border: 1px solid rgba(245,158,11,0.38); border-radius: 10px; padding: 6px 10px; font-size: 0.77rem;
+    }
+    .fav-team-pill .fav-hi { color: #fbbf24; font-weight: 800; }
+    .fav-team-pill .fav-rm { background: transparent; border: none; color: var(--muted); padding: 0 3px; font-size: 0.8rem; }
+    .fav-team-pill .fav-rm:hover { color: #fca5a5; }
 
     /* P&L & HISTORY */
-    .pnl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .pnl-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .pnl-stat span { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .pnl-stat strong { display: block; font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+    .pnl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .pnl-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .pnl-stat span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pnl-stat strong { display: block; font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .pnl-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .pnl-split-grid { grid-template-columns: 1fr; } }
     .pos { color: #34d399; } .neg { color: #f87171; }
-    .history-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .history-table th, .history-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    .history-table th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
-    .empty { color: var(--muted); font-size: 0.84rem; text-align: center; padding: 18px; }
-    details summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .history-table th, .history-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    .history-table th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    .empty { color: var(--muted); font-size: 0.82rem; text-align: center; padding: 16px; }
+    details summary { cursor: pointer; font-size: 0.74rem; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -213,6 +240,7 @@
         <button onclick="manualRefresh()">Refresh</button>
         <button class="secondary" id="pauseBtn" onclick="toggleAutoRefresh()">Pause</button>
         <button class="secondary" id="alertToggleBtn" onclick="toggleSoundAlerts()">Alerts: OFF</button>
+        <button class="secondary" id="focusModeBtn" onclick="toggleFocusMode()">Focus Mode</button>
       </div>
     </header>
 
@@ -231,80 +259,100 @@
     </div>
 
     <section id="view-tracker" class="view-section active">
-      <div class="tracker-top-grid">
-        <!-- ADD BETSLIP -->
-        <div class="card">
-          <div class="card-header">
-            <h2>Add Betslip</h2>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <span id="ocrEngineBadge" class="status-pill st-pre">Browser OCR</span>
-              <button class="small secondary" onclick="openManualSlipBuilder()">+ Manual Bet</button>
-            </div>
-          </div>
-          <div id="dropZone" class="dropzone" onclick="document.getElementById('slipImageInput').click()">
-            <p>Drop screenshot, tap to upload, or press Ctrl+V</p>
-            <span>Fanatics, Caesars, FanDuel, DraftKings, BetMGM & PrizePicks</span>
-            <input type="file" id="slipImageInput" accept="image/*" hidden onchange="handleImageFile(this.files[0])" />
-          </div>
-          <div class="upload-toolbar">
-            <label class="toggle-row"><input type="checkbox" id="autoTrackToggle" /><span>Auto-track immediately after scan</span></label>
-            <span id="lastUpdated" style="font-size:0.75rem; color:var(--muted);">--</span>
-          </div>
-          <div id="ocrPreviewBox" class="ocr-preview-box">
-            <div class="ocr-preview-flex" id="ocrPreviewHeader">
-              <img id="slipPreviewImg" alt="Betslip preview" />
-              <div id="ocrStatus" class="ocr-status">Scanning screenshot...</div>
-            </div>
-            <div id="pendingSlipReview" class="pending-review">
-              <div class="pending-meta">
-                <input id="pendingSlipName" type="text" placeholder="Slip Name (e.g. Caesars 3-Leg)" />
-                <input id="pendingSlipWager" type="number" step="0.01" placeholder="Wager $" />
-                <input id="pendingSlipOdds" type="text" placeholder="Odds (+350)" />
-              </div>
-              <div id="pendingLegsList"></div>
-              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                <button class="small secondary" onclick="addBlankPendingLeg()">+ Add Leg</button>
-                <button class="success" style="flex:1;" onclick="confirmPendingSlip()">Track This Betslip</button>
-                <button class="secondary" onclick="cancelPendingSlip()">Cancel</button>
-              </div>
-            </div>
-          </div>
-          <details id="manualKeySettings">
-            <summary>Optional: Add Personal Gemini Vision Key</summary>
-            <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="geminiKeyInput" type="password" placeholder="Google AI Studio key (AIza...)" style="flex:1;" onchange="saveGeminiKey()" />
-              <select id="geminiModelSelect" onchange="saveGeminiKey()">
-                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-              </select>
-            </div>
-          </details>
-        </div>
-
-        <!-- SCOREBOARD WITH SEPARATE LIVE/UPCOMING & FINISHED TABS -->
-        <div class="card">
-          <div class="sb-controls">
-            <div class="tabs">
-              <div class="tab active" data-league="nba" onclick="switchLeague('nba')">NBA</div>
-              <div class="tab" data-league="nfl" onclick="switchLeague('nfl')">NFL</div>
-              <div class="tab" data-league="cfb" onclick="switchLeague('cfb')">CFB</div>
-            </div>
-            <div class="subtabs">
-              <button class="subtab active" id="sbTabUpcoming" onclick="switchScoreboardTab('upcoming')">Live & Upcoming</button>
-              <button class="subtab" id="sbTabFinished" onclick="switchScoreboardTab('finished')">Finished</button>
-            </div>
-          </div>
-          <div id="scoreboardList" class="games-list"><div class="empty">Loading games...</div></div>
-        </div>
+      <!-- MOBILE QUICK-JUMP BAR -->
+      <div class="mobile-jump-bar">
+        <button class="secondary" onclick="jumpToSection('section-upload')">+ Add</button>
+        <button class="secondary" onclick="jumpToSection('section-slips')">Slips</button>
+        <button class="secondary" onclick="jumpToSection('section-scoreboard')">Scores</button>
+        <button class="secondary" onclick="jumpToSection('section-favs')">Favs</button>
       </div>
 
-      <!-- FAVORITE TEAM MONITOR -->
-      <div id="favTeamCard" class="card compact-empty">
+      <!-- 1. SLIM UPLOAD / MANUAL ADD BAR -->
+      <div id="section-upload" class="card">
+        <div class="upload-strip">
+          <div id="dropZone" class="dropzone-slim" onclick="document.getElementById('slipImageInput').click()">
+            <div>
+              <strong>+ Upload Betslip Screenshot</strong>
+              <span style="display:block;">Drop anywhere, tap, or Ctrl+V (Fanatics, Caesars, FanDuel, DK, BetMGM)</span>
+            </div>
+            <span id="ocrEngineBadge" class="status-pill st-pre">Browser OCR</span>
+            <input type="file" id="slipImageInput" accept="image/*" hidden onchange="handleImageFile(this.files[0])" />
+          </div>
+          <div class="upload-actions-right">
+            <button class="secondary" onclick="openManualSlipBuilder()">+ Manual Bet</button>
+            <label class="toggle-row"><input type="checkbox" id="autoTrackToggle" /><span>Auto-track</span></label>
+            <span id="lastUpdated" style="font-size:0.72rem; color:var(--muted);">--</span>
+          </div>
+        </div>
+
+        <div id="ocrPreviewBox" class="ocr-preview-box">
+          <div class="ocr-preview-flex" id="ocrPreviewHeader">
+            <img id="slipPreviewImg" alt="Betslip preview" />
+            <div id="ocrStatus" class="ocr-status">Scanning screenshot...</div>
+          </div>
+          <div id="pendingSlipReview" class="pending-review">
+            <div class="pending-meta">
+              <input id="pendingSlipName" type="text" placeholder="Slip Name (e.g. Caesars 3-Leg)" />
+              <input id="pendingSlipWager" type="number" step="0.01" placeholder="Wager $" />
+              <input id="pendingSlipOdds" type="text" placeholder="Odds (+350)" />
+            </div>
+            <div id="pendingLegsList"></div>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <button class="small secondary" onclick="addBlankPendingLeg()">+ Add Leg</button>
+              <button class="success" id="confirmSlipBtn" style="flex:1;" onclick="confirmPendingSlip()">Track This Betslip</button>
+              <button class="secondary" onclick="cancelPendingSlip()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="manualKeySettings">
+          <summary>Optional: Add Personal Gemini Vision Key</summary>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="geminiKeyInput" type="password" placeholder="Google AI Studio key (AIza...)" style="flex:1;" onchange="saveGeminiKey()" />
+            <select id="geminiModelSelect" onchange="saveGeminiKey()">
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            </select>
+          </div>
+        </details>
+      </div>
+
+      <!-- 2. ACTIVE BETSLIPS & CROSS-TRACK (CLOSER TO THE TOP) -->
+      <div id="section-slips" class="card compact-empty">
         <div class="card-header">
-          <h2>Favorite Team Monitor <span id="favGamesCountPill" class="status-pill st-pre">0</span></h2>
-          <div style="display:flex; gap:8px; align-items:center;">
+          <h2>Active Betslips & Cross-Track <span id="activeSlipsPill" class="status-pill st-pre">0</span></h2>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button id="hideBustedBtn" class="small secondary" style="display:none;" onclick="toggleHideBusted()">Hide Busted</button>
+            <button id="archiveSettledBtn" class="small secondary" style="display:none;" onclick="archiveAllSettled()">Archive Settled</button>
+            <button id="collapseAllBtn" class="small secondary" style="display:none;" onclick="toggleCollapseAll()">Collapse All</button>
+          </div>
+        </div>
+        <div id="betslipsContainer" style="display:none;"></div>
+      </div>
+
+      <!-- 3. LIVE & UPCOMING / FINISHED SCOREBOARD -->
+      <div id="section-scoreboard" class="card">
+        <div class="sb-controls">
+          <div class="tabs">
+            <div class="tab active" data-league="nba" onclick="switchLeague('nba')">NBA</div>
+            <div class="tab" data-league="nfl" onclick="switchLeague('nfl')">NFL</div>
+            <div class="tab" data-league="cfb" onclick="switchLeague('cfb')">CFB</div>
+          </div>
+          <div class="subtabs">
+            <button class="subtab active" id="sbTabUpcoming" onclick="switchScoreboardTab('upcoming')">Live & Upcoming</button>
+            <button class="subtab" id="sbTabFinished" onclick="switchScoreboardTab('finished')">Finished</button>
+          </div>
+        </div>
+        <div id="scoreboardList" class="games-list"><div class="empty">Loading games...</div></div>
+      </div>
+
+      <!-- 4. COLLAPSIBLE FAVORITE TEAM MONITOR (DIRECTLY UNDERNEATH LIVE & UPCOMING) -->
+      <div id="section-favs" class="card compact-empty">
+        <div class="card-header">
+          <h2>Favorite Teams <span id="favGamesCountPill" class="status-pill st-pre">0</span></h2>
+          <div style="display:flex; gap:7px; align-items:center;">
             <button class="small secondary" onclick="toggleFavPicker()">+ Add Team</button>
-            <button id="toggleFavPanelBtn" class="small secondary" style="display:none;" onclick="toggleFavPanel()">Hide</button>
+            <button id="toggleFavPanelBtn" class="small secondary" style="display:none;" onclick="toggleFavPanel()">Expand</button>
           </div>
         </div>
         <div id="favPickerBox" class="fav-picker-box">
@@ -315,21 +363,9 @@
           <button class="small success" onclick="addFavoriteTeam()">Add Favorite</button>
           <button class="small secondary" onclick="toggleFavPicker()">Close</button>
         </div>
-        <div id="favSavedChips" class="fav-chips-row" style="display:none;"></div>
-        <div id="favOffDayRow" class="fav-offday-line" style="display:none;"></div>
-        <div id="favGamesContainer" style="display:none; margin-top:12px;"></div>
-      </div>
-
-      <!-- PAIRED ACTIVE BETSLIPS & CROSS-TRACKED GAMES -->
-      <div id="activeSlipsCard" class="card compact-empty">
-        <div class="card-header">
-          <h2>Active Betslips & Cross-Track <span id="activeSlipsPill" class="status-pill st-pre">0</span></h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="archiveSettledBtn" class="small secondary" style="display:none;" onclick="archiveAllSettled()">Archive Settled</button>
-            <button id="collapseAllBtn" class="small secondary" style="display:none;" onclick="toggleCollapseAll()">Collapse All</button>
-          </div>
+        <div id="favBodyPanel" style="display:none;">
+          <div id="favTeamListCompact" class="fav-list-compact"></div>
         </div>
-        <div id="betslipsContainer" style="display:none;"></div>
       </div>
     </section>
 
@@ -350,6 +386,7 @@
 
     <section id="view-pnl" class="view-section">
       <div id="pnlSummaryCards" class="pnl-grid"></div>
+      <div id="pnlBreakdowns" class="pnl-split-grid"></div>
       <div class="card">
         <div class="card-header">
           <h2>Settled Bet Breakdown</h2>
@@ -434,7 +471,9 @@
     let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
     let slipHistory = JSON.parse(localStorage.getItem("liveslip_history_v1") || "[]");
     let favTeams = JSON.parse(localStorage.getItem("liveslip_fav_teams_v1") || "[]");
-    let pendingSlip = null, settlingSlipId = null, favGamesManuallyHidden = false;
+    let favCollapsed = localStorage.getItem("liveslip_fav_collapsed") !== "0"; // collapsed by default to keep page compact
+    let hideBustedSlips = false, focusMode = false;
+    let pendingSlip = null, editingSlipId = null, settlingSlipId = null;
     let collapsedSlips = {}, prevLegStates = {};
     let refreshIntervalMs = parseInt(localStorage.getItem("tracker_refresh_ms") || "5000", 10);
     let nextRefreshAt = Date.now() + refreshIntervalMs, lastScoreboardFetchAt = 0;
@@ -454,7 +493,7 @@
     function updateOcrBadge() {
       const ok = hasSharedProxy() || !!localStorage.getItem("tracker_gemini_key");
       const badge = document.getElementById("ocrEngineBadge");
-      badge.innerText = ok ? "Vision AI Active ⚡" : "Browser OCR";
+      badge.innerText = ok ? "Vision AI ⚡" : "Browser OCR";
       badge.className = `status-pill ${ok ? "st-hit" : "st-pre"}`;
       if (hasSharedProxy()) document.getElementById("manualKeySettings").style.display = "none";
     }
@@ -475,6 +514,18 @@
       document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${view}`));
       if (view === "history") renderHistory();
       if (view === "pnl") renderPnL();
+    }
+    function toggleFocusMode() {
+      focusMode = !focusMode;
+      if (focusMode && currentView !== "tracker") switchView("tracker");
+      document.body.classList.toggle("focus-mode", focusMode);
+      const btn = document.getElementById("focusModeBtn");
+      btn.innerText = focusMode ? "Exit Focus" : "Focus Mode";
+      btn.classList.toggle("focus-on", focusMode);
+    }
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function formatShortDate(isoStr) {
       if (!isoStr) return "";
@@ -520,11 +571,14 @@
       }
     }
 
-    // SCREENSHOT UPLOAD & OCR
+    // SCREENSHOT UPLOAD (DROP ANYWHERE) & OCR
     const dropZone = document.getElementById("dropZone");
-    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
-    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
-    dropZone.addEventListener("drop", e => { e.preventDefault(); dropZone.classList.remove("dragover"); if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]); });
+    document.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    document.addEventListener("dragleave", e => { if (!e.relatedTarget) dropZone.classList.remove("dragover"); });
+    document.addEventListener("drop", e => {
+      e.preventDefault(); dropZone.classList.remove("dragover");
+      if (e.dataTransfer?.files?.[0]?.type.startsWith("image/")) handleImageFile(e.dataTransfer.files[0]);
+    });
     document.addEventListener("paste", e => {
       for (const item of (e.clipboardData?.items || [])) {
         if (item.type.startsWith("image/")) { handleImageFile(item.getAsFile()); break; }
@@ -559,6 +613,7 @@
 
     async function handleImageFile(file) {
       if (!file || !file.type.startsWith("image/")) return;
+      editingSlipId = null;
       document.getElementById("ocrPreviewBox").style.display = "block";
       document.getElementById("ocrPreviewHeader").style.display = "flex";
       document.getElementById("pendingSlipReview").style.display = "none";
@@ -744,7 +799,7 @@
       return { key: sorted[0]?.key || "", matched: false };
     }
 
-    // PENDING REVIEW & MANUAL BUILDER
+    // PENDING REVIEW, MANUAL BUILDER & EDIT ACTIVE SLIP
     function handleParsedSlip(parsed) {
       let matchedCount = 0;
       const mappedLegs = (parsed.legs || []).map(l => {
@@ -765,12 +820,24 @@
       renderPendingSlipReview();
     }
     async function openManualSlipBuilder() {
+      editingSlipId = null;
       await ensureAllScoreboardsFresh(false);
       const firstGame = Object.values(scoreboardGames).find(g => g.state !== "post") || Object.values(scoreboardGames)[0];
       pendingSlip = { name: "Custom Slip", wager: 25, odds: "+100", legs: [{ gameKey: firstGame?.key || "", type: "player_prop", team: "", player: "", stat: "PTS", direction: "over", line: 20.5, description: "" }] };
       document.getElementById("ocrPreviewBox").style.display = "block";
       document.getElementById("ocrPreviewHeader").style.display = "none";
       renderPendingSlipReview();
+    }
+    async function editActiveSlip(slipId) {
+      const slip = betslips.find(s => s.id === slipId);
+      if (!slip) return;
+      await ensureAllScoreboardsFresh(false);
+      editingSlipId = slipId;
+      pendingSlip = JSON.parse(JSON.stringify({ name: slip.name, wager: slip.wager, odds: slip.odds, legs: slip.legs }));
+      document.getElementById("ocrPreviewBox").style.display = "block";
+      document.getElementById("ocrPreviewHeader").style.display = "none";
+      renderPendingSlipReview();
+      jumpToSection("section-upload");
     }
     function addBlankPendingLeg() {
       if (!pendingSlip) return;
@@ -796,6 +863,7 @@
       document.getElementById("pendingSlipName").value = pendingSlip.name;
       document.getElementById("pendingSlipWager").value = pendingSlip.wager;
       document.getElementById("pendingSlipOdds").value = pendingSlip.odds;
+      document.getElementById("confirmSlipBtn").innerText = editingSlipId ? "Save Changes" : "Track This Betslip";
       const gameOptions = Object.values(scoreboardGames).sort((a, b) => a.league.localeCompare(b.league))
         .map(g => `<option value="${esc(g.key)}">[${g.league.toUpperCase()}] ${esc(g.away.abbr)} @ ${esc(g.home.abbr)} (${esc(g.statusText)})</option>`).join("");
       document.getElementById("pendingLegsList").innerHTML = pendingSlip.legs.map((l, idx) => {
@@ -803,7 +871,7 @@
         return `
           <div class="pending-leg-card">
             <div class="pending-leg-row-grid">
-              <select onchange="pendingSlip.legs[${idx}].type = this.value; renderPendingSlipReview();">
+              <select onchange="pendingSlip.legs[${idx}].type = this.value; pendingSlip.legs[${idx}].description = ''; renderPendingSlipReview();">
                 <option value="player_prop" ${l.type === "player_prop" ? "selected" : ""}>Player Prop</option>
                 <option value="moneyline" ${l.type === "moneyline" ? "selected" : ""}>Moneyline</option>
                 <option value="spread" ${l.type === "spread" ? "selected" : ""}>Spread</option>
@@ -829,16 +897,23 @@
     function confirmPendingSlip() {
       if (!pendingSlip || !pendingSlip.legs.length) return;
       const n = document.getElementById("pendingSlipName").value.trim(), w = parseFloat(document.getElementById("pendingSlipWager").value), o = document.getElementById("pendingSlipOdds").value.trim();
-      betslips.unshift({
-        id: Date.now(), createdAt: new Date().toISOString(), name: n || pendingSlip.name,
-        wager: !isNaN(w) ? w : pendingSlip.wager, odds: o || pendingSlip.odds,
+      const updatedObj = {
+        name: n || pendingSlip.name,
+        wager: !isNaN(w) ? w : pendingSlip.wager,
+        odds: o || pendingSlip.odds,
         legs: pendingSlip.legs.map(l => ({ ...l, line: parseFloat(l.line) || 0, description: l.description || buildLegAutoDescription(l) }))
-      });
+      };
+      if (editingSlipId) {
+        const idx = betslips.findIndex(s => s.id === editingSlipId);
+        if (idx !== -1) betslips[idx] = { ...betslips[idx], ...updatedObj };
+      } else {
+        betslips.unshift({ id: Date.now(), createdAt: new Date().toISOString(), ...updatedObj });
+      }
       localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
       cancelPendingSlip(); refreshAllTrackedData(true);
     }
     function cancelPendingSlip() {
-      pendingSlip = null;
+      pendingSlip = null; editingSlipId = null;
       document.getElementById("ocrPreviewBox").style.display = "none";
       document.getElementById("pendingSlipReview").style.display = "none";
       document.getElementById("slipImageInput").value = "";
@@ -851,6 +926,9 @@
       const total = recs.find(r => r.type === "total" || (r.name || "").toLowerCase() === "overall") || recs[0];
       return total?.summary || total?.displayValue || "";
     }
+    function extractLinescores(compObj) {
+      return (compObj?.linescores || []).map(ls => ls.displayValue ?? ls.value ?? 0);
+    }
     function parseScoreboardEvents(data, league) {
       return (data.events || []).map(ev => {
         const comp = ev.competitions[0];
@@ -860,14 +938,14 @@
         const parsed = {
           key: `${league}:${ev.id}`, league, id: ev.id, date: ev.date || "", dateLabel: formatShortDate(ev.date),
           state: st.state || "pre", statusText: st.shortDetail || st.description || "Scheduled",
-          away: { id: String(awayComp.team.id || ""), abbr: awayComp.team.abbreviation, name: awayComp.team.shortDisplayName || awayComp.team.displayName, fullName: awayComp.team.displayName, record: extractRecord(awayComp), score: parseInt(awayComp.score || "0", 10) },
-          home: { id: String(homeComp.team.id || ""), abbr: homeComp.team.abbreviation, name: homeComp.team.shortDisplayName || homeComp.team.displayName, fullName: homeComp.team.displayName, record: extractRecord(homeComp), score: parseInt(homeComp.score || "0", 10) }
+          away: { id: String(awayComp.team.id || ""), abbr: awayComp.team.abbreviation, name: awayComp.team.shortDisplayName || awayComp.team.displayName, fullName: awayComp.team.displayName, record: extractRecord(awayComp), linescores: extractLinescores(awayComp), score: parseInt(awayComp.score || "0", 10) },
+          home: { id: String(homeComp.team.id || ""), abbr: homeComp.team.abbreviation, name: homeComp.team.shortDisplayName || homeComp.team.displayName, fullName: homeComp.team.displayName, record: extractRecord(homeComp), linescores: extractLinescores(homeComp), score: parseInt(homeComp.score || "0", 10) }
         };
         const prev = scoreboardGames[parsed.key] || {};
         scoreboardGames[parsed.key] = {
           ...prev, ...parsed,
-          away: { ...(prev.away || {}), ...parsed.away, record: parsed.away.record || prev.away?.record || "" },
-          home: { ...(prev.home || {}), ...parsed.home, record: parsed.home.record || prev.home?.record || "" }
+          away: { ...(prev.away || {}), ...parsed.away, record: parsed.away.record || prev.away?.record || "", linescores: parsed.away.linescores.length ? parsed.away.linescores : (prev.away?.linescores || []) },
+          home: { ...(prev.home || {}), ...parsed.home, record: parsed.home.record || prev.home?.record || "", linescores: parsed.home.linescores.length ? parsed.home.linescores : (prev.home?.linescores || []) }
         };
         return scoreboardGames[parsed.key];
       });
@@ -896,9 +974,9 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const baseGame = scoreboardGames[key] || {
-          key, league, id: eventId, date: "", dateLabel: "", state: "pre", statusText: "Scheduled",
-          away: { id: "", abbr: "AWY", name: "Away", fullName: "Away", record: "", score: 0 },
-          home: { id: "", abbr: "HME", name: "Home", fullName: "Home", record: "", score: 0 }
+          key, league, id: eventId, date: "", dateLabel: "", state: "pre", statusText: "Scheduled", lastPlay: "",
+          away: { id: "", abbr: "AWY", name: "Away", fullName: "Away", record: "", linescores: [], score: 0 },
+          home: { id: "", abbr: "HME", name: "Home", fullName: "Home", record: "", linescores: [], score: 0 }
         };
         const comp = data.header?.competitions?.[0];
         if (comp) {
@@ -906,9 +984,23 @@
           baseGame.state = comp.status?.type?.state || baseGame.state;
           baseGame.statusText = comp.status?.type?.shortDetail || baseGame.statusText;
           if (comp.date) { baseGame.date = comp.date; baseGame.dateLabel = formatShortDate(comp.date); }
-          if (awayComp) baseGame.away = { id: String(awayComp.team?.id || baseGame.away.id || ""), abbr: awayComp.team?.abbreviation || baseGame.away.abbr, name: awayComp.team?.shortDisplayName || awayComp.team?.displayName || baseGame.away.name, fullName: awayComp.team?.displayName || baseGame.away.fullName, record: extractRecord(awayComp) || baseGame.away.record || "", score: parseInt(awayComp.score || "0", 10) };
-          if (homeComp) baseGame.home = { id: String(homeComp.team?.id || baseGame.home.id || ""), abbr: homeComp.team?.abbreviation || baseGame.home.abbr, name: homeComp.team?.shortDisplayName || homeComp.team?.displayName || baseGame.home.name, fullName: homeComp.team?.displayName || baseGame.home.fullName, record: extractRecord(homeComp) || baseGame.home.record || "", score: parseInt(homeComp.score || "0", 10) };
+          if (awayComp) {
+            const ls = extractLinescores(awayComp);
+            baseGame.away = { id: String(awayComp.team?.id || baseGame.away.id || ""), abbr: awayComp.team?.abbreviation || baseGame.away.abbr, name: awayComp.team?.shortDisplayName || awayComp.team?.displayName || baseGame.away.name, fullName: awayComp.team?.displayName || baseGame.away.fullName, record: extractRecord(awayComp) || baseGame.away.record || "", linescores: ls.length ? ls : (baseGame.away.linescores || []), score: parseInt(awayComp.score || "0", 10) };
+          }
+          if (homeComp) {
+            const ls = extractLinescores(homeComp);
+            baseGame.home = { id: String(homeComp.team?.id || baseGame.home.id || ""), abbr: homeComp.team?.abbreviation || baseGame.home.abbr, name: homeComp.team?.shortDisplayName || homeComp.team?.displayName || baseGame.home.name, fullName: homeComp.team?.displayName || baseGame.home.fullName, record: extractRecord(homeComp) || baseGame.home.record || "", linescores: ls.length ? ls : (baseGame.home.linescores || []), score: parseInt(homeComp.score || "0", 10) };
+          }
         }
+        let lastPlay = "";
+        const sit = comp?.situation;
+        if (sit?.lastPlay?.text) lastPlay = sit.lastPlay.text;
+        else if (data.drives?.current?.plays?.length) lastPlay = data.drives.current.plays[data.drives.current.plays.length - 1]?.text || "";
+        else if (Array.isArray(data.plays) && data.plays.length) lastPlay = data.plays[data.plays.length - 1]?.text || "";
+        if (sit?.downDistanceText) lastPlay = lastPlay ? `${sit.downDistanceText} • ${lastPlay}` : sit.downDistanceText;
+        baseGame.lastPlay = lastPlay || baseGame.lastPlay || "";
+
         const playersMap = {};
         (data.boxscore?.players || []).forEach(teamBlock => {
           const teamAbbr = teamBlock.team?.abbreviation || "";
@@ -981,7 +1073,7 @@
       } catch (_) { return scoreboardGames[key]; }
     }
 
-    // SCOREBOARD TABS: LIVE & UPCOMING vs FINISHED
+    // SCOREBOARD TABS + HIGHLIGHT FAVORITES
     async function ensureYesterdayFinals(league, force = false) {
       const cached = yesterdayCache[league];
       if (!force && cached && (Date.now() - cached.ts < 120000)) return cached.games;
@@ -990,7 +1082,6 @@
       yesterdayCache[league] = { ts: Date.now(), games: finals };
       return finals;
     }
-
     async function switchScoreboardTab(tab) {
       scoreboardTab = tab;
       document.getElementById("sbTabUpcoming").classList.toggle("active", tab === "upcoming");
@@ -998,68 +1089,53 @@
       if (tab === "finished") await ensureYesterdayFinals(currentLeague);
       renderScoreboard(currentLeagueGames);
     }
-
     function getFinishedGamesForLeague(league) {
       const byKey = {};
       Object.values(scoreboardGames).filter(g => g.league === league && g.state === "post").forEach(g => { byKey[g.key] = g; });
       (yesterdayCache[league]?.games || []).filter(g => g.state === "post").forEach(g => { byKey[g.key] = g; });
       return Object.values(byKey).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
     }
-
+    function isTeamFav(league, teamObj) {
+      return favTeams.some(f => f.league === league && teamMatchesFav(teamObj, f));
+    }
     function renderScoreboard(games) {
       const list = document.getElementById("scoreboardList");
       const activeOnly = games.filter(g => g.state === "in" || g.state === "pre");
       const finishedOnly = getFinishedGamesForLeague(currentLeague);
       const betKeySet = new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean));
-
       document.getElementById("sbTabUpcoming").innerText = `Live & Upcoming (${activeOnly.length})`;
       document.getElementById("sbTabFinished").innerText = `Finished${finishedOnly.length ? ` (${finishedOnly.length})` : ""}`;
 
       if (scoreboardTab === "finished") {
-        if (!finishedOnly.length) {
-          list.innerHTML = `<div class="empty">No finished ${currentLeague.toUpperCase()} games found from today, yesterday, or this week.</div>`;
-          return;
-        }
+        if (!finishedOnly.length) { list.innerHTML = `<div class="empty">No finished ${currentLeague.toUpperCase()} games found.</div>`; return; }
         list.innerHTML = finishedOnly.map(g => {
-          const hasBet = betKeySet.has(g.key);
+          const hasBet = betKeySet.has(g.key), aFav = isTeamFav(g.league, g.away), hFav = isTeamFav(g.league, g.home);
           return `
-            <div class="game-mini finished ${hasBet ? "has-bet" : ""}">
+            <div class="game-mini finished ${hasBet ? "has-bet" : (aFav || hFav) ? "has-fav" : ""}">
               <div class="game-status"><span>FINAL • ${esc(g.dateLabel || "Recent")}</span>${hasBet ? `<span class="bet-badge">BET</span>` : `<span>${g.league.toUpperCase()}</span>`}</div>
-              <div class="team-row"><span>${esc(g.away.abbr)}${g.away.record ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : ""}</span><span>${g.away.score}</span></div>
-              <div class="team-row"><span>${esc(g.home.abbr)}${g.home.record ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : ""}</span><span>${g.home.score}</span></div>
+              <div class="team-row"><span class="${aFav ? "fav-name-hi" : ""}">${aFav ? "★ " : ""}${esc(g.away.abbr)}${g.away.record ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : ""}</span><span>${g.away.score}</span></div>
+              <div class="team-row"><span class="${hFav ? "fav-name-hi" : ""}">${hFav ? "★ " : ""}${esc(g.home.abbr)}${g.home.record ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : ""}</span><span>${g.home.score}</span></div>
             </div>`;
         }).join("");
         return;
       }
 
-      if (!activeOnly.length) {
-        list.innerHTML = `<div class="empty">No live or upcoming ${currentLeague.toUpperCase()} games right now. Check the Finished tab!</div>`;
-        return;
-      }
-
-      // Live ("in") always moves to top; Upcoming ("pre") sorted chronologically
-      const sorted = [...activeOnly].sort((a, b) => {
-        if (a.state !== b.state) return a.state === "in" ? -1 : 1;
-        return new Date(a.date || 0) - new Date(b.date || 0);
-      });
-
+      if (!activeOnly.length) { list.innerHTML = `<div class="empty">No live or upcoming ${currentLeague.toUpperCase()} games right now.</div>`; return; }
+      const sorted = [...activeOnly].sort((a, b) => (a.state !== b.state ? (a.state === "in" ? -1 : 1) : new Date(a.date || 0) - new Date(b.date || 0)));
       list.innerHTML = sorted.map(g => {
-        const isLive = g.state === "in", hasBet = betKeySet.has(g.key);
+        const isLive = g.state === "in", hasBet = betKeySet.has(g.key), aFav = isTeamFav(g.league, g.away), hFav = isTeamFav(g.league, g.home);
         const awayRec = (!isLive && g.away.record) ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : "";
         const homeRec = (!isLive && g.home.record) ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : "";
         return `
-          <div class="game-mini ${hasBet ? "has-bet" : ""}">
-            <div class="game-status">
-              <span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : esc(g.statusText)}</span>
-              ${hasBet ? `<span class="bet-badge">BET</span>` : `<span>${isLive ? esc(g.statusText) : esc(g.dateLabel || g.league.toUpperCase())}</span>`}
-            </div>
-            <div class="team-row"><span>${esc(g.away.abbr)} ${awayRec}</span><span>${isLive ? g.away.score : ""}</span></div>
-            <div class="team-row"><span>${esc(g.home.abbr)} ${homeRec}</span><span>${isLive ? g.home.score : ""}</span></div>
+          <div class="game-mini ${hasBet ? "has-bet" : (aFav || hFav) ? "has-fav" : ""}">
+            <div class="game-status"><span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : esc(g.statusText)}</span>${hasBet ? `<span class="bet-badge">BET</span>` : `<span>${isLive ? esc(g.statusText) : esc(g.dateLabel || g.league.toUpperCase())}</span>`}</div>
+            <div class="team-row"><span class="${aFav ? "fav-name-hi" : ""}">${aFav ? "★ " : ""}${esc(g.away.abbr)} ${awayRec}</span><span>${isLive ? g.away.score : ""}</span></div>
+            <div class="team-row"><span class="${hFav ? "fav-name-hi" : ""}">${hFav ? "★ " : ""}${esc(g.home.abbr)} ${homeRec}</span><span>${isLive ? g.home.score : ""}</span></div>
           </div>`;
       }).join("");
     }
 
-    // FAVORITE TEAM MONITOR (CORS-SAFE STANDINGS + FALLBACK)
+    // COLLAPSIBLE COMPACT FAVORITE TEAM MONITOR
     function collectStandingsEntries(node, map) {
       if (!node || typeof node !== "object") return;
       (node.standings?.entries || []).forEach(entry => {
@@ -1103,7 +1179,11 @@
       const box = document.getElementById("favPickerBox"); box.classList.toggle("open");
       if (box.classList.contains("open")) loadTeamsForLeague(document.getElementById("favLeagueSelect").value);
     }
-    function toggleFavPanel() { favGamesManuallyHidden = !favGamesManuallyHidden; renderFavoriteMonitor(); }
+    function toggleFavPanel() {
+      favCollapsed = !favCollapsed;
+      localStorage.setItem("liveslip_fav_collapsed", favCollapsed ? "1" : "0");
+      renderFavoriteMonitor();
+    }
     function addFavoriteTeam() {
       const league = document.getElementById("favLeagueSelect").value, sel = document.getElementById("favTeamSelect"), opt = sel.options[sel.selectedIndex];
       if (!opt || !opt.value) return;
@@ -1112,11 +1192,13 @@
         favTeams.push({ league, id: opt.value, abbr, name: opt.dataset.name || "" });
         localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
       }
+      favCollapsed = false; localStorage.setItem("liveslip_fav_collapsed", "0");
       document.getElementById("favPickerBox").classList.remove("open");
       refreshAllTrackedData(true);
     }
     function removeFavoriteTeam(idx) {
-      favTeams.splice(idx, 1); localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams)); renderFavoriteMonitor();
+      favTeams.splice(idx, 1); localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
+      renderScoreboard(currentLeagueGames); renderFavoriteMonitor();
     }
     function teamMatchesFav(teamObj, fav) {
       return (teamObj.id && fav.id && teamObj.id === fav.id) || (teamObj.abbr && fav.abbr && teamObj.abbr.toLowerCase() === fav.abbr.toLowerCase());
@@ -1143,61 +1225,47 @@
         upcomingScanCache[lg] = { ts: Date.now(), games: chunks.flat() };
       }));
     }
-    function getTeamTopLeaders(game, teamAbbr) {
-      const players = Object.values(game.players || {}).filter(p => p.team.toLowerCase() === teamAbbr.toLowerCase());
-      if (game.league === "nba") {
-        return players.sort((a, b) => (b.PTS + b.REB + b.AST) - (a.PTS + a.REB + a.AST)).slice(0, 3)
-          .map(p => ({ name: p.name, stat: `${p.PTS}p • ${p.REB}r • ${p.AST}a` }));
-      }
-      return players.sort((a, b) => (b.PASS_YDS + b.RUSH_YDS * 2 + b.REC_YDS * 2) - (a.PASS_YDS + a.RUSH_YDS * 2 + a.REC_YDS * 2)).slice(0, 3)
-        .map(p => {
-          const parts = [];
-          if (p.PASS_YDS) parts.push(`${p.PASS_YDS} pass`); if (p.RUSH_YDS) parts.push(`${p.RUSH_YDS} rush`);
-          if (p.REC_YDS) parts.push(`${p.REC_YDS} rec`); if (p.ANYTIME_TD) parts.push(`${p.ANYTIME_TD} TD`);
-          return { name: p.name, stat: parts.join(" • ") || `${p.TACKLES_TOT} tkl` };
-        });
-    }
     function renderFavoriteMonitor() {
-      const card = document.getElementById("favTeamCard"), chipsRow = document.getElementById("favSavedChips");
-      const offDayRow = document.getElementById("favOffDayRow"), container = document.getElementById("favGamesContainer");
-      const pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
+      const card = document.getElementById("section-favs"), body = document.getElementById("favBodyPanel");
+      const listEl = document.getElementById("favTeamListCompact"), pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
       if (!favTeams.length) {
-        chipsRow.style.display = "none"; offDayRow.style.display = "none"; container.style.display = "none"; toggleBtn.style.display = "none";
-        pill.innerText = "0"; pill.className = "status-pill st-pre"; card.classList.add("compact-empty"); return;
+        card.classList.add("compact-empty"); body.style.display = "none"; toggleBtn.style.display = "none";
+        pill.innerText = "0"; pill.className = "status-pill st-pre"; return;
       }
-      chipsRow.style.display = "flex";
-      chipsRow.innerHTML = favTeams.map((f, idx) => `<span class="fav-chip"><span>${f.league.toUpperCase()}: ${esc(f.abbr || f.name)}</span><button title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button></span>`).join("");
       const favGames = getFavoriteGamesOnScoreboard();
-      pill.innerText = String(favGames.length); pill.className = `status-pill ${favGames.length ? "st-trail" : "st-pre"}`;
-      const offDayPills = favTeams.map(f => {
-        if (favGames.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))) return "";
-        const tmInfo = (leagueTeamsCache[f.league]?.teams || []).find(t => t.abbr.toLowerCase() === f.abbr.toLowerCase() || t.id === f.id);
-        const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
-        const upcoming = (upcomingScanCache[f.league]?.games || []).filter(g => g.state === "pre" && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))
-          .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0];
-        return `<span class="fav-next-pill">${esc(upcoming ? `${f.abbr}${rec} • Next: ${upcoming.away.abbr} @ ${upcoming.home.abbr} (${upcoming.statusText})` : `${f.abbr}${rec} • Off today`)}</span>`;
-      }).filter(Boolean);
-      if (offDayPills.length) { offDayRow.style.display = "flex"; offDayRow.innerHTML = offDayPills.join(""); } else offDayRow.style.display = "none";
-      if (!favGames.length) { card.classList.remove("compact-empty"); container.style.display = "none"; toggleBtn.style.display = "none"; return; }
-      card.classList.remove("compact-empty"); toggleBtn.style.display = "inline-block";
-      toggleBtn.innerText = favGamesManuallyHidden ? "Show" : "Hide";
-      container.style.display = favGamesManuallyHidden ? "none" : "block";
-      if (favGamesManuallyHidden) return;
-      container.innerHTML = `<div class="spotlight-grid">` + favGames.map(rawG => {
-        const g = gameSummaries[rawG.key] || rawG, isLive = g.state === "in";
-        const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
-        const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
-        const awayLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.away.abbr) : [], homeLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.home.abbr) : [];
-        return `
-          <div class="spotlight-game fav-highlight">
-            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);"><span>★ ${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span><span class="sb-clock">${esc(g.statusText)}</span></div>
-            <div class="scoreboard"><div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div><div class="sb-score">${g.away.score} - ${g.home.score}</div><div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div></div>
-            ${(awayLeaders.length || homeLeaders.length) ? `<div class="leaders-grid"><div><div class="leaders-col-title">${esc(g.away.abbr)} Leaders</div>${awayLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `--`}</div><div><div class="leaders-col-title">${esc(g.home.abbr)} Leaders</div>${homeLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `--`}</div></div>` : ""}
-          </div>`;
-      }).join("") + `</div>`;
+      const liveFavCount = favGames.filter(g => g.state === "in").length;
+      pill.innerText = liveFavCount ? `${liveFavCount} LIVE` : `${favTeams.length}`;
+      pill.className = `status-pill ${liveFavCount ? "st-hit" : favGames.length ? "st-trail" : "st-pre"}`;
+      toggleBtn.style.display = "inline-block";
+      toggleBtn.innerText = favCollapsed ? "Expand" : "Collapse";
+
+      if (favCollapsed) { card.classList.add("compact-empty"); body.style.display = "none"; return; }
+      card.classList.remove("compact-empty"); body.style.display = "block";
+
+      listEl.innerHTML = favTeams.map((f, idx) => {
+        const g = favGames.find(gm => gm.league === f.league && (teamMatchesFav(gm.away, f) || teamMatchesFav(gm.home, f)));
+        let detailHtml = "";
+        if (g) {
+          const isLive = g.state === "in";
+          const aFav = teamMatchesFav(g.away, f), hFav = teamMatchesFav(g.home, f);
+          const aRec = (!isLive && g.away.record) ? ` (${g.away.record})` : "", hRec = (!isLive && g.home.record) ? ` (${g.home.record})` : "";
+          const aName = `<span class="${aFav ? "fav-hi" : ""}">${esc(g.away.abbr)}${esc(aRec)}</span>`;
+          const hName = `<span class="${hFav ? "fav-hi" : ""}">${esc(g.home.abbr)}${esc(hRec)}</span>`;
+          detailHtml = g.state === "pre"
+            ? `${aName} @ ${hName} • ${esc(g.statusText)}`
+            : `${aName} <strong>${g.away.score}</strong> - <strong>${g.home.score}</strong> ${hName} • <span style="color:${isLive ? "#34d399" : "var(--muted)"};">${isLive ? `● ${esc(g.statusText)}` : "FINAL"}</span>`;
+        } else {
+          const tmInfo = (leagueTeamsCache[f.league]?.teams || []).find(t => t.abbr.toLowerCase() === f.abbr.toLowerCase() || t.id === f.id);
+          const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
+          const upcoming = (upcomingScanCache[f.league]?.games || []).filter(ug => ug.state === "pre" && (teamMatchesFav(ug.away, f) || teamMatchesFav(ug.home, f)))
+            .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0];
+          detailHtml = `<span class="fav-hi">★ ${esc(f.name || f.abbr)}</span>${esc(rec)} • ${upcoming ? `Next: ${esc(upcoming.away.abbr)} @ ${esc(upcoming.home.abbr)} (${esc(upcoming.statusText)})` : "Off today"}`;
+        }
+        return `<div class="fav-team-pill"><span>${detailHtml}</span><button class="fav-rm" title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button></div>`;
+      }).join("");
     }
 
-    // EVALUATION, PACE & PAIRED CROSS-TRACK RENDERING
+    // EVALUATION, PACE, LINESCORES & PAIRED CROSS-TRACK
     function findPlayerStats(game, queryName) {
       if (!game || !game.players || !queryName) return null;
       const q = queryName.trim().toLowerCase().replace(/\./g, ""); if (!q) return null;
@@ -1301,7 +1369,6 @@
       const o = parseInt(s, 10);
       return (!o || isNaN(o)) ? w : (o > 0 ? w * (o / 100) : w * (100 / Math.abs(o)));
     }
-
     function getSlipStatus(slip, evals) {
       const hits = evals.filter(e => e.res.css === "st-hit").length, pushes = evals.filter(e => e.res.css === "st-push").length, misses = evals.filter(e => e.res.css === "st-miss").length;
       const allDone = slip.legs.every(l => { const g = gameSummaries[l.gameKey] || scoreboardGames[l.gameKey]; return g && g.state === "post"; });
@@ -1309,6 +1376,22 @@
       if (hits + pushes === slip.legs.length && hits > 0) return { label: "CASHED! 💰", state: "won", hits, settled: true };
       if (allDone && pushes === slip.legs.length) return { label: "PUSH ➖", state: "push", hits, settled: true };
       return { label: `${hits}/${slip.legs.length} Cashed`, state: "live", hits, settled: false };
+    }
+    function toggleHideBusted() { hideBustedSlips = !hideBustedSlips; renderBetslips(); }
+
+    function renderLinescoreHtml(g) {
+      if (g.state === "pre") return "";
+      const al = g.away.linescores || [], hl = g.home.linescores || [], len = Math.max(al.length, hl.length);
+      if (!len) return "";
+      const headers = Array.from({ length: len }, (_, i) => i < 4 ? `Q${i + 1}` : `OT${i - 3}`);
+      return `
+        <table class="linescore-table">
+          <thead><tr><th></th>${headers.map(h => `<th>${h}</th>`).join("")}<th>T</th></tr></thead>
+          <tbody>
+            <tr><td>${esc(g.away.abbr)}</td>${headers.map((_, i) => `<td>${esc(al[i] ?? "-")}</td>`).join("")}<td><strong>${g.away.score}</strong></td></tr>
+            <tr><td>${esc(g.home.abbr)}</td>${headers.map((_, i) => `<td>${esc(hl[i] ?? "-")}</td>`).join("")}<td><strong>${g.home.score}</strong></td></tr>
+          </tbody>
+        </table>`;
     }
 
     function renderPairedGameCard(gameKey, slipEvalsOnGame) {
@@ -1326,16 +1409,12 @@
           const nm = pStats ? pStats.name : leg.player;
           leftTxt = `<strong>${esc(nm)}</strong>${pStats?.team ? ` (${esc(pStats.team)})` : ""} • ${esc(leg.direction === "under" ? "U" : "O")} ${leg.line} ${esc(leg.stat)}`;
         }
-        return `
-          <div class="bet-highlight-row ${cls}">
-            <span>${leftTxt}</span>
-            <span class="status-pill ${res.css}">${res.label}</span>
-          </div>`;
+        return `<div class="bet-highlight-row ${cls}"><span>${leftTxt}</span><span class="status-pill ${res.css}">${res.label}</span></div>`;
       }).join("");
 
       return `
         <div class="spotlight-game">
-          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted);">
             <span>${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">● LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span>
             <span class="sb-clock">${esc(g.statusText)}</span>
           </div>
@@ -1344,16 +1423,16 @@
             <div class="sb-score">${g.away.score} - ${g.home.score}</div>
             <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div>
           </div>
+          ${renderLinescoreHtml(g)}
+          ${(isLive && g.lastPlay) ? `<div class="last-play-line"><strong>Last:</strong> ${esc(g.lastPlay)}</div>` : ""}
           <div class="bet-highlight-box">${highlightedRows}</div>
         </div>`;
     }
 
     function renderBetslips() {
-      const card = document.getElementById("activeSlipsCard");
-      const container = document.getElementById("betslipsContainer");
-      const pill = document.getElementById("activeSlipsPill");
-      const sweatStrip = document.getElementById("sweatStrip");
-      const collapseBtn = document.getElementById("collapseAllBtn"), archiveBtn = document.getElementById("archiveSettledBtn");
+      const card = document.getElementById("section-slips"), container = document.getElementById("betslipsContainer");
+      const pill = document.getElementById("activeSlipsPill"), sweatStrip = document.getElementById("sweatStrip");
+      const collapseBtn = document.getElementById("collapseAllBtn"), archiveBtn = document.getElementById("archiveSettledBtn"), hideBustedBtn = document.getElementById("hideBustedBtn");
 
       document.getElementById("activeCountBadge").innerText = String(betslips.length);
       document.getElementById("historyCountBadge").innerText = String(slipHistory.length);
@@ -1361,54 +1440,52 @@
       pill.className = `status-pill ${betslips.length ? "st-hit" : "st-pre"}`;
 
       if (!betslips.length) {
-        card.classList.add("compact-empty");
-        container.style.display = "none";
-        sweatStrip.style.display = "none"; collapseBtn.style.display = "none"; archiveBtn.style.display = "none";
+        card.classList.add("compact-empty"); container.style.display = "none";
+        sweatStrip.style.display = "none"; collapseBtn.style.display = "none"; archiveBtn.style.display = "none"; hideBustedBtn.style.display = "none";
         return;
       }
 
-      card.classList.remove("compact-empty");
-      container.style.display = "block";
-      let totalRisk = 0, totalToWin = 0, totalLegs = 0, cashedLegs = 0, settledCount = 0;
+      card.classList.remove("compact-empty"); container.style.display = "block";
+      let totalRisk = 0, totalToWin = 0, totalLegs = 0, cashedLegs = 0, settledCount = 0, bustedCount = 0;
 
-      const rowsHtml = betslips.map((slip, sIdx) => {
+      const slipEntries = betslips.map((slip, sIdx) => {
         const evals = slip.legs.map((l, lIdx) => {
           const res = evaluateLeg(l), legUid = `${slip.id}_${lIdx}`;
           if (prevLegStates[legUid] && prevLegStates[legUid] !== "st-hit" && res.css === "st-hit") notifyUser("Leg Cashed! ✅", `${l.description} (${slip.name})`);
           prevLegStates[legUid] = res.css;
           return { leg: l, res };
         });
-        const st = getSlipStatus(slip, evals); if (st.settled) settledCount++;
+        const st = getSlipStatus(slip, evals);
+        if (st.settled) settledCount++;
+        if (st.state === "lost") bustedCount++;
         totalRisk += Number(slip.wager) || 0; totalToWin += calcToWin(slip.wager, slip.odds); totalLegs += slip.legs.length; cashedLegs += st.hits;
+        return { slip, sIdx, evals, st };
+      });
+
+      const visibleEntries = hideBustedSlips ? slipEntries.filter(e => e.st.state !== "lost") : slipEntries;
+      const rowsHtml = visibleEntries.length ? visibleEntries.map(({ slip, sIdx, evals, st }) => {
         const isCollapsed = !!collapsedSlips[slip.id], isSettling = settlingSlipId === slip.id;
         const defRet = st.state === "won" ? ((Number(slip.wager) || 0) + calcToWin(slip.wager, slip.odds)).toFixed(2) : st.state === "push" ? (Number(slip.wager) || 0).toFixed(2) : "0.00";
-
-        // Group THIS slip's evaluated legs by gameKey (live first, then upcoming, then final)
         const byGame = {};
-        evals.forEach(ev => {
-          const k = ev.leg.gameKey || "unmatched";
-          if (!byGame[k]) byGame[k] = [];
-          byGame[k].push(ev);
-        });
+        evals.forEach(ev => { const k = ev.leg.gameKey || "unmatched"; if (!byGame[k]) byGame[k] = []; byGame[k].push(ev); });
         const orderedGameKeys = Object.keys(byGame).sort((a, b) => {
-          const ord = { in: 0, pre: 1, post: 2 };
-          const ga = gameSummaries[a] || scoreboardGames[a], gb = gameSummaries[b] || scoreboardGames[b];
+          const ord = { in: 0, pre: 1, post: 2 }, ga = gameSummaries[a] || scoreboardGames[a], gb = gameSummaries[b] || scoreboardGames[b];
           return (ord[ga?.state] ?? 1) - (ord[gb?.state] ?? 1);
         });
 
         return `
-          <div class="slip-pair-row ${isCollapsed ? "collapsed" : ""}">
-            <!-- LEFT: BETSLIP -->
+          <div class="slip-pair-row ${isCollapsed ? "collapsed" : ""} ${st.state === "lost" ? "busted-dim" : ""}">
             <div class="slip ${st.state === "won" ? "slip-won" : st.state === "lost" ? "slip-lost" : ""}">
               <div class="slip-top">
-                <div><div class="slip-title">${esc(slip.name)} <span style="color:var(--accent); font-size:0.82rem;">(${esc(slip.odds)})</span></div><div class="slip-meta">$${Number(slip.wager).toFixed(2)} wager • <strong>${st.label}</strong></div></div>
+                <div><div class="slip-title">${esc(slip.name)} <span style="color:var(--accent); font-size:0.8rem;">(${esc(slip.odds)})</span></div><div class="slip-meta">$${Number(slip.wager).toFixed(2)} wager • <strong>${st.label}</strong></div></div>
                 <div class="slip-actions">
+                  <button class="small secondary" onclick="editActiveSlip(${slip.id})">Edit</button>
                   <button class="small secondary" onclick="toggleSlipCollapse(${slip.id})">${isCollapsed ? "Expand" : "Minimize"}</button>
                   <button class="small ${st.settled ? "success" : "secondary"}" onclick="openSettleSlip(${slip.id})">Save</button>
-                  <button class="small danger" onclick="deleteSlip(${sIdx})">✕</button>
+                  <button class="small danger" aria-label="Delete slip" onclick="deleteSlip(${sIdx})">✕</button>
                 </div>
               </div>
-              ${isSettling ? `<div class="settle-box"><span>Result:</span><select id="settleOutcome_${slip.id}"><option value="won" ${st.state === "won" ? "selected" : ""}>Won</option><option value="lost" ${st.state === "lost" ? "selected" : ""}>Lost</option><option value="push" ${st.state === "push" ? "selected" : ""}>Push / Void</option></select><span>Return ($):</span><input id="settleReturn_${slip.id}" type="number" step="0.01" value="${defRet}" style="width:90px;" /><button class="small success" onclick="confirmSettleSlip(${sIdx})">Confirm</button><button class="small secondary" onclick="settlingSlipId = null; renderBetslips();">Cancel</button></div>` : ""}
+              ${isSettling ? `<div class="settle-box"><span>Result:</span><select id="settleOutcome_${slip.id}"><option value="won" ${st.state === "won" ? "selected" : ""}>Won</option><option value="lost" ${st.state === "lost" ? "selected" : ""}>Lost</option><option value="push" ${st.state === "push" ? "selected" : ""}>Push / Void</option></select><span>Return ($):</span><input id="settleReturn_${slip.id}" type="number" step="0.01" value="${defRet}" style="width:86px;" /><button class="small success" onclick="confirmSettleSlip(${sIdx})">Confirm</button><button class="small secondary" onclick="settlingSlipId = null; renderBetslips();">Cancel</button></div>` : ""}
               <div class="slip-legs-wrap">${evals.map(({ leg, res }) => {
                 const g = scoreboardGames[leg.gameKey];
                 return `
@@ -1419,14 +1496,12 @@
                   </div>`;
               }).join("")}</div>
             </div>
-
-            <!-- RIGHT: GAMES FOR THIS SLIP ONLY -->
             <div class="paired-games-col">
-              <div class="paired-col-label">Live Games for "${esc(slip.name)}" (${orderedGameKeys.length})</div>
+              <div class="paired-col-label">Paired Games • ${esc(slip.name)} (${orderedGameKeys.length})</div>
               ${orderedGameKeys.map(gk => renderPairedGameCard(gk, byGame[gk])).join("")}
             </div>
           </div>`;
-      }).join("");
+      }).join("") : `<div class="empty">All active slips are currently hidden by "Hide Busted".</div>`;
 
       sweatStrip.style.display = "flex";
       document.getElementById("swSlips").innerText = String(betslips.length);
@@ -1435,6 +1510,9 @@
       document.getElementById("swLegs").innerText = `${cashedLegs}/${totalLegs}`;
       collapseBtn.style.display = betslips.length > 1 ? "inline-block" : "none";
       archiveBtn.style.display = settledCount > 0 ? "inline-block" : "none";
+      hideBustedBtn.style.display = bustedCount > 0 ? "inline-block" : "none";
+      hideBustedBtn.innerText = hideBustedSlips ? `Show Busted (${bustedCount})` : `Hide Busted (${bustedCount})`;
+      hideBustedBtn.classList.toggle("active-pill", hideBustedSlips);
       container.innerHTML = `<div class="paired-slips-stack">${rowsHtml}</div>`;
     }
 
@@ -1450,7 +1528,7 @@
       renderScoreboard(currentLeagueGames); renderBetslips();
     }
 
-    // HISTORY & P&L
+    // HISTORY & P&L (WITH SPORT & BET TYPE BREAKDOWNS)
     function openSettleSlip(id) { settlingSlipId = settlingSlipId === id ? null : id; renderBetslips(); }
     function confirmSettleSlip(sIdx) {
       const slip = betslips[sIdx]; if (!slip) return;
@@ -1487,7 +1565,7 @@
         return `
           <div class="slip">
             <div class="slip-top">
-              <div><div class="slip-title">${esc(h.name)} <span style="color:var(--accent); font-size:0.82rem;">(${esc(h.odds)})</span></div><div class="slip-meta">${new Date(h.settledAt).toLocaleDateString()} • Risked $${w.toFixed(2)} • Returned $${r.toFixed(2)}</div></div>
+              <div><div class="slip-title">${esc(h.name)} <span style="color:var(--accent); font-size:0.8rem;">(${esc(h.odds)})</span></div><div class="slip-meta">${new Date(h.settledAt).toLocaleDateString()} • Risked $${w.toFixed(2)} • Returned $${r.toFixed(2)}</div></div>
               <div class="slip-actions"><span class="status-pill ${badgeCss}">${badgeTxt}</span><button class="small danger" onclick="deleteHistoryItem(${idx})">✕</button></div>
             </div>
             <div class="slip-legs-wrap">${(h.legs || []).map(l => `<div class="leg"><div class="leg-desc">${esc(l.description)}</div></div>`).join("")}</div>
@@ -1496,8 +1574,35 @@
     }
     function deleteHistoryItem(idx) { slipHistory.splice(idx, 1); localStorage.setItem("liveslip_history_v1", JSON.stringify(slipHistory)); renderHistory(); renderBetslips(); }
     function clearHistory() { if (!slipHistory.length || !confirm("Clear all settled slip history?")) return; slipHistory = []; localStorage.setItem("liveslip_history_v1", "[]"); renderHistory(); renderBetslips(); }
+
+    function inferSlipSport(h) {
+      const leagues = [...new Set((h.legs || []).map(l => (l.gameKey || "").split(":")[0]).filter(Boolean))];
+      if (leagues.length === 1) return leagues[0].toUpperCase();
+      return leagues.length > 1 ? "Multi-Sport" : "Other";
+    }
+    function inferSlipBetType(h) {
+      const types = [...new Set((h.legs || []).map(l => l.type).filter(Boolean))];
+      if (types.length !== 1) return "Mixed Parlay";
+      return { player_prop: "Player Props", spread: "Spread", moneyline: "Moneyline", total: "Game Total" }[types[0]] || "Other";
+    }
+    function buildBreakdownCard(title, groupFn) {
+      const buckets = {};
+      slipHistory.forEach(h => {
+        const key = groupFn(h);
+        if (!buckets[key]) buckets[key] = { w: 0, l: 0, p: 0, wagered: 0, returned: 0 };
+        const b = buckets[key];
+        b.wagered += Number(h.wager) || 0; b.returned += Number(h.returned) || 0;
+        if (h.outcome === "won") b.w++; else if (h.outcome === "push") b.p++; else b.l++;
+      });
+      const rows = Object.entries(buckets).map(([k, b]) => {
+        const net = b.returned - b.wagered, roi = b.wagered > 0 ? (net / b.wagered) * 100 : 0;
+        return `<tr><td><strong>${esc(k)}</strong></td><td>${b.w}-${b.l}-${b.p}</td><td>$${b.wagered.toFixed(2)}</td><td class="${net >= 0 ? "pos" : "neg"}"><strong>${net >= 0 ? "+" : "-"}$${Math.abs(net).toFixed(2)}</strong></td><td class="${roi >= 0 ? "pos" : "neg"}">${roi >= 0 ? "+" : ""}${roi.toFixed(1)}%</td></tr>`;
+      }).join("");
+      return `<div class="card"><div class="card-header"><h2>${esc(title)}</h2></div>${rows ? `<table class="history-table"><thead><tr><th>Category</th><th>W-L-P</th><th>Risked</th><th>Net</th><th>ROI</th></tr></thead><tbody>${rows}</tbody></table>` : `<div class="empty">No data yet.</div>`}</div>`;
+    }
+
     function renderPnL() {
-      const summaryEl = document.getElementById("pnlSummaryCards"), tableEl = document.getElementById("pnlTableContainer");
+      const summaryEl = document.getElementById("pnlSummaryCards"), splitsEl = document.getElementById("pnlBreakdowns"), tableEl = document.getElementById("pnlTableContainer");
       let wagered = 0, returned = 0, wins = 0, losses = 0, pushes = 0;
       slipHistory.forEach(h => { wagered += Number(h.wager) || 0; returned += Number(h.returned) || 0; if (h.outcome === "won") wins++; else if (h.outcome === "push") pushes++; else losses++; });
       const net = returned - wagered, roi = wagered > 0 ? (net / wagered) * 100 : 0, decided = wins + losses, winRate = decided > 0 ? (wins / decided) * 100 : 0;
@@ -1508,7 +1613,12 @@
         <div class="pnl-stat"><span>Win Rate</span><strong>${winRate.toFixed(1)}%</strong></div>
         <div class="pnl-stat"><span>Total Wagered</span><strong>$${wagered.toFixed(2)}</strong></div>
         <div class="pnl-stat"><span>Total Returned</span><strong>$${returned.toFixed(2)}</strong></div>`;
-      if (!slipHistory.length) { tableEl.innerHTML = `<div class="empty">No settled bets yet. Once slips are saved to History, your full P&L breakdown appears here.</div>`; return; }
+      if (!slipHistory.length) {
+        splitsEl.innerHTML = "";
+        tableEl.innerHTML = `<div class="empty">No settled bets yet. Once slips are saved to History, your full P&L breakdown appears here.</div>`;
+        return;
+      }
+      splitsEl.innerHTML = buildBreakdownCard("By Sport", inferSlipSport) + buildBreakdownCard("By Bet Type", inferSlipBetType);
       tableEl.innerHTML = `<table class="history-table"><thead><tr><th>Date</th><th>Slip</th><th>Odds</th><th>Wager</th><th>Returned</th><th>Net P&L</th><th>Outcome</th></tr></thead><tbody>${slipHistory.map(h => {
         const w = Number(h.wager) || 0, r = Number(h.returned) || 0, n = r - w;
         return `<tr><td>${new Date(h.settledAt).toLocaleDateString()}</td><td><strong>${esc(h.name)}</strong></td><td>${esc(h.odds)}</td><td>$${w.toFixed(2)}</td><td>$${r.toFixed(2)}</td><td class="${n >= 0 ? "pos" : "neg"}"><strong>${n >= 0 ? "+" : "-"}$${Math.abs(n).toFixed(2)}</strong></td><td><span class="status-pill ${h.outcome === "won" ? "st-hit" : h.outcome === "push" ? "st-push" : "st-miss"}">${h.outcome.toUpperCase()}</span></td></tr>`;
@@ -1548,10 +1658,8 @@
           currentLeagueGames = results[leagues.indexOf(currentLeague)] || [];
           lastScoreboardFetchAt = Date.now();
         }
-        const favKeys = getFavoriteGamesOnScoreboard().filter(g => g.state === "in" || (g.state === "post" && !gameSummaries[g.key]?.players)).map(g => g.key);
         const slipKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))].filter(key => { const g = gameSummaries[key] || scoreboardGames[key]; return !g || g.state !== "post"; });
-        const allKeys = [...new Set([...slipKeys, ...favKeys])];
-        await Promise.all([...allKeys.map(key => { const [lg, id] = key.split(":"); return fetchGameSummary(lg, id); }), favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve()]);
+        await Promise.all([...slipKeys.map(key => { const [lg, id] = key.split(":"); return fetchGameSummary(lg, id); }), favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve()]);
         renderScoreboard(currentLeagueGames); renderFavoriteMonitor(); renderBetslips();
         if (currentView === "pnl") renderPnL();
         document.getElementById("lastUpdated").innerText = `Updated: ${new Date().toLocaleTimeString()}`;
