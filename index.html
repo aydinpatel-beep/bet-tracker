@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,10 +155,7 @@ html
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .nav-btn.active { background: var(--accent); color: #fff; }
     .nav-count {
       display: inline-block;
       background: rgba(255,255,255,0.16);
@@ -194,7 +190,7 @@ html
 
     .tracker-top-grid {
       display: grid;
-      grid-template-columns: 1.08fr 1fr;
+      grid-template-columns: 1.05fr 1fr;
       gap: 16px;
       align-items: start;
       margin-bottom: 16px;
@@ -208,13 +204,12 @@ html
       padding: 16px;
       margin-bottom: 16px;
     }
-    .card.compact-empty {
-      padding: 12px 16px;
-    }
+    .card.compact-empty { padding: 12px 16px; }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -301,7 +296,7 @@ html
       .pending-leg-row-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* SCOREBOARD BROWSER */
+    /* SCOREBOARD BROWSER + YESTERDAY TAB */
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab {
       background: var(--surface-2);
@@ -317,9 +312,9 @@ html
 
     .games-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 10px;
-      max-height: 295px;
+      max-height: 270px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -329,7 +324,10 @@ html
       border-radius: 10px;
       padding: 10px 11px;
     }
-    .game-mini.finished { opacity: 0.55; border-style: dashed; }
+    .game-mini.finished {
+      background: rgba(21, 31, 52, 0.65);
+      border-style: dashed;
+    }
     .game-status {
       display: flex;
       justify-content: space-between;
@@ -337,6 +335,7 @@ html
       color: var(--muted);
       margin-bottom: 6px;
       font-weight: 700;
+      gap: 6px;
     }
     .badge-live { color: var(--green); }
     .team-row {
@@ -344,14 +343,103 @@ html
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin: 3px 0;
+      gap: 6px;
+    }
+    .rec-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
     }
 
-    /* ACTIVE LIVE & UPCOMING GAMES */
+    .yesterday-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .yesterday-toggle-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .yesterday-toggle-btn:hover { border-color: var(--border-hi); }
+    .yesterday-panel {
+      display: none;
+      margin-top: 10px;
+    }
+    .yesterday-panel.open { display: block; }
+
+    /* FAVORITE TEAM MONITOR & ACTIVE GAMES */
+    .fav-picker-box {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .fav-picker-box.open { display: flex; }
+
+    .fav-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .fav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .fav-chip button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 0 2px;
+      font-size: 0.82rem;
+    }
+    .fav-chip button:hover { color: #fca5a5; }
+
+    .fav-offday-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .fav-next-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
     .spotlight-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 12px;
     }
     .spotlight-game {
@@ -359,6 +447,9 @@ html
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+    }
+    .spotlight-game.fav-highlight {
+      border-color: rgba(245, 158, 11, 0.45);
     }
     .scoreboard {
       display: flex;
@@ -369,7 +460,7 @@ html
       margin: 10px 0 4px;
     }
     .sb-team { flex: 1; }
-    .sb-team .abbr { font-size: 1.2rem; font-weight: 800; }
+    .sb-team .abbr { font-size: 1.18rem; font-weight: 800; }
     .sb-team .name { font-size: 0.74rem; color: var(--muted); }
     .sb-score { font-size: 1.85rem; font-weight: 800; letter-spacing: 0.5px; }
     .sb-clock {
@@ -400,6 +491,35 @@ html
       gap: 8px;
     }
     .bet-player-row strong { color: var(--text); }
+
+    .leaders-grid {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .leaders-grid { grid-template-columns: 1fr; } }
+    .leaders-col-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .leader-item {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(36, 50, 79, 0.65);
+      border-radius: 7px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
 
     /* MULTI-BET GRID */
     .slips-grid {
@@ -487,11 +607,7 @@ html
       margin-top: 5px;
       gap: 8px;
     }
-    .pace-tag {
-      color: #93c5fd;
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .pace-tag { color: #93c5fd; font-weight: 600; white-space: nowrap; }
 
     .settle-box {
       margin-top: 10px;
@@ -524,16 +640,8 @@ html
     .pos { color: #34d399; }
     .neg { color: #f87171; }
 
-    .history-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    .history-table th, .history-table td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .history-table th, .history-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     .history-table th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
 
     .empty { color: var(--muted); font-size: 0.84rem; text-align: center; padding: 18px; }
@@ -657,7 +765,7 @@ html
         <!-- SCOREBOARD BROWSER -->
         <div class="card">
           <div class="card-header">
-            <h2>Scoreboard</h2>
+            <h2>Live & Upcoming</h2>
             <div class="tabs">
               <div class="tab active" data-league="nba" onclick="switchLeague('nba')">NBA</div>
               <div class="tab" data-league="nfl" onclick="switchLeague('nfl')">NFL</div>
@@ -667,7 +775,51 @@ html
           <div id="scoreboardList" class="games-list">
             <div class="empty">Loading games...</div>
           </div>
+
+          <!-- YESTERDAY'S & RECENT GAMES TAB -->
+          <div class="yesterday-bar">
+            <button class="yesterday-toggle-btn" onclick="toggleYesterdayGames()">
+              <span id="yesterdayBtnLabel">Yesterday's Games (NBA)</span>
+              <span id="yesterdayArrow">▼</span>
+            </button>
+            <div id="yesterdayPanel" class="yesterday-panel">
+              <div id="yesterdayGamesList" class="games-list" style="max-height:220px;">
+                <div class="empty">Loading previous games...</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- FAVORITE TEAM MONITOR -->
+      <div id="favTeamCard" class="card compact-empty">
+        <div class="card-header">
+          <h2>
+            Favorite Team Monitor
+            <span id="favGamesCountPill" class="status-pill st-pre">0</span>
+          </h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="small secondary" onclick="toggleFavPicker()">+ Add Team</button>
+            <button id="toggleFavPanelBtn" class="small secondary" style="display:none;" onclick="toggleFavPanel()">Hide</button>
+          </div>
+        </div>
+
+        <div id="favPickerBox" class="fav-picker-box">
+          <select id="favLeagueSelect" onchange="loadTeamsForLeague(this.value)">
+            <option value="nba">NBA</option>
+            <option value="nfl">NFL</option>
+            <option value="cfb">CFB</option>
+          </select>
+          <select id="favTeamSelect" style="flex:1; min-width:180px;">
+            <option value="">Loading teams...</option>
+          </select>
+          <button class="small success" onclick="addFavoriteTeam()">Add Favorite</button>
+          <button class="small secondary" onclick="toggleFavPicker()">Close</button>
+        </div>
+
+        <div id="favSavedChips" class="fav-chips-row" style="display:none;"></div>
+        <div id="favOffDayRow" class="fav-offday-line" style="display:none;"></div>
+        <div id="favGamesContainer" style="display:none; margin-top:12px;"></div>
       </div>
 
       <!-- TUCKED-AWAY ACTIVE LIVE & UPCOMING GAMES -->
@@ -751,66 +903,32 @@ html
 
     const STAT_OPTIONS = [
       { group: "NBA Single", items: [
-        ["PTS", "NBA: Points (PTS)"],
-        ["REB", "NBA: Rebounds (REB)"],
-        ["AST", "NBA: Assists (AST)"],
-        ["3PM", "NBA: 3-Pointers Made (3PM)"],
-        ["STL", "NBA: Steals (STL)"],
-        ["BLK", "NBA: Blocks (BLK)"],
-        ["TO", "NBA: Turnovers (TO)"],
-        ["OREB", "NBA: Off. Rebounds (OREB)"],
-        ["DREB", "NBA: Def. Rebounds (DREB)"],
-        ["FGM", "NBA: Field Goals Made (FGM)"],
-        ["FGA", "NBA: Field Goals Att. (FGA)"],
-        ["3PA", "NBA: 3PT Attempted (3PA)"],
-        ["FTM", "NBA: Free Throws Made (FTM)"],
-        ["FTA", "NBA: Free Throws Att. (FTA)"],
-        ["PF", "NBA: Personal Fouls (PF)"],
-        ["MIN", "NBA: Minutes (MIN)"]
+        ["PTS", "NBA: Points (PTS)"], ["REB", "NBA: Rebounds (REB)"], ["AST", "NBA: Assists (AST)"],
+        ["3PM", "NBA: 3-Pointers Made (3PM)"], ["STL", "NBA: Steals (STL)"], ["BLK", "NBA: Blocks (BLK)"],
+        ["TO", "NBA: Turnovers (TO)"], ["OREB", "NBA: Off. Rebounds (OREB)"], ["DREB", "NBA: Def. Rebounds (DREB)"],
+        ["FGM", "NBA: Field Goals Made (FGM)"], ["FGA", "NBA: Field Goals Att. (FGA)"], ["3PA", "NBA: 3PT Attempted (3PA)"],
+        ["FTM", "NBA: Free Throws Made (FTM)"], ["FTA", "NBA: Free Throws Att. (FTA)"],
+        ["PF", "NBA: Personal Fouls (PF)"], ["MIN", "NBA: Minutes (MIN)"]
       ]},
       { group: "NBA Combos & Milestones", items: [
-        ["PRA", "NBA: Pts + Reb + Ast (PRA)"],
-        ["PR", "NBA: Pts + Reb (P+R)"],
-        ["PA", "NBA: Pts + Ast (P+A)"],
-        ["RA", "NBA: Reb + Ast (R+A)"],
-        ["SB", "NBA: Steals + Blocks (Stocks)"],
-        ["DOUBLE_DOUBLE", "NBA: Double-Double"],
-        ["TRIPLE_DOUBLE", "NBA: Triple-Double"]
+        ["PRA", "NBA: Pts + Reb + Ast (PRA)"], ["PR", "NBA: Pts + Reb (P+R)"], ["PA", "NBA: Pts + Ast (P+A)"],
+        ["RA", "NBA: Reb + Ast (R+A)"], ["SB", "NBA: Steals + Blocks (Stocks)"],
+        ["DOUBLE_DOUBLE", "NBA: Double-Double"], ["TRIPLE_DOUBLE", "NBA: Triple-Double"]
       ]},
       { group: "NFL / CFB Passing", items: [
-        ["PASS_YDS", "NFL: Passing Yards"],
-        ["PASS_TD", "NFL: Passing TDs"],
-        ["PASS_COMP", "NFL: Completions"],
-        ["PASS_ATT", "NFL: Pass Attempts"],
-        ["PASS_INT", "NFL: Interceptions Thrown"],
-        ["SACKS_TAKEN", "NFL: QB Sacks Taken"]
+        ["PASS_YDS", "NFL: Passing Yards"], ["PASS_TD", "NFL: Passing TDs"], ["PASS_COMP", "NFL: Completions"],
+        ["PASS_ATT", "NFL: Pass Attempts"], ["PASS_INT", "NFL: Interceptions Thrown"], ["SACKS_TAKEN", "NFL: QB Sacks Taken"]
       ]},
       { group: "NFL / CFB Rushing & Receiving", items: [
-        ["RUSH_YDS", "NFL: Rushing Yards"],
-        ["RUSH_ATT", "NFL: Rushing Attempts"],
-        ["RUSH_TD", "NFL: Rushing TDs"],
-        ["RUSH_LONG", "NFL: Longest Rush"],
-        ["REC", "NFL: Receptions"],
-        ["REC_YDS", "NFL: Receiving Yards"],
-        ["REC_TD", "NFL: Receiving TDs"],
-        ["TARGETS", "NFL: Targets"],
-        ["REC_LONG", "NFL: Longest Reception"],
-        ["RUSH_REC_YDS", "NFL: Rush + Rec Yards"],
-        ["PASS_RUSH_YDS", "NFL: Pass + Rush Yards"],
-        ["TOTAL_YDS", "NFL: Pass + Rush + Rec Yards"],
-        ["ANYTIME_TD", "NFL: Anytime TD (Rush/Rec/Ret)"],
-        ["PASS_RUSH_TD", "NFL: Total TDs (Pass+Rush+Rec)"]
+        ["RUSH_YDS", "NFL: Rushing Yards"], ["RUSH_ATT", "NFL: Rushing Attempts"], ["RUSH_TD", "NFL: Rushing TDs"], ["RUSH_LONG", "NFL: Longest Rush"],
+        ["REC", "NFL: Receptions"], ["REC_YDS", "NFL: Receiving Yards"], ["REC_TD", "NFL: Receiving TDs"], ["TARGETS", "NFL: Targets"], ["REC_LONG", "NFL: Longest Reception"],
+        ["RUSH_REC_YDS", "NFL: Rush + Rec Yards"], ["PASS_RUSH_YDS", "NFL: Pass + Rush Yards"], ["TOTAL_YDS", "NFL: Pass + Rush + Rec Yards"],
+        ["ANYTIME_TD", "NFL: Anytime TD (Rush/Rec/Ret)"], ["PASS_RUSH_TD", "NFL: Total TDs (Pass+Rush+Rec)"]
       ]},
       { group: "NFL / CFB Defense & Kicking", items: [
-        ["TACKLES_TOT", "NFL: Total Tackles"],
-        ["TACKLES_SOLO", "NFL: Solo Tackles"],
-        ["SACKS", "NFL: Defensive Sacks"],
-        ["TFL", "NFL: Tackles for Loss"],
-        ["DEF_INT", "NFL: Defensive Interceptions"],
-        ["FG_MADE", "NFL: Field Goals Made"],
-        ["FG_LONG", "NFL: Longest FG"],
-        ["XP_MADE", "NFL: Extra Points Made"],
-        ["KICK_PTS", "NFL: Kicking Points"]
+        ["TACKLES_TOT", "NFL: Total Tackles"], ["TACKLES_SOLO", "NFL: Solo Tackles"], ["SACKS", "NFL: Defensive Sacks"],
+        ["TFL", "NFL: Tackles for Loss"], ["DEF_INT", "NFL: Defensive Interceptions"],
+        ["FG_MADE", "NFL: Field Goals Made"], ["FG_LONG", "NFL: Longest FG"], ["XP_MADE", "NFL: Extra Points Made"], ["KICK_PTS", "NFL: Kicking Points"]
       ]}
     ];
 
@@ -821,11 +939,19 @@ html
     let gameSummaries = {};
     let leagueFetchTimes = {};
 
+    let yesterdayOpen = false;
+    let yesterdayCache = {}; // { nba: { ts, games } }
+    let leagueTeamsCache = {}; // { nba: [ { id, abbr, name } ] }
+    let favNextGameCache = {}; // { "nba:2": { text, ts } }
+
     let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
     let slipHistory = JSON.parse(localStorage.getItem("liveslip_history_v1") || "[]");
+    let favTeams = JSON.parse(localStorage.getItem("liveslip_fav_teams_v1") || "[]");
+
     let pendingSlip = null;
     let settlingSlipId = null;
     let activeGamesManuallyHidden = false;
+    let favGamesManuallyHidden = false;
     let collapsedSlips = {};
     let prevLegStates = {};
 
@@ -836,12 +962,12 @@ html
     let isRefreshing = false;
     let soundAlertsEnabled = localStorage.getItem("liveslip_alerts") === "1";
 
-    // Init UI controls
     document.getElementById("refreshRateSelect").value = String(refreshIntervalMs);
     document.getElementById("geminiKeyInput").value = localStorage.getItem("tracker_gemini_key") || "";
     document.getElementById("geminiModelSelect").value = localStorage.getItem("tracker_gemini_model") || "gemini-2.5-flash";
     updateOcrBadge();
     updateAlertBtn();
+    updateYesterdayLabel();
 
     function esc(str) {
       return String(str ?? "")
@@ -884,6 +1010,22 @@ html
       document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${view}`));
       if (view === "history") renderHistory();
       if (view === "pnl") renderPnL();
+    }
+
+    function formatShortDate(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function getYesterdayYYYYMMDD() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}${m}${day}`;
     }
 
     // ==========================================
@@ -963,8 +1105,7 @@ html
           img.onerror = () => resolve(reader.result);
           img.onload = () => {
             const maxDim = 1280;
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               const scale = Math.min(maxDim / w, maxDim / h);
               w = Math.round(w * scale);
@@ -989,7 +1130,7 @@ html
       const now = Date.now();
       const needed = ["nba", "nfl", "cfb"].filter(lg => force || !leagueFetchTimes[lg] || (now - leagueFetchTimes[lg] > 45000));
       if (needed.length) {
-        await Promise.all(needed.map(fetchLeagueScoreboard));
+        await Promise.all(needed.map(lg => fetchLeagueScoreboard(lg)));
       }
     }
 
@@ -1007,7 +1148,6 @@ html
         const proxyReady = hasSharedProxy();
         const apiKey = localStorage.getItem("tracker_gemini_key");
 
-        // Run scoreboards and Vision AI in parallel for maximum speed
         const scanPromise = (proxyReady || apiKey)
           ? analyzeWithGeminiVision(compressedUrl, apiKey, proxyReady)
           : analyzeWithTesseractOCR(compressedUrl);
@@ -1244,45 +1384,32 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     function normalizeStatCode(rawStat, desc = "") {
       const s = String(rawStat || "").toUpperCase().replace(/[\s-]+/g, "_").trim();
       const map = {
-        POINTS: "PTS", PT: "PTS",
-        REBOUNDS: "REB", REB: "REB", TOTAL_REBOUNDS: "REB",
-        ASSISTS: "AST", AST: "AST",
-        THREES: "3PM", THREE_POINTERS: "3PM", "3PT": "3PM", "3PTM": "3PM", "3_POINTERS_MADE": "3PM",
-        STEALS: "STL", STL: "STL",
-        BLOCKS: "BLK", BLK: "BLK",
-        TURNOVERS: "TO", TOV: "TO", TO: "TO",
+        POINTS: "PTS", PT: "PTS", REBOUNDS: "REB", REB: "REB", TOTAL_REBOUNDS: "REB",
+        ASSISTS: "AST", AST: "AST", THREES: "3PM", THREE_POINTERS: "3PM", "3PT": "3PM", "3PTM": "3PM", "3_POINTERS_MADE": "3PM",
+        STEALS: "STL", STL: "STL", BLOCKS: "BLK", BLK: "BLK", TURNOVERS: "TO", TOV: "TO", TO: "TO",
         OFFENSIVE_REBOUNDS: "OREB", DEFENSIVE_REBOUNDS: "DREB",
-        FIELD_GOALS_MADE: "FGM", FIELD_GOALS_ATTEMPTED: "FGA",
-        FREE_THROWS_MADE: "FTM", FREE_THROWS_ATTEMPTED: "FTA",
+        FIELD_GOALS_MADE: "FGM", FIELD_GOALS_ATTEMPTED: "FGA", FREE_THROWS_MADE: "FTM", FREE_THROWS_ATTEMPTED: "FTA",
         MINUTES: "MIN", FOULS: "PF", PERSONAL_FOULS: "PF",
         PTS_REB_AST: "PRA", P_R_A: "PRA", "PTS+REB+AST": "PRA",
         PTS_REB: "PR", "PTS+REB": "PR", P_R: "PR", POINTS_REBOUNDS: "PR",
         PTS_AST: "PA", "PTS+AST": "PA", P_A: "PA", POINTS_ASSISTS: "PA",
         REB_AST: "RA", "REB+AST": "RA", R_A: "RA", REBOUNDS_ASSISTS: "RA",
         STL_BLK: "SB", "STL+BLK": "SB", STOCKS: "SB", STEALS_BLOCKS: "SB",
-        DD: "DOUBLE_DOUBLE", DOUBLE_DOUBLE: "DOUBLE_DOUBLE",
-        TD: "TRIPLE_DOUBLE", TRIPLE_DOUBLE: "TRIPLE_DOUBLE",
-        PASSING_YARDS: "PASS_YDS", PASS_YARDS: "PASS_YDS",
-        PASSING_TDS: "PASS_TD", PASS_TDS: "PASS_TD", PASSING_TOUCHDOWNS: "PASS_TD",
-        COMPLETIONS: "PASS_COMP", PASS_COMPLETIONS: "PASS_COMP",
-        PASS_ATTEMPTS: "PASS_ATT", PASSING_ATTEMPTS: "PASS_ATT",
+        DD: "DOUBLE_DOUBLE", DOUBLE_DOUBLE: "DOUBLE_DOUBLE", TD: "TRIPLE_DOUBLE", TRIPLE_DOUBLE: "TRIPLE_DOUBLE",
+        PASSING_YARDS: "PASS_YDS", PASS_YARDS: "PASS_YDS", PASSING_TDS: "PASS_TD", PASS_TDS: "PASS_TD", PASSING_TOUCHDOWNS: "PASS_TD",
+        COMPLETIONS: "PASS_COMP", PASS_COMPLETIONS: "PASS_COMP", PASS_ATTEMPTS: "PASS_ATT", PASSING_ATTEMPTS: "PASS_ATT",
         INTERCEPTIONS: "PASS_INT", INT_THROWN: "PASS_INT",
-        RUSHING_YARDS: "RUSH_YDS", RUSH_YARDS: "RUSH_YDS",
-        RUSHING_ATTEMPTS: "RUSH_ATT", CARRIES: "RUSH_ATT", RUSH_ATTEMPTS: "RUSH_ATT",
+        RUSHING_YARDS: "RUSH_YDS", RUSH_YARDS: "RUSH_YDS", RUSHING_ATTEMPTS: "RUSH_ATT", CARRIES: "RUSH_ATT", RUSH_ATTEMPTS: "RUSH_ATT",
         RUSHING_TDS: "RUSH_TD", LONGEST_RUSH: "RUSH_LONG",
-        RECEPTIONS: "REC", CATCHES: "REC",
-        RECEIVING_YARDS: "REC_YDS", REC_YARDS: "REC_YDS",
-        RECEIVING_TDS: "REC_TD", LONGEST_RECEPTION: "REC_LONG",
-        TARGETS: "TARGETS", TGTS: "TARGETS",
+        RECEPTIONS: "REC", CATCHES: "REC", RECEIVING_YARDS: "REC_YDS", REC_YARDS: "REC_YDS",
+        RECEIVING_TDS: "REC_TD", LONGEST_RECEPTION: "REC_LONG", TARGETS: "TARGETS", TGTS: "TARGETS",
         RUSH_REC_YDS: "RUSH_REC_YDS", RUSHING_RECEIVING_YARDS: "RUSH_REC_YDS",
         PASS_RUSH_YDS: "PASS_RUSH_YDS", PASSING_RUSHING_YARDS: "PASS_RUSH_YDS",
-        ANYTIME_TOUCHDOWN: "ANYTIME_TD", TOUCHDOWN: "ANYTIME_TD", TD: "ANYTIME_TD",
-        TOTAL_TACKLES: "TACKLES_TOT", TACKLES: "TACKLES_TOT",
-        SOLO_TACKLES: "TACKLES_SOLO",
-        SACKS: "SACKS", TACKLES_FOR_LOSS: "TFL",
-        DEFENSIVE_INTERCEPTIONS: "DEF_INT",
-        FIELD_GOALS_MADE_K: "FG_MADE", FG_MADE: "FG_MADE",
-        LONGEST_FIELD_GOAL: "FG_LONG", EXTRA_POINTS_MADE: "XP_MADE", KICKING_POINTS: "KICK_PTS"
+        ANYTIME_TOUCHDOWN: "ANYTIME_TD", TOUCHDOWN: "ANYTIME_TD",
+        TOTAL_TACKLES: "TACKLES_TOT", TACKLES: "TACKLES_TOT", SOLO_TACKLES: "TACKLES_SOLO",
+        SACKS: "SACKS", TACKLES_FOR_LOSS: "TFL", DEFENSIVE_INTERCEPTIONS: "DEF_INT",
+        FIELD_GOALS_MADE_K: "FG_MADE", FG_MADE: "FG_MADE", LONGEST_FIELD_GOAL: "FG_LONG",
+        EXTRA_POINTS_MADE: "XP_MADE", KICKING_POINTS: "KICK_PTS"
       };
       if (map[s]) return map[s];
       if (/DOUBLE[\s-]*DOUBLE/i.test(desc)) return "DOUBLE_DOUBLE";
@@ -1325,11 +1452,8 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
       const allGames = Object.values(scoreboardGames);
       const hint = leg.teamOrMatchup || leg.team || leg.description || "";
       const sorted = [...allGames].sort((a, b) => (a.league === leg.league ? -1 : 1));
-
       for (const g of sorted) {
-        if (teamMatchesQuery(g.away, hint) || teamMatchesQuery(g.home, hint)) {
-          return { key: g.key, matched: true };
-        }
+        if (teamMatchesQuery(g.away, hint) || teamMatchesQuery(g.home, hint)) return { key: g.key, matched: true };
       }
       return { key: sorted[0]?.key || "", matched: false };
     }
@@ -1374,13 +1498,13 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         return;
       }
 
-      document.getElementById("ocrStatus").innerHTML = `<strong style="color:#34d399">Found ${mappedLegs.length} leg(s)</strong> • Matched ${matchedCount}/${mappedLegs.length} to live games.`;
+      document.getElementById("ocrStatus").innerHTML = `<strong style="color:#34d399">Found ${mappedLegs.length} leg(s)</strong> • Matched ${matchedCount}/${mappedLegs.length} to games.`;
       renderPendingSlipReview();
     }
 
     async function openManualSlipBuilder() {
       await ensureAllScoreboardsFresh(false);
-      const firstGame = Object.values(scoreboardGames)[0];
+      const firstGame = Object.values(scoreboardGames).find(g => g.state !== "post") || Object.values(scoreboardGames)[0];
       pendingSlip = {
         name: "Custom Slip",
         wager: 25,
@@ -1388,12 +1512,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         legs: [{
           gameKey: firstGame?.key || "",
           type: "player_prop",
-          team: "",
-          player: "",
-          stat: "PTS",
-          direction: "over",
-          line: 20.5,
-          description: ""
+          team: "", player: "", stat: "PTS", direction: "over", line: 20.5, description: ""
         }]
       };
       document.getElementById("ocrPreviewBox").style.display = "block";
@@ -1403,16 +1522,10 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
 
     function addBlankPendingLeg() {
       if (!pendingSlip) return;
-      const firstGame = Object.values(scoreboardGames)[0];
+      const firstGame = Object.values(scoreboardGames).find(g => g.state !== "post") || Object.values(scoreboardGames)[0];
       pendingSlip.legs.push({
         gameKey: firstGame?.key || "",
-        type: "player_prop",
-        team: "",
-        player: "",
-        stat: "PTS",
-        direction: "over",
-        line: 19.5,
-        description: ""
+        type: "player_prop", team: "", player: "", stat: "PTS", direction: "over", line: 19.5, description: ""
       });
       renderPendingSlipReview();
     }
@@ -1528,8 +1641,73 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     }
 
     // ==========================================
-    // 6. ESPN API FETCHING & FULL NBA/NFL PARSING
+    // 6. ESPN API FETCHING (LIVE, YESTERDAY, TEAMS)
     // ==========================================
+    function extractRecord(compObj) {
+      const recs = compObj?.records || compObj?.record || [];
+      if (!Array.isArray(recs) || !recs.length) return "";
+      const total = recs.find(r => r.type === "total" || (r.name || "").toLowerCase() === "overall") || recs[0];
+      return total?.summary || total?.displayValue || "";
+    }
+
+    function parseScoreboardEvents(data, league) {
+      return (data.events || []).map(ev => {
+        const comp = ev.competitions[0];
+        const awayComp = comp.competitors.find(c => c.homeAway === "away") || comp.competitors[1];
+        const homeComp = comp.competitors.find(c => c.homeAway === "home") || comp.competitors[0];
+        const st = comp.status?.type || {};
+
+        const parsed = {
+          key: `${league}:${ev.id}`,
+          league,
+          id: ev.id,
+          date: ev.date || "",
+          dateLabel: formatShortDate(ev.date),
+          state: st.state || "pre",
+          statusText: st.shortDetail || st.description || "Scheduled",
+          away: {
+            id: String(awayComp.team.id || ""),
+            abbr: awayComp.team.abbreviation,
+            name: awayComp.team.shortDisplayName || awayComp.team.displayName,
+            fullName: awayComp.team.displayName,
+            record: extractRecord(awayComp),
+            score: parseInt(awayComp.score || "0", 10)
+          },
+          home: {
+            id: String(homeComp.team.id || ""),
+            abbr: homeComp.team.abbreviation,
+            name: homeComp.team.shortDisplayName || homeComp.team.displayName,
+            fullName: homeComp.team.displayName,
+            record: extractRecord(homeComp),
+            score: parseInt(homeComp.score || "0", 10)
+          }
+        };
+        const prev = scoreboardGames[parsed.key] || {};
+        scoreboardGames[parsed.key] = {
+          ...prev,
+          ...parsed,
+          away: { ...(prev.away || {}), ...parsed.away, record: parsed.away.record || prev.away?.record || "" },
+          home: { ...(prev.home || {}), ...parsed.home, record: parsed.home.record || prev.home?.record || "" }
+        };
+        return scoreboardGames[parsed.key];
+      });
+    }
+
+    async function fetchLeagueScoreboard(league, dateParam = "") {
+      try {
+        const url = dateParam
+          ? `${ESPN_ENDPOINTS[league]}/scoreboard?dates=${dateParam}`
+          : `${ESPN_ENDPOINTS[league]}/scoreboard`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!dateParam) leagueFetchTimes[league] = Date.now();
+        return parseScoreboardEvents(data, league);
+      } catch (_) {
+        return [];
+      }
+    }
+
     function parseMadeAttempt(raw, index = 0) {
       const parts = String(raw || "").split(/[-/]/);
       return parseFloat(parts[index]) || 0;
@@ -1538,10 +1716,8 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     function createEmptyPlayer(name, team) {
       return {
         name, team,
-        // NBA
         PTS: 0, REB: 0, OREB: 0, DREB: 0, AST: 0, "3PM": 0, "3PA": 0,
         FGM: 0, FGA: 0, FTM: 0, FTA: 0, STL: 0, BLK: 0, TO: 0, PF: 0, MIN: 0,
-        // NFL/CFB
         PASS_YDS: 0, PASS_TD: 0, PASS_COMP: 0, PASS_ATT: 0, PASS_INT: 0, SACKS_TAKEN: 0,
         RUSH_YDS: 0, RUSH_ATT: 0, RUSH_TD: 0, RUSH_LONG: 0,
         REC: 0, REC_YDS: 0, REC_TD: 0, TARGETS: 0, REC_LONG: 0,
@@ -1549,46 +1725,6 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         TACKLES_TOT: 0, TACKLES_SOLO: 0, SACKS: 0, TFL: 0, DEF_INT: 0,
         FG_MADE: 0, FG_ATT: 0, FG_LONG: 0, XP_MADE: 0, KICK_PTS: 0
       };
-    }
-
-    async function fetchLeagueScoreboard(league) {
-      try {
-        const res = await fetch(`${ESPN_ENDPOINTS[league]}/scoreboard`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        leagueFetchTimes[league] = Date.now();
-
-        return (data.events || []).map(ev => {
-          const comp = ev.competitions[0];
-          const awayComp = comp.competitors.find(c => c.homeAway === "away") || comp.competitors[1];
-          const homeComp = comp.competitors.find(c => c.homeAway === "home") || comp.competitors[0];
-          const st = comp.status?.type || {};
-
-          const parsed = {
-            key: `${league}:${ev.id}`,
-            league,
-            id: ev.id,
-            state: st.state || "pre",
-            statusText: st.shortDetail || st.description || "Scheduled",
-            away: {
-              abbr: awayComp.team.abbreviation,
-              name: awayComp.team.shortDisplayName || awayComp.team.displayName,
-              fullName: awayComp.team.displayName,
-              score: parseInt(awayComp.score || "0", 10)
-            },
-            home: {
-              abbr: homeComp.team.abbreviation,
-              name: homeComp.team.shortDisplayName || homeComp.team.displayName,
-              fullName: homeComp.team.displayName,
-              score: parseInt(homeComp.score || "0", 10)
-            }
-          };
-          scoreboardGames[parsed.key] = { ...(scoreboardGames[parsed.key] || {}), ...parsed };
-          return parsed;
-        });
-      } catch (_) {
-        return [];
-      }
     }
 
     async function fetchGameSummary(league, eventId) {
@@ -1599,9 +1735,9 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         const data = await res.json();
 
         const baseGame = scoreboardGames[key] || {
-          key, league, id: eventId, state: "pre", statusText: "Scheduled",
-          away: { abbr: "AWY", name: "Away", fullName: "Away", score: 0 },
-          home: { abbr: "HME", name: "Home", fullName: "Home", score: 0 }
+          key, league, id: eventId, date: "", dateLabel: "", state: "pre", statusText: "Scheduled",
+          away: { id: "", abbr: "AWY", name: "Away", fullName: "Away", record: "", score: 0 },
+          home: { id: "", abbr: "HME", name: "Home", fullName: "Home", record: "", score: 0 }
         };
 
         const comp = data.header?.competitions?.[0];
@@ -1610,19 +1746,27 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
           const homeComp = comp.competitors.find(c => c.homeAway === "home");
           baseGame.state = comp.status?.type?.state || baseGame.state;
           baseGame.statusText = comp.status?.type?.shortDetail || baseGame.statusText;
+          if (comp.date) {
+            baseGame.date = comp.date;
+            baseGame.dateLabel = formatShortDate(comp.date);
+          }
           if (awayComp) {
             baseGame.away = {
+              id: String(awayComp.team?.id || baseGame.away.id || ""),
               abbr: awayComp.team?.abbreviation || baseGame.away.abbr,
               name: awayComp.team?.shortDisplayName || awayComp.team?.displayName || baseGame.away.name,
               fullName: awayComp.team?.displayName || baseGame.away.fullName,
+              record: extractRecord(awayComp) || baseGame.away.record || "",
               score: parseInt(awayComp.score || "0", 10)
             };
           }
           if (homeComp) {
             baseGame.home = {
+              id: String(homeComp.team?.id || baseGame.home.id || ""),
               abbr: homeComp.team?.abbreviation || baseGame.home.abbr,
               name: homeComp.team?.shortDisplayName || homeComp.team?.displayName || baseGame.home.name,
               fullName: homeComp.team?.displayName || baseGame.home.fullName,
+              record: extractRecord(homeComp) || baseGame.home.record || "",
               score: parseInt(homeComp.score || "0", 10)
             };
           }
@@ -1724,7 +1868,323 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     }
 
     // ==========================================
-    // 7. LEG EVALUATION, PACE & RENDERING
+    // 7. YESTERDAY'S & RECENT FINISHED GAMES
+    // ==========================================
+    function updateYesterdayLabel() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      const yStr = d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      document.getElementById("yesterdayBtnLabel").innerText =
+        currentLeague === "nba"
+          ? `Yesterday's Games (${currentLeague.toUpperCase()} • ${yStr})`
+          : `Yesterday & Recent Finals (${currentLeague.toUpperCase()})`;
+    }
+
+    async function toggleYesterdayGames() {
+      yesterdayOpen = !yesterdayOpen;
+      document.getElementById("yesterdayPanel").classList.toggle("open", yesterdayOpen);
+      document.getElementById("yesterdayArrow").innerText = yesterdayOpen ? "▲" : "▼";
+      if (yesterdayOpen) await loadAndRenderYesterdayGames(currentLeague);
+    }
+
+    async function loadAndRenderYesterdayGames(league, force = false) {
+      const list = document.getElementById("yesterdayGamesList");
+      const cached = yesterdayCache[league];
+      if (!force && cached && (Date.now() - cached.ts < 120000)) {
+        renderYesterdayList(cached.games);
+        return;
+      }
+
+      list.innerHTML = `<div class="empty">Loading previous ${league.toUpperCase()} games...</div>`;
+      const yGames = await fetchLeagueScoreboard(league, getYesterdayYYYYMMDD());
+      const currentFinals = Object.values(scoreboardGames).filter(g => g.league === league && g.state === "post");
+
+      const byKey = {};
+      [...yGames, ...currentFinals].filter(g => g.state === "post").forEach(g => {
+        byKey[g.key] = g;
+      });
+
+      const merged = Object.values(byKey).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      yesterdayCache[league] = { ts: Date.now(), games: merged };
+      renderYesterdayList(merged);
+    }
+
+    function renderYesterdayList(games) {
+      const list = document.getElementById("yesterdayGamesList");
+      if (!games.length) {
+        list.innerHTML = `<div class="empty">No finished ${currentLeague.toUpperCase()} games found from yesterday or this week.</div>`;
+        return;
+      }
+
+      list.innerHTML = games.map(g => {
+        const awayRec = g.away.record ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : "";
+        const homeRec = g.home.record ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : "";
+        return `
+          <div class="game-mini finished">
+            <div class="game-status">
+              <span>FINAL • ${esc(g.dateLabel || "Recent")}</span>
+              <span>${g.league.toUpperCase()}</span>
+            </div>
+            <div class="team-row"><span>${esc(g.away.abbr)} ${awayRec}</span><span>${g.away.score}</span></div>
+            <div class="team-row"><span>${esc(g.home.abbr)} ${homeRec}</span><span>${g.home.score}</span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 8. FAVORITE TEAM MONITOR & LEADERS
+    // ==========================================
+    function toggleFavPicker() {
+      const box = document.getElementById("favPickerBox");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) {
+        loadTeamsForLeague(document.getElementById("favLeagueSelect").value);
+      }
+    }
+
+    function toggleFavPanel() {
+      favGamesManuallyHidden = !favGamesManuallyHidden;
+      renderFavoriteMonitor();
+    }
+
+    async function loadTeamsForLeague(league) {
+      const sel = document.getElementById("favTeamSelect");
+      if (leagueTeamsCache[league]) {
+        populateTeamSelect(leagueTeamsCache[league]);
+        return;
+      }
+      sel.innerHTML = `<option value="">Loading ${league.toUpperCase()} teams...</option>`;
+      try {
+        const res = await fetch(`${ESPN_ENDPOINTS[league]}/teams?limit=500`);
+        const data = await res.json();
+        const rawTeams = data.sports?.[0]?.leagues?.[0]?.teams || [];
+        const teams = rawTeams.map(t => ({
+          id: String(t.team.id),
+          abbr: t.team.abbreviation,
+          name: t.team.displayName
+        })).sort((a, b) => a.name.localeCompare(b.name));
+        leagueTeamsCache[league] = teams;
+        populateTeamSelect(teams);
+      } catch (_) {
+        sel.innerHTML = `<option value="">Failed to load teams</option>`;
+      }
+    }
+
+    function populateTeamSelect(teams) {
+      const sel = document.getElementById("favTeamSelect");
+      sel.innerHTML = teams.map(t =>
+        `<option value="${esc(t.id)}" data-abbr="${esc(t.abbr)}" data-name="${esc(t.name)}">${esc(t.name)} (${esc(t.abbr)})</option>`
+      ).join("");
+    }
+
+    function addFavoriteTeam() {
+      const league = document.getElementById("favLeagueSelect").value;
+      const sel = document.getElementById("favTeamSelect");
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt || !opt.value) return;
+
+      const exists = favTeams.some(f => f.league === league && f.id === opt.value);
+      if (!exists) {
+        favTeams.push({
+          league,
+          id: opt.value,
+          abbr: opt.dataset.abbr || "",
+          name: opt.dataset.name || ""
+        });
+        localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
+      }
+      document.getElementById("favPickerBox").classList.remove("open");
+      refreshAllTrackedData(true);
+    }
+
+    function removeFavoriteTeam(idx) {
+      favTeams.splice(idx, 1);
+      localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
+      renderFavoriteMonitor();
+    }
+
+    function getFavoriteGamesOnScoreboard() {
+      if (!favTeams.length) return [];
+      const matches = [];
+      const seen = new Set();
+
+      Object.values(scoreboardGames).forEach(g => {
+        // Only show live, upcoming, or today's finished scoreboard games (not old yesterday archive entries)
+        const isMatched = favTeams.some(f =>
+          f.league === g.league && (
+            (g.away.id && g.away.id === f.id) ||
+            (g.home.id && g.home.id === f.id) ||
+            g.away.abbr.toLowerCase() === f.abbr.toLowerCase() ||
+            g.home.abbr.toLowerCase() === f.abbr.toLowerCase()
+          )
+        );
+        if (isMatched && !seen.has(g.key)) {
+          // Keep live/pre or games played today/within 24h
+          const ageHours = g.date ? (Date.now() - new Date(g.date).getTime()) / 3600000 : 0;
+          if (g.state !== "post" || ageHours < 18) {
+            seen.add(g.key);
+            matches.push(g);
+          }
+        }
+      });
+      return matches;
+    }
+
+    async function refreshFavOffDaySchedule() {
+      const offDayFavs = favTeams.filter(f => {
+        const hasToday = getFavoriteGamesOnScoreboard().some(g =>
+          g.league === f.league && (
+            g.away.id === f.id || g.home.id === f.id ||
+            g.away.abbr.toLowerCase() === f.abbr.toLowerCase() ||
+            g.home.abbr.toLowerCase() === f.abbr.toLowerCase()
+          )
+        );
+        return !hasToday;
+      });
+
+      await Promise.all(offDayFavs.map(async f => {
+        const cacheKey = `${f.league}:${f.id}`;
+        const existing = favNextGameCache[cacheKey];
+        if (existing && (Date.now() - existing.ts < 600000)) return;
+        try {
+          const res = await fetch(`${ESPN_ENDPOINTS[f.league]}/teams/${f.id}`);
+          const data = await res.json();
+          const nextEv = data.team?.nextEvent?.[0];
+          const rec = data.team?.record?.items?.[0]?.summary || "";
+          let text = `${f.abbr}${rec ? ` (${rec})` : ""}: No game scheduled`;
+          if (nextEv) {
+            const dStr = formatShortDate(nextEv.date);
+            const tStr = new Date(nextEv.date).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+            text = `${f.abbr}${rec ? ` (${rec})` : ""} • Next: ${nextEv.shortName || nextEv.name} (${dStr} ${tStr})`;
+          }
+          favNextGameCache[cacheKey] = { text, ts: Date.now() };
+        } catch (_) {}
+      }));
+    }
+
+    function getTeamTopLeaders(game, teamAbbr) {
+      const players = Object.values(game.players || {}).filter(p => p.team.toLowerCase() === teamAbbr.toLowerCase());
+      if (game.league === "nba") {
+        return players
+          .sort((a, b) => (b.PTS + b.REB + b.AST) - (a.PTS + a.REB + a.AST))
+          .slice(0, 3)
+          .map(p => ({ name: p.name, stat: `${p.PTS}p • ${p.REB}r • ${p.AST}a` }));
+      }
+      return players
+        .sort((a, b) => (b.PASS_YDS + b.RUSH_YDS * 2 + b.REC_YDS * 2) - (a.PASS_YDS + a.RUSH_YDS * 2 + a.REC_YDS * 2))
+        .slice(0, 3)
+        .map(p => {
+          const parts = [];
+          if (p.PASS_YDS) parts.push(`${p.PASS_YDS} pass`);
+          if (p.RUSH_YDS) parts.push(`${p.RUSH_YDS} rush`);
+          if (p.REC_YDS) parts.push(`${p.REC_YDS} rec`);
+          if (p.ANYTIME_TD) parts.push(`${p.ANYTIME_TD} TD`);
+          return { name: p.name, stat: parts.join(" • ") || `${p.TACKLES_TOT} tkl` };
+        });
+    }
+
+    function renderFavoriteMonitor() {
+      const card = document.getElementById("favTeamCard");
+      const chipsRow = document.getElementById("favSavedChips");
+      const offDayRow = document.getElementById("favOffDayRow");
+      const container = document.getElementById("favGamesContainer");
+      const pill = document.getElementById("favGamesCountPill");
+      const toggleBtn = document.getElementById("toggleFavPanelBtn");
+
+      if (!favTeams.length) {
+        chipsRow.style.display = "none";
+        offDayRow.style.display = "none";
+        container.style.display = "none";
+        toggleBtn.style.display = "none";
+        pill.innerText = "0";
+        pill.className = "status-pill st-pre";
+        card.classList.add("compact-empty");
+        return;
+      }
+
+      chipsRow.style.display = "flex";
+      chipsRow.innerHTML = favTeams.map((f, idx) => `
+        <span class="fav-chip">
+          <span>${f.league.toUpperCase()}: ${esc(f.abbr || f.name)}</span>
+          <button title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button>
+        </span>
+      `).join("");
+
+      const favGames = getFavoriteGamesOnScoreboard();
+      pill.innerText = String(favGames.length);
+      pill.className = `status-pill ${favGames.length ? "st-trail" : "st-pre"}`;
+
+      // Show next scheduled game pills for favorites not playing today
+      const offDayPills = favTeams.map(f => {
+        const playingToday = favGames.some(g =>
+          g.league === f.league && (g.away.id === f.id || g.home.id === f.id || g.away.abbr === f.abbr || g.home.abbr === f.abbr)
+        );
+        if (playingToday) return "";
+        const cached = favNextGameCache[`${f.league}:${f.id}`];
+        return `<span class="fav-next-pill">${esc(cached ? cached.text : `${f.abbr}: Off today`)}</span>`;
+      }).filter(Boolean);
+
+      if (offDayPills.length) {
+        offDayRow.style.display = "flex";
+        offDayRow.innerHTML = offDayPills.join("");
+      } else {
+        offDayRow.style.display = "none";
+      }
+
+      if (!favGames.length) {
+        card.classList.remove("compact-empty");
+        container.style.display = "none";
+        toggleBtn.style.display = "none";
+        return;
+      }
+
+      card.classList.remove("compact-empty");
+      toggleBtn.style.display = "inline-block";
+      toggleBtn.innerText = favGamesManuallyHidden ? "Show" : "Hide";
+      container.style.display = favGamesManuallyHidden ? "none" : "block";
+      if (favGamesManuallyHidden) return;
+
+      container.innerHTML = `<div class="spotlight-grid">` + favGames.map(rawG => {
+        const g = gameSummaries[rawG.key] || rawG;
+        const isLive = g.state === "in";
+        // Hide records while live; show when pre or post!
+        const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
+        const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
+
+        const awayLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.away.abbr) : [];
+        const homeLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.home.abbr) : [];
+
+        return `
+          <div class="spotlight-game fav-highlight">
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
+              <span>★ ${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span>
+              <span class="sb-clock">${esc(g.statusText)}</span>
+            </div>
+            <div class="scoreboard">
+              <div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div>
+              <div class="sb-score">${g.away.score} - ${g.home.score}</div>
+              <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div>
+            </div>
+            ${(awayLeaders.length || homeLeaders.length) ? `
+              <div class="leaders-grid">
+                <div>
+                  <div class="leaders-col-title">${esc(g.away.abbr)} Leaders</div>
+                  ${awayLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `<div style="font-size:0.72rem;color:var(--muted);">--</div>`}
+                </div>
+                <div>
+                  <div class="leaders-col-title">${esc(g.home.abbr)} Leaders</div>
+                  ${homeLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `<div style="font-size:0.72rem;color:var(--muted);">--</div>`}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    // ==========================================
+    // 9. LEG EVALUATION, PACE & RENDERING
     // ==========================================
     function findPlayerStats(game, queryName) {
       if (!game || !game.players || !queryName) return null;
@@ -1779,7 +2239,6 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
       if (txt.includes("end of 3rd")) return 0.75;
       if (txt.includes("ot")) return 1.0;
 
-      const m = txt.match(/(?:q|1st|2nd|3rd|4th)?\s*([1-4])?(?:st|nd|rd|th)?\s*[-•]?\s*(\d{1,2}):(\d{2})/);
       const qMatch = txt.match(/(?:q|quarter\s*)([1-4])|([1-4])(?:st|nd|rd|th)/);
       const clockMatch = txt.match(/(\d{1,2}):(\d{2})/);
       if (!qMatch || !clockMatch) return null;
@@ -1787,7 +2246,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
       const q = parseInt(qMatch[1] || qMatch[2], 10);
       const minsLeft = parseInt(clockMatch[1], 10) + parseInt(clockMatch[2], 10) / 60;
       const elapsed = ((q - 1) * qLen) + Math.max(0, qLen - minsLeft);
-      if (elapsed < 3) return null; // avoid wild early-Q1 projections
+      if (elapsed < 3) return null;
       return Math.min(1, elapsed / totalMins);
     }
 
@@ -1840,7 +2299,6 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         return { label: `Live: ${totalPts}`, css: "st-win", pct, detail: `Total: ${totalPts} vs ${leg.direction.toUpperCase()} ${leg.line}`, pace };
       }
 
-      // PLAYER PROP
       const pStats = findPlayerStats(game, leg.player);
       const current = computeStatValue(pStats, leg.stat);
       const isDouble = leg.stat === "DOUBLE_DOUBLE" || leg.stat === "TRIPLE_DOUBLE";
@@ -1888,24 +2346,31 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
 
     function renderScoreboard(games) {
       const list = document.getElementById("scoreboardList");
-      if (!games.length) {
-        list.innerHTML = `<div class="empty">No games found for ${currentLeague.toUpperCase()} right now.</div>`;
+      // Filter ONLY Live ("in") & Upcoming ("pre") games for the main scoreboard
+      const activeOnly = games.filter(g => g.state === "in" || g.state === "pre");
+
+      if (!activeOnly.length) {
+        list.innerHTML = `<div class="empty">No live or upcoming ${currentLeague.toUpperCase()} games on today's slate. Check Yesterday's Games below!</div>`;
         return;
       }
-      const order = { in: 0, pre: 1, post: 2 };
-      const sorted = [...games].sort((a, b) => (order[a.state] ?? 1) - (order[b.state] ?? 1));
+
+      const order = { in: 0, pre: 1 };
+      const sorted = [...activeOnly].sort((a, b) => (order[a.state] ?? 1) - (order[b.state] ?? 1));
 
       list.innerHTML = sorted.map(g => {
-        const isDone = g.state === "post";
         const isLive = g.state === "in";
+        // Show team records only while NOT live (upcoming "pre"); hide once game starts!
+        const awayRec = (!isLive && g.away.record) ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : "";
+        const homeRec = (!isLive && g.home.record) ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : "";
+
         return `
-          <div class="game-mini ${isDone ? "finished" : ""}">
+          <div class="game-mini">
             <div class="game-status">
-              <span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : isDone ? "FINAL" : esc(g.statusText)}</span>
+              <span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : esc(g.statusText)}</span>
               <span>${isLive ? esc(g.statusText) : g.league.toUpperCase()}</span>
             </div>
-            <div class="team-row"><span>${esc(g.away.abbr)} (${esc(g.away.name)})</span><span>${g.away.score}</span></div>
-            <div class="team-row"><span>${esc(g.home.abbr)} (${esc(g.home.name)})</span><span>${g.home.score}</span></div>
+            <div class="team-row"><span>${esc(g.away.abbr)} ${awayRec}</span><span>${isLive ? g.away.score : ""}</span></div>
+            <div class="team-row"><span>${esc(g.home.abbr)} ${homeRec}</span><span>${isLive ? g.home.score : ""}</span></div>
           </div>
         `;
       }).join("");
@@ -1948,7 +2413,10 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         const g = gameSummaries[key] || scoreboardGames[key];
         if (!g) return "";
 
-        // ONLY collect player_prop legs on THIS game
+        const isLive = g.state === "in";
+        const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
+        const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
+
         const propLegs = betslips.flatMap(s => s.legs).filter(l => l.gameKey === key && l.type === "player_prop" && l.player);
         const seen = new Set();
         const uniqueProps = propLegs.filter(l => {
@@ -1982,13 +2450,13 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         return `
           <div class="spotlight-game">
             <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
-              <span>${g.league.toUpperCase()} • ${g.state === "in" ? '<strong style="color:var(--green)">LIVE</strong>' : "UPCOMING"}</span>
+              <span>${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : "UPCOMING"}</span>
               <span class="sb-clock">${esc(g.statusText)}</span>
             </div>
             <div class="scoreboard">
-              <div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${esc(g.away.name)}</div></div>
+              <div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div>
               <div class="sb-score">${g.away.score} - ${g.home.score}</div>
-              <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${esc(g.home.name)}</div></div>
+              <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div>
             </div>
             ${betPlayersHtml}
           </div>
@@ -2141,7 +2609,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     }
 
     // ==========================================
-    // 8. HISTORY & P&L
+    // 10. HISTORY & P&L
     // ==========================================
     function openSettleSlip(id) {
       settlingSlipId = settlingSlipId === id ? null : id;
@@ -2154,12 +2622,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
       const outcome = document.getElementById(`settleOutcome_${slip.id}`).value;
       const returned = Math.max(0, parseFloat(document.getElementById(`settleReturn_${slip.id}`).value) || 0);
 
-      slipHistory.unshift({
-        ...slip,
-        settledAt: new Date().toISOString(),
-        outcome,
-        returned
-      });
+      slipHistory.unshift({ ...slip, settledAt: new Date().toISOString(), outcome, returned });
       betslips.splice(sIdx, 1);
       settlingSlipId = null;
       localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
@@ -2176,15 +2639,8 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
         if (st.settled) {
           const returned = st.state === "won"
             ? Number(((Number(slip.wager) || 0) + calcToWin(slip.wager, slip.odds)).toFixed(2))
-            : st.state === "push"
-              ? Number(slip.wager) || 0
-              : 0;
-          slipHistory.unshift({
-            ...slip,
-            settledAt: new Date().toISOString(),
-            outcome: st.state,
-            returned
-          });
+            : st.state === "push" ? Number(slip.wager) || 0 : 0;
+          slipHistory.unshift({ ...slip, settledAt: new Date().toISOString(), outcome: st.state, returned });
         } else {
           remaining.push(slip);
         }
@@ -2305,7 +2761,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     }
 
     function exportBackupJSON() {
-      const data = JSON.stringify({ betslips, slipHistory }, null, 2);
+      const data = JSON.stringify({ betslips, slipHistory, favTeams }, null, 2);
       const blob = new Blob([data], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2323,11 +2779,13 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
           const parsed = JSON.parse(reader.result);
           if (Array.isArray(parsed.betslips)) betslips = parsed.betslips;
           if (Array.isArray(parsed.slipHistory)) slipHistory = parsed.slipHistory;
+          if (Array.isArray(parsed.favTeams)) favTeams = parsed.favTeams;
           localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
           localStorage.setItem("liveslip_history_v1", JSON.stringify(slipHistory));
+          localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
           renderHistory();
           refreshAllTrackedData(true);
-        } catch (err) {
+        } catch (_) {
           alert("Invalid backup file.");
         }
       };
@@ -2335,7 +2793,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     }
 
     // ==========================================
-    // 9. POLLING & REFRESH LOOP
+    // 11. POLLING & REFRESH LOOP
     // ==========================================
     async function refreshAllTrackedData(forceScoreboard = false) {
       if (isRefreshing) return;
@@ -2343,22 +2801,37 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
 
       try {
         if (forceScoreboard || betslips.length === 0 || Date.now() - lastScoreboardFetchAt >= 30000) {
-          currentLeagueGames = await fetchLeagueScoreboard(currentLeague);
+          const favLeaguesNeeded = [...new Set([currentLeague, ...favTeams.map(f => f.league)])];
+          const results = await Promise.all(favLeaguesNeeded.map(lg => fetchLeagueScoreboard(lg)));
+          const curIdx = favLeaguesNeeded.indexOf(currentLeague);
+          currentLeagueGames = results[curIdx] || [];
           lastScoreboardFetchAt = Date.now();
+          if (yesterdayOpen) await loadAndRenderYesterdayGames(currentLeague, forceScoreboard);
         }
 
-        const trackedPairs = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))]
+        const favGames = getFavoriteGamesOnScoreboard();
+        const favKeysToFetch = favGames
+          .filter(g => g.state === "in" || (g.state === "post" && !gameSummaries[g.key]?.players))
+          .map(g => g.key);
+
+        const slipKeysToFetch = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))]
           .filter(key => {
             const existing = gameSummaries[key] || scoreboardGames[key];
             return !existing || existing.state !== "post";
           });
 
-        await Promise.all(trackedPairs.map(key => {
-          const [lg, id] = key.split(":");
-          return fetchGameSummary(lg, id);
-        }));
+        const allSummaryKeys = [...new Set([...slipKeysToFetch, ...favKeysToFetch])];
+
+        await Promise.all([
+          ...allSummaryKeys.map(key => {
+            const [lg, id] = key.split(":");
+            return fetchGameSummary(lg, id);
+          }),
+          favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve()
+        ]);
 
         renderScoreboard(currentLeagueGames);
+        renderFavoriteMonitor();
         renderActiveGames();
         renderBetslips();
         if (currentView === "pnl") renderPnL();
@@ -2371,6 +2844,7 @@ Notes: Convert '10+ Points' to direction:'over', line:9.5. Convert 'Anytime TD' 
     function switchLeague(league) {
       currentLeague = league;
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.league === league));
+      updateYesterdayLabel();
       refreshAllTrackedData(true);
     }
 
