@@ -1,3 +1,15 @@
+Everything is crystal clear—here is the rebuilt **`index.html`** with all three updates wired together:
+
+1. **Uncluttered Scoreboard (`Live & Upcoming` vs. `Finished` Tabs):**
+   * **`Live & Upcoming` Tab:** Shows all upcoming games for the sport/week (chronologically), **automatically moves games to the top once they go `● LIVE`** (hiding team records while live), and highlights any game you have active money on with a **`BET`** badge.
+   * **`Finished` Tab:** Separate tab right next to `Live & Upcoming` where finished games automatically move, alongside yesterday's & recent finals with **team records** and the **date played**.
+2. **Paired Cross-Tracking Per Betslip (No Duplicate Game Grid):**
+   * Removed the duplicate top `Active Games` box—now **each betslip sits on the left, with only that slip's live/upcoming games right next to it on the right**.
+   * Inside each game card next to a slip, **only the specific players/picks from that slip are highlighted** with live stat progress and status color—so multiple slips stay cleanly separated, and even if two slips share a game, each shows only its own highlighted bet(s).
+
+Click **Copy** at the top-right of the box below and replace **`index.html`** in GitHub:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +29,7 @@
       background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 48%);
       color: var(--text); line-height: 1.45; min-height: 100vh; padding: 18px; font-variant-numeric: tabular-nums;
     }
-    .container { max-width: 1380px; margin: 0 auto; }
+    .container { max-width: 1400px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
       background: rgba(14,21,37,0.9); backdrop-filter: blur(10px); border: 1px solid var(--border);
@@ -63,7 +75,7 @@
     .sweat-chip span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .sweat-chip strong { font-size: 0.95rem; font-weight: 800; }
     .view-section { display: none; } .view-section.active { display: block; }
-    .tracker-top-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; margin-bottom: 16px; }
+    .tracker-top-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 16px; align-items: start; margin-bottom: 16px; }
     @media (max-width: 980px) { .tracker-top-grid { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
     .card.compact-empty { padding: 12px 16px; }
@@ -88,23 +100,27 @@
     .pending-leg-card { background: var(--surface-2); border: 1px solid var(--border); padding: 10px; border-radius: 9px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px; }
     .pending-leg-row-grid { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.7fr auto; gap: 6px; align-items: center; }
     @media (max-width: 680px) { .pending-meta, .pending-leg-row-grid { grid-template-columns: 1fr 1fr; } .pending-meta { grid-template-columns: 1fr; } }
+
+    /* SCOREBOARD TABS */
+    .sb-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .games-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; max-height: 270px; overflow-y: auto; padding-right: 4px; }
+    .subtabs { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--border); padding: 3px; border-radius: 9px; }
+    .subtab { background: transparent; border: none; color: var(--muted); padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .subtab.active { background: var(--surface-2); color: var(--text); }
+
+    .games-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
     .game-mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 11px; }
+    .game-mini.has-bet { border-color: rgba(16,185,129,0.55); box-shadow: inset 0 0 0 1px rgba(16,185,129,0.18); }
     .game-mini.finished { background: rgba(21,31,52,0.65); border-style: dashed; }
-    .game-status { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; gap: 6px; }
+    .game-status { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; gap: 6px; }
     .badge-live { color: var(--green); }
+    .bet-badge { background: var(--green-soft); color: #34d399; padding: 1px 6px; border-radius: 999px; font-size: 0.65rem; font-weight: 800; }
     .team-row { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.85rem; margin: 3px 0; gap: 6px; }
     .rec-tag { font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
-    .yesterday-bar { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .yesterday-toggle-btn {
-      width: 100%; display: flex; justify-content: space-between; align-items: center; background: var(--surface-2);
-      border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
-    .yesterday-toggle-btn:hover { border-color: var(--border-hi); }
-    .yesterday-panel { display: none; margin-top: 10px; } .yesterday-panel.open { display: block; }
+
+    /* FAVORITE TEAM MONITOR */
     .fav-picker-box { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 10px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; align-items: center; }
     .fav-picker-box.open { display: flex; }
     .fav-chips-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
@@ -113,19 +129,45 @@
     .fav-chip button:hover { color: #fca5a5; }
     .fav-offday-line { font-size: 0.78rem; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
     .fav-next-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; color: var(--text); }
+
     .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
     .spotlight-game { background: linear-gradient(145deg, #131d34, #0d1322); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .spotlight-game.fav-highlight { border-color: rgba(245,158,11,0.45); }
     .scoreboard { display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 10px; margin: 10px 0 4px; }
-    .sb-team { flex: 1; } .sb-team .abbr { font-size: 1.18rem; font-weight: 800; } .sb-team .name { font-size: 0.74rem; color: var(--muted); }
-    .sb-score { font-size: 1.85rem; font-weight: 800; letter-spacing: 0.5px; }
-    .sb-clock { background: var(--accent-soft); color: #93c5fd; padding: 3px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
-    .bet-players-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
-    .bet-player-row { background: rgba(7,11,20,0.55); border: 1px solid rgba(36,50,79,0.7); padding: 6px 9px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; gap: 8px; }
+    .sb-team { flex: 1; } .sb-team .abbr { font-size: 1.16rem; font-weight: 800; } .sb-team .name { font-size: 0.73rem; color: var(--muted); }
+    .sb-score { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
+    .sb-clock { background: var(--accent-soft); color: #93c5fd; padding: 3px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
     .leaders-grid { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .leaders-grid { grid-template-columns: 1fr; } }
     .leaders-col-title { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
     .leader-item { background: rgba(7,11,20,0.55); border: 1px solid rgba(36,50,79,0.65); border-radius: 7px; padding: 5px 8px; margin-bottom: 5px; font-size: 0.75rem; display: flex; justify-content: space-between; gap: 6px; }
+
+    /* PAIRED BETSLIP + GAMES CROSS-TRACKER */
+    .paired-slips-stack { display: flex; flex-direction: column; gap: 16px; }
+    .slip-pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 14px;
+      align-items: start;
+      background: rgba(14, 21, 37, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    @media (max-width: 960px) { .slip-pair-row { grid-template-columns: 1fr; } }
+    .paired-games-col { display: flex; flex-direction: column; gap: 10px; }
+    .paired-col-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+
+    .bet-highlight-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .bet-highlight-row {
+      background: rgba(7,11,20,0.65); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.79rem; gap: 8px;
+    }
+    .bet-highlight-row.bh-hit { border-left-color: var(--green); background: rgba(16,185,129,0.08); }
+    .bet-highlight-row.bh-miss { border-left-color: var(--red); background: rgba(239,68,68,0.08); }
+    .bet-highlight-row.bh-trail { border-left-color: var(--amber); background: rgba(245,158,11,0.07); }
+
+    /* SLIP CARDS */
     .slips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; align-items: start; }
     @media (max-width: 480px) { .slips-grid { grid-template-columns: 1fr; } }
     .slip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
@@ -133,7 +175,10 @@
     .slip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .slip-title { font-weight: 800; font-size: 0.96rem; } .slip-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .slip-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .slip-legs-wrap { margin-top: 10px; } .slip.collapsed .slip-legs-wrap { display: none; }
+    .slip-legs-wrap { margin-top: 10px; }
+    .slip-pair-row.collapsed .slip-legs-wrap,
+    .slip-pair-row.collapsed .bet-highlight-box,
+    .slip.collapsed .slip-legs-wrap { display: none; }
     .leg { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; margin-bottom: 8px; }
     .leg:last-child { margin-bottom: 0; }
     .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
@@ -148,6 +193,8 @@
     .leg-stat-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); margin-top: 5px; gap: 8px; }
     .pace-tag { color: #93c5fd; font-weight: 600; white-space: nowrap; }
     .settle-box { margin-top: 10px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.78rem; }
+
+    /* P&L & HISTORY */
     .pnl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .pnl-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .pnl-stat span { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -167,7 +214,7 @@
         <div class="logo-mark">LS</div>
         <div>
           <h1>LiveSlip</h1>
-          <p>Real-time betslip & prop tracker • NBA, NFL & CFB</p>
+          <p>Real-time betslip & cross-game tracker • NBA, NFL & CFB</p>
         </div>
       </div>
       <div class="controls">
@@ -197,6 +244,7 @@
 
     <section id="view-tracker" class="view-section active">
       <div class="tracker-top-grid">
+        <!-- ADD BETSLIP -->
         <div class="card">
           <div class="card-header">
             <h2>Add Betslip</h2>
@@ -245,28 +293,24 @@
           </details>
         </div>
 
+        <!-- SCOREBOARD WITH SEPARATE LIVE/UPCOMING & FINISHED TABS -->
         <div class="card">
-          <div class="card-header">
-            <h2>Live & Upcoming</h2>
+          <div class="sb-controls">
             <div class="tabs">
               <div class="tab active" data-league="nba" onclick="switchLeague('nba')">NBA</div>
               <div class="tab" data-league="nfl" onclick="switchLeague('nfl')">NFL</div>
               <div class="tab" data-league="cfb" onclick="switchLeague('cfb')">CFB</div>
             </div>
-          </div>
-          <div id="scoreboardList" class="games-list"><div class="empty">Loading games...</div></div>
-          <div class="yesterday-bar">
-            <button class="yesterday-toggle-btn" onclick="toggleYesterdayGames()">
-              <span id="yesterdayBtnLabel">Yesterday's Games (NBA)</span>
-              <span id="yesterdayArrow">▼</span>
-            </button>
-            <div id="yesterdayPanel" class="yesterday-panel">
-              <div id="yesterdayGamesList" class="games-list" style="max-height:220px;"><div class="empty">Loading previous games...</div></div>
+            <div class="subtabs">
+              <button class="subtab active" id="sbTabUpcoming" onclick="switchScoreboardTab('upcoming')">Live & Upcoming</button>
+              <button class="subtab" id="sbTabFinished" onclick="switchScoreboardTab('finished')">Finished</button>
             </div>
           </div>
+          <div id="scoreboardList" class="games-list"><div class="empty">Loading games...</div></div>
         </div>
       </div>
 
+      <!-- FAVORITE TEAM MONITOR -->
       <div id="favTeamCard" class="card compact-empty">
         <div class="card-header">
           <h2>Favorite Team Monitor <span id="favGamesCountPill" class="status-pill st-pre">0</span></h2>
@@ -288,23 +332,16 @@
         <div id="favGamesContainer" style="display:none; margin-top:12px;"></div>
       </div>
 
-      <div id="activeGamesCard" class="card compact-empty">
+      <!-- PAIRED ACTIVE BETSLIPS & CROSS-TRACKED GAMES -->
+      <div id="activeSlipsCard" class="card compact-empty">
         <div class="card-header">
-          <h2>Active Live & Upcoming Games <span id="activeGamesCountPill" class="status-pill st-pre">0</span></h2>
-          <button id="toggleActiveGamesBtn" class="small secondary" style="display:none;" onclick="toggleActiveGamesPanel()">Hide</button>
-        </div>
-        <div id="activeGamesContainer" style="display:none;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>Active Betslips</h2>
+          <h2>Active Betslips & Cross-Track <span id="activeSlipsPill" class="status-pill st-pre">0</span></h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="archiveSettledBtn" class="small secondary" style="display:none;" onclick="archiveAllSettled()">Archive Settled</button>
             <button id="collapseAllBtn" class="small secondary" style="display:none;" onclick="toggleCollapseAll()">Collapse All</button>
           </div>
         </div>
-        <div id="betslipsContainer"><div class="empty">No active betslips yet. Upload a screenshot or click "+ Manual Bet" above.</div></div>
+        <div id="betslipsContainer" style="display:none;"></div>
       </div>
     </section>
 
@@ -403,13 +440,13 @@
       ]}
     ];
 
-    let currentView = "tracker", currentLeague = "nba", currentLeagueGames = [];
+    let currentView = "tracker", currentLeague = "nba", scoreboardTab = "upcoming", currentLeagueGames = [];
     let scoreboardGames = {}, gameSummaries = {}, leagueFetchTimes = {};
-    let yesterdayOpen = false, yesterdayCache = {}, leagueTeamsCache = {}, upcomingScanCache = {};
+    let yesterdayCache = {}, leagueTeamsCache = {}, upcomingScanCache = {};
     let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
     let slipHistory = JSON.parse(localStorage.getItem("liveslip_history_v1") || "[]");
     let favTeams = JSON.parse(localStorage.getItem("liveslip_fav_teams_v1") || "[]");
-    let pendingSlip = null, settlingSlipId = null, activeGamesManuallyHidden = false, favGamesManuallyHidden = false;
+    let pendingSlip = null, settlingSlipId = null, favGamesManuallyHidden = false;
     let collapsedSlips = {}, prevLegStates = {};
     let refreshIntervalMs = parseInt(localStorage.getItem("tracker_refresh_ms") || "5000", 10);
     let nextRefreshAt = Date.now() + refreshIntervalMs, lastScoreboardFetchAt = 0;
@@ -418,7 +455,7 @@
     document.getElementById("refreshRateSelect").value = String(refreshIntervalMs);
     document.getElementById("geminiKeyInput").value = localStorage.getItem("tracker_gemini_key") || "";
     document.getElementById("geminiModelSelect").value = localStorage.getItem("tracker_gemini_model") || "gemini-2.5-flash";
-    updateOcrBadge(); updateAlertBtn(); updateYesterdayLabel();
+    updateOcrBadge(); updateAlertBtn();
 
     function esc(str) {
       return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -956,112 +993,129 @@
       } catch (_) { return scoreboardGames[key]; }
     }
 
-    // YESTERDAY'S & RECENT FINISHED GAMES
-    function updateYesterdayLabel() {
-      const d = new Date(); d.setDate(d.getDate() - 1);
-      const yStr = d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      document.getElementById("yesterdayBtnLabel").innerText = currentLeague === "nba"
-        ? `Yesterday's Games (${currentLeague.toUpperCase()} • ${yStr})` : `Yesterday & Recent Finals (${currentLeague.toUpperCase()})`;
-    }
-    async function toggleYesterdayGames() {
-      yesterdayOpen = !yesterdayOpen;
-      document.getElementById("yesterdayPanel").classList.toggle("open", yesterdayOpen);
-      document.getElementById("yesterdayArrow").innerText = yesterdayOpen ? "▲" : "▼";
-      if (yesterdayOpen) await loadAndRenderYesterdayGames(currentLeague);
-    }
-    async function loadAndRenderYesterdayGames(league, force = false) {
-      const list = document.getElementById("yesterdayGamesList"), cached = yesterdayCache[league];
-      if (!force && cached && (Date.now() - cached.ts < 120000)) { renderYesterdayList(cached.games); return; }
-      list.innerHTML = `<div class="empty">Loading previous ${league.toUpperCase()} games...</div>`;
+    // SCOREBOARD TABS: LIVE & UPCOMING vs FINISHED
+    async function ensureYesterdayFinals(league, force = false) {
+      const cached = yesterdayCache[league];
+      if (!force && cached && (Date.now() - cached.ts < 120000)) return cached.games;
       const yGames = await fetchLeagueScoreboard(league, getDateOffsetYYYYMMDD(-1));
-      const currentFinals = Object.values(scoreboardGames).filter(g => g.league === league && g.state === "post");
-      const byKey = {};
-      [...yGames, ...currentFinals].filter(g => g.state === "post").forEach(g => { byKey[g.key] = g; });
-      const merged = Object.values(byKey).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-      yesterdayCache[league] = { ts: Date.now(), games: merged };
-      renderYesterdayList(merged);
+      const finals = yGames.filter(g => g.state === "post");
+      yesterdayCache[league] = { ts: Date.now(), games: finals };
+      return finals;
     }
-    function renderYesterdayList(games) {
-      const list = document.getElementById("yesterdayGamesList");
-      if (!games.length) { list.innerHTML = `<div class="empty">No finished ${currentLeague.toUpperCase()} games found from yesterday or this week.</div>`; return; }
-      list.innerHTML = games.map(g => `
-        <div class="game-mini finished">
-          <div class="game-status"><span>FINAL • ${esc(g.dateLabel || "Recent")}</span><span>${g.league.toUpperCase()}</span></div>
-          <div class="team-row"><span>${esc(g.away.abbr)}${g.away.record ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : ""}</span><span>${g.away.score}</span></div>
-          <div class="team-row"><span>${esc(g.home.abbr)}${g.home.record ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : ""}</span><span>${g.home.score}</span></div>
-        </div>`).join("");
+
+    async function switchScoreboardTab(tab) {
+      scoreboardTab = tab;
+      document.getElementById("sbTabUpcoming").classList.toggle("active", tab === "upcoming");
+      document.getElementById("sbTabFinished").classList.toggle("active", tab === "finished");
+      if (tab === "finished") await ensureYesterdayFinals(currentLeague);
+      renderScoreboard(currentLeagueGames);
+    }
+
+    function getFinishedGamesForLeague(league) {
+      const byKey = {};
+      Object.values(scoreboardGames).filter(g => g.league === league && g.state === "post").forEach(g => { byKey[g.key] = g; });
+      (yesterdayCache[league]?.games || []).filter(g => g.state === "post").forEach(g => { byKey[g.key] = g; });
+      return Object.values(byKey).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    }
+
+    function renderScoreboard(games) {
+      const list = document.getElementById("scoreboardList");
+      const activeOnly = games.filter(g => g.state === "in" || g.state === "pre");
+      const finishedOnly = getFinishedGamesForLeague(currentLeague);
+      const betKeySet = new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean));
+
+      document.getElementById("sbTabUpcoming").innerText = `Live & Upcoming (${activeOnly.length})`;
+      document.getElementById("sbTabFinished").innerText = `Finished${finishedOnly.length ? ` (${finishedOnly.length})` : ""}`;
+
+      if (scoreboardTab === "finished") {
+        if (!finishedOnly.length) {
+          list.innerHTML = `<div class="empty">No finished ${currentLeague.toUpperCase()} games found from today, yesterday, or this week.</div>`;
+          return;
+        }
+        list.innerHTML = finishedOnly.map(g => {
+          const hasBet = betKeySet.has(g.key);
+          return `
+            <div class="game-mini finished ${hasBet ? "has-bet" : ""}">
+              <div class="game-status"><span>FINAL • ${esc(g.dateLabel || "Recent")}</span>${hasBet ? `<span class="bet-badge">BET</span>` : `<span>${g.league.toUpperCase()}</span>`}</div>
+              <div class="team-row"><span>${esc(g.away.abbr)}${g.away.record ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : ""}</span><span>${g.away.score}</span></div>
+              <div class="team-row"><span>${esc(g.home.abbr)}${g.home.record ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : ""}</span><span>${g.home.score}</span></div>
+            </div>`;
+        }).join("");
+        return;
+      }
+
+      if (!activeOnly.length) {
+        list.innerHTML = `<div class="empty">No live or upcoming ${currentLeague.toUpperCase()} games right now. Check the Finished tab!</div>`;
+        return;
+      }
+
+      // Live ("in") always moves to top; Upcoming ("pre") sorted chronologically
+      const sorted = [...activeOnly].sort((a, b) => {
+        if (a.state !== b.state) return a.state === "in" ? -1 : 1;
+        return new Date(a.date || 0) - new Date(b.date || 0);
+      });
+
+      list.innerHTML = sorted.map(g => {
+        const isLive = g.state === "in", hasBet = betKeySet.has(g.key);
+        const awayRec = (!isLive && g.away.record) ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : "";
+        const homeRec = (!isLive && g.home.record) ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : "";
+        return `
+          <div class="game-mini ${hasBet ? "has-bet" : ""}">
+            <div class="game-status">
+              <span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : esc(g.statusText)}</span>
+              ${hasBet ? `<span class="bet-badge">BET</span>` : `<span>${isLive ? esc(g.statusText) : esc(g.dateLabel || g.league.toUpperCase())}</span>`}
+            </div>
+            <div class="team-row"><span>${esc(g.away.abbr)} ${awayRec}</span><span>${isLive ? g.away.score : ""}</span></div>
+            <div class="team-row"><span>${esc(g.home.abbr)} ${homeRec}</span><span>${isLive ? g.home.score : ""}</span></div>
+          </div>`;
+      }).join("");
     }
 
     // FAVORITE TEAM MONITOR (CORS-SAFE STANDINGS + FALLBACK)
     function collectStandingsEntries(node, map) {
       if (!node || typeof node !== "object") return;
       (node.standings?.entries || []).forEach(entry => {
-        const t = entry.team;
-        if (!t) return;
+        const t = entry.team; if (!t) return;
         const abbr = t.abbreviation || "";
         const recStat = (entry.stats || []).find(s => s.name === "overall" || s.type === "total" || s.shortDisplayName === "OVERALL") || {};
-        const record = recStat.summary || recStat.displayValue || "";
-        const key = String(t.id || abbr);
-        map[key] = { id: String(t.id || abbr), abbr, name: t.displayName || t.shortDisplayName || abbr, record };
+        map[String(t.id || abbr)] = { id: String(t.id || abbr), abbr, name: t.displayName || t.shortDisplayName || abbr, record: recStat.summary || recStat.displayValue || "" };
       });
       (node.children || []).forEach(ch => collectStandingsEntries(ch, map));
     }
-
     async function loadTeamsForLeague(league) {
-      const sel = document.getElementById("favTeamSelect");
-      const cached = leagueTeamsCache[league];
+      const sel = document.getElementById("favTeamSelect"), cached = leagueTeamsCache[league];
       if (cached && (Date.now() - cached.ts < 900000)) { populateTeamSelect(cached.teams); return; }
-
       sel.innerHTML = `<option value="">Loading ${league.toUpperCase()} teams...</option>`;
       const teamMap = {};
       (STATIC_FALLBACK_TEAMS[league] || []).forEach(t => { teamMap[t.abbr] = { ...t }; });
-
       try {
         const res = await fetch(STANDINGS_ENDPOINTS[league]);
         if (res.ok) {
-          const data = await res.json();
-          const standingsMap = {};
-          collectStandingsEntries(data, standingsMap);
-          Object.values(standingsMap).forEach(st => {
-            teamMap[st.abbr || st.id] = st;
-          });
+          const sMap = {}; collectStandingsEntries(await res.json(), sMap);
+          Object.values(sMap).forEach(st => { teamMap[st.abbr || st.id] = st; });
         }
       } catch (_) {}
-
-      // Also merge any teams already seen on scoreboard
       Object.values(scoreboardGames).filter(g => g.league === league).forEach(g => {
         [g.away, g.home].forEach(tm => {
           if (!tm.abbr) return;
           const prev = teamMap[tm.abbr] || {};
-          teamMap[tm.abbr] = {
-            id: tm.id || prev.id || tm.abbr,
-            abbr: tm.abbr,
-            name: tm.fullName || tm.name || prev.name || tm.abbr,
-            record: tm.record || prev.record || ""
-          };
+          teamMap[tm.abbr] = { id: tm.id || prev.id || tm.abbr, abbr: tm.abbr, name: tm.fullName || tm.name || prev.name || tm.abbr, record: tm.record || prev.record || "" };
         });
       });
-
       const teams = Object.values(teamMap).sort((a, b) => a.name.localeCompare(b.name));
       leagueTeamsCache[league] = { ts: Date.now(), teams };
       populateTeamSelect(teams);
     }
-
     function populateTeamSelect(teams) {
       const sel = document.getElementById("favTeamSelect");
       if (!teams.length) { sel.innerHTML = `<option value="">No teams found</option>`; return; }
-      sel.innerHTML = teams.map(t =>
-        `<option value="${esc(t.id)}" data-abbr="${esc(t.abbr)}" data-name="${esc(t.name)}">${esc(t.name)} (${esc(t.abbr)})${t.record ? ` [${esc(t.record)}]` : ""}</option>`
-      ).join("");
+      sel.innerHTML = teams.map(t => `<option value="${esc(t.id)}" data-abbr="${esc(t.abbr)}" data-name="${esc(t.name)}">${esc(t.name)} (${esc(t.abbr)})${t.record ? ` [${esc(t.record)}]` : ""}</option>`).join("");
     }
-
     function toggleFavPicker() {
-      const box = document.getElementById("favPickerBox");
-      box.classList.toggle("open");
+      const box = document.getElementById("favPickerBox"); box.classList.toggle("open");
       if (box.classList.contains("open")) loadTeamsForLeague(document.getElementById("favLeagueSelect").value);
     }
     function toggleFavPanel() { favGamesManuallyHidden = !favGamesManuallyHidden; renderFavoriteMonitor(); }
-
     function addFavoriteTeam() {
       const league = document.getElementById("favLeagueSelect").value, sel = document.getElementById("favTeamSelect"), opt = sel.options[sel.selectedIndex];
       if (!opt || !opt.value) return;
@@ -1074,9 +1128,7 @@
       refreshAllTrackedData(true);
     }
     function removeFavoriteTeam(idx) {
-      favTeams.splice(idx, 1);
-      localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams));
-      renderFavoriteMonitor();
+      favTeams.splice(idx, 1); localStorage.setItem("liveslip_fav_teams_v1", JSON.stringify(favTeams)); renderFavoriteMonitor();
     }
     function teamMatchesFav(teamObj, fav) {
       return (teamObj.id && fav.id && teamObj.id === fav.id) || (teamObj.abbr && fav.abbr && teamObj.abbr.toLowerCase() === fav.abbr.toLowerCase());
@@ -1085,28 +1137,24 @@
       if (!favTeams.length) return [];
       const matches = [], seen = new Set();
       Object.values(scoreboardGames).forEach(g => {
-        const isMatched = favTeams.some(f => f.league === g.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)));
-        if (isMatched && !seen.has(g.key)) {
+        if (favTeams.some(f => f.league === g.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f))) && !seen.has(g.key)) {
           const ageHours = g.date ? (Date.now() - new Date(g.date).getTime()) / 3600000 : 0;
           if (g.state !== "post" || ageHours < 18) { seen.add(g.key); matches.push(g); }
         }
       });
       return matches;
     }
-
     async function refreshFavOffDaySchedule() {
-      const todayFavGames = getFavoriteGamesOnScoreboard();
-      const offLeagues = [...new Set(favTeams.filter(f => !todayFavGames.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))).map(f => f.league))];
+      const todayFav = getFavoriteGamesOnScoreboard();
+      const offLeagues = [...new Set(favTeams.filter(f => !todayFav.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))).map(f => f.league))];
       await Promise.all(offLeagues.map(async lg => {
         if (!leagueTeamsCache[lg]) await loadTeamsForLeague(lg);
         const cached = upcomingScanCache[lg];
         if (cached && (Date.now() - cached.ts < 900000)) return;
-        const dates = [1, 2, 3].map(d => getDateOffsetYYYYMMDD(d));
-        const chunks = await Promise.all(dates.map(dt => fetchLeagueScoreboard(lg, dt)));
+        const chunks = await Promise.all([1, 2, 3].map(d => fetchLeagueScoreboard(lg, getDateOffsetYYYYMMDD(d))));
         upcomingScanCache[lg] = { ts: Date.now(), games: chunks.flat() };
       }));
     }
-
     function getTeamTopLeaders(game, teamAbbr) {
       const players = Object.values(game.players || {}).filter(p => p.team.toLowerCase() === teamAbbr.toLowerCase());
       if (game.league === "nba") {
@@ -1121,72 +1169,47 @@
           return { name: p.name, stat: parts.join(" • ") || `${p.TACKLES_TOT} tkl` };
         });
     }
-
     function renderFavoriteMonitor() {
       const card = document.getElementById("favTeamCard"), chipsRow = document.getElementById("favSavedChips");
       const offDayRow = document.getElementById("favOffDayRow"), container = document.getElementById("favGamesContainer");
       const pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
-
       if (!favTeams.length) {
         chipsRow.style.display = "none"; offDayRow.style.display = "none"; container.style.display = "none"; toggleBtn.style.display = "none";
-        pill.innerText = "0"; pill.className = "status-pill st-pre"; card.classList.add("compact-empty");
-        return;
+        pill.innerText = "0"; pill.className = "status-pill st-pre"; card.classList.add("compact-empty"); return;
       }
-
       chipsRow.style.display = "flex";
       chipsRow.innerHTML = favTeams.map((f, idx) => `<span class="fav-chip"><span>${f.league.toUpperCase()}: ${esc(f.abbr || f.name)}</span><button title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button></span>`).join("");
-
       const favGames = getFavoriteGamesOnScoreboard();
-      pill.innerText = String(favGames.length);
-      pill.className = `status-pill ${favGames.length ? "st-trail" : "st-pre"}`;
-
+      pill.innerText = String(favGames.length); pill.className = `status-pill ${favGames.length ? "st-trail" : "st-pre"}`;
       const offDayPills = favTeams.map(f => {
         if (favGames.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))) return "";
         const tmInfo = (leagueTeamsCache[f.league]?.teams || []).find(t => t.abbr.toLowerCase() === f.abbr.toLowerCase() || t.id === f.id);
         const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
         const upcoming = (upcomingScanCache[f.league]?.games || []).filter(g => g.state === "pre" && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))
           .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0];
-        const msg = upcoming ? `${f.abbr}${rec} • Next: ${upcoming.away.abbr} @ ${upcoming.home.abbr} (${upcoming.statusText})` : `${f.abbr}${rec} • Off today`;
-        return `<span class="fav-next-pill">${esc(msg)}</span>`;
+        return `<span class="fav-next-pill">${esc(upcoming ? `${f.abbr}${rec} • Next: ${upcoming.away.abbr} @ ${upcoming.home.abbr} (${upcoming.statusText})` : `${f.abbr}${rec} • Off today`)}</span>`;
       }).filter(Boolean);
-
-      if (offDayPills.length) { offDayRow.style.display = "flex"; offDayRow.innerHTML = offDayPills.join(""); }
-      else offDayRow.style.display = "none";
-
+      if (offDayPills.length) { offDayRow.style.display = "flex"; offDayRow.innerHTML = offDayPills.join(""); } else offDayRow.style.display = "none";
       if (!favGames.length) { card.classList.remove("compact-empty"); container.style.display = "none"; toggleBtn.style.display = "none"; return; }
-
       card.classList.remove("compact-empty"); toggleBtn.style.display = "inline-block";
       toggleBtn.innerText = favGamesManuallyHidden ? "Show" : "Hide";
       container.style.display = favGamesManuallyHidden ? "none" : "block";
       if (favGamesManuallyHidden) return;
-
       container.innerHTML = `<div class="spotlight-grid">` + favGames.map(rawG => {
         const g = gameSummaries[rawG.key] || rawG, isLive = g.state === "in";
         const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
         const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
-        const awayLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.away.abbr) : [];
-        const homeLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.home.abbr) : [];
+        const awayLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.away.abbr) : [], homeLeaders = g.state !== "pre" ? getTeamTopLeaders(g, g.home.abbr) : [];
         return `
           <div class="spotlight-game fav-highlight">
-            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
-              <span>★ ${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span>
-              <span class="sb-clock">${esc(g.statusText)}</span>
-            </div>
-            <div class="scoreboard">
-              <div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div>
-              <div class="sb-score">${g.away.score} - ${g.home.score}</div>
-              <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div>
-            </div>
-            ${(awayLeaders.length || homeLeaders.length) ? `
-              <div class="leaders-grid">
-                <div><div class="leaders-col-title">${esc(g.away.abbr)} Leaders</div>${awayLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `<div style="font-size:0.72rem;color:var(--muted);">--</div>`}</div>
-                <div><div class="leaders-col-title">${esc(g.home.abbr)} Leaders</div>${homeLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `<div style="font-size:0.72rem;color:var(--muted);">--</div>`}</div>
-              </div>` : ""}
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);"><span>★ ${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span><span class="sb-clock">${esc(g.statusText)}</span></div>
+            <div class="scoreboard"><div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div><div class="sb-score">${g.away.score} - ${g.home.score}</div><div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div></div>
+            ${(awayLeaders.length || homeLeaders.length) ? `<div class="leaders-grid"><div><div class="leaders-col-title">${esc(g.away.abbr)} Leaders</div>${awayLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `--`}</div><div><div class="leaders-col-title">${esc(g.home.abbr)} Leaders</div>${homeLeaders.map(p => `<div class="leader-item"><span>${esc(p.name)}</span><strong>${esc(p.stat)}</strong></div>`).join("") || `--`}</div></div>` : ""}
           </div>`;
       }).join("") + `</div>`;
     }
 
-    // EVALUATION, PACE & RENDERING
+    // EVALUATION, PACE & PAIRED CROSS-TRACK RENDERING
     function findPlayerStats(game, queryName) {
       if (!game || !game.players || !queryName) return null;
       const q = queryName.trim().toLowerCase().replace(/\./g, ""); if (!q) return null;
@@ -1291,63 +1314,6 @@
       return (!o || isNaN(o)) ? w : (o > 0 ? w * (o / 100) : w * (100 / Math.abs(o)));
     }
 
-    function renderScoreboard(games) {
-      const list = document.getElementById("scoreboardList"), activeOnly = games.filter(g => g.state === "in" || g.state === "pre");
-      if (!activeOnly.length) { list.innerHTML = `<div class="empty">No live or upcoming ${currentLeague.toUpperCase()} games on today's slate. Check Yesterday's Games below!</div>`; return; }
-      const sorted = [...activeOnly].sort((a, b) => (a.state === "in" ? 0 : 1) - (b.state === "in" ? 0 : 1));
-      list.innerHTML = sorted.map(g => {
-        const isLive = g.state === "in";
-        const awayRec = (!isLive && g.away.record) ? `<span class="rec-tag">(${esc(g.away.record)})</span>` : "";
-        const homeRec = (!isLive && g.home.record) ? `<span class="rec-tag">(${esc(g.home.record)})</span>` : "";
-        return `
-          <div class="game-mini">
-            <div class="game-status"><span class="${isLive ? "badge-live" : ""}">${isLive ? "● LIVE" : esc(g.statusText)}</span><span>${isLive ? esc(g.statusText) : g.league.toUpperCase()}</span></div>
-            <div class="team-row"><span>${esc(g.away.abbr)} ${awayRec}</span><span>${isLive ? g.away.score : ""}</span></div>
-            <div class="team-row"><span>${esc(g.home.abbr)} ${homeRec}</span><span>${isLive ? g.home.score : ""}</span></div>
-          </div>`;
-      }).join("");
-    }
-
-    function toggleActiveGamesPanel() { activeGamesManuallyHidden = !activeGamesManuallyHidden; renderActiveGames(); }
-
-    function renderActiveGames() {
-      const card = document.getElementById("activeGamesCard"), container = document.getElementById("activeGamesContainer");
-      const pill = document.getElementById("activeGamesCountPill"), toggleBtn = document.getElementById("toggleActiveGamesBtn");
-      const liveOrUpcomingKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))]
-        .filter(key => { const g = gameSummaries[key] || scoreboardGames[key]; return !g || g.state !== "post"; });
-      pill.innerText = String(liveOrUpcomingKeys.length);
-      pill.className = `status-pill ${liveOrUpcomingKeys.length ? "st-hit" : "st-pre"}`;
-      if (!liveOrUpcomingKeys.length) { card.classList.add("compact-empty"); container.style.display = "none"; toggleBtn.style.display = "none"; return; }
-      card.classList.remove("compact-empty"); toggleBtn.style.display = "inline-block";
-      toggleBtn.innerText = activeGamesManuallyHidden ? "Show" : "Hide";
-      container.style.display = activeGamesManuallyHidden ? "none" : "block";
-      if (activeGamesManuallyHidden) return;
-      container.innerHTML = `<div class="spotlight-grid">` + liveOrUpcomingKeys.map(key => {
-        const g = gameSummaries[key] || scoreboardGames[key]; if (!g) return "";
-        const isLive = g.state === "in";
-        const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
-        const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
-        const seen = new Set(), uniqueProps = betslips.flatMap(s => s.legs).filter(l => {
-          if (l.gameKey !== key || l.type !== "player_prop" || !l.player) return false;
-          const id = `${l.player.toLowerCase()}::${l.stat}`; if (seen.has(id)) return false; seen.add(id); return true;
-        });
-        let betPlayersHtml = "";
-        if (uniqueProps.length > 0 && g.state !== "pre") {
-          betPlayersHtml = `<div class="bet-players-box">${uniqueProps.map(l => {
-            const pStats = findPlayerStats(g, l.player), val = computeStatValue(pStats, l.stat);
-            const displayVal = (l.stat === "DOUBLE_DOUBLE" || l.stat === "TRIPLE_DOUBLE") && pStats ? `${pStats.PTS}p / ${pStats.REB}r / ${pStats.AST}a` : `${val} ${esc(l.stat)}`;
-            return `<div class="bet-player-row"><span>${esc(pStats ? pStats.name : l.player)} ${pStats?.team ? `(${esc(pStats.team)})` : ""}</span><strong>${displayVal} <span style="color:var(--muted); font-weight:500;">(${l.direction === "under" ? "U" : "O"} ${l.line})</span></strong></div>`;
-          }).join("")}</div>`;
-        }
-        return `
-          <div class="spotlight-game">
-            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);"><span>${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">LIVE</strong>' : "UPCOMING"}</span><span class="sb-clock">${esc(g.statusText)}</span></div>
-            <div class="scoreboard"><div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div><div class="sb-score">${g.away.score} - ${g.home.score}</div><div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div></div>
-            ${betPlayersHtml}
-          </div>`;
-      }).join("") + `</div>`;
-    }
-
     function getSlipStatus(slip, evals) {
       const hits = evals.filter(e => e.res.css === "st-hit").length, pushes = evals.filter(e => e.res.css === "st-push").length, misses = evals.filter(e => e.res.css === "st-miss").length;
       const allDone = slip.legs.every(l => { const g = gameSummaries[l.gameKey] || scoreboardGames[l.gameKey]; return g && g.state === "post"; });
@@ -1357,17 +1323,67 @@
       return { label: `${hits}/${slip.legs.length} Cashed`, state: "live", hits, settled: false };
     }
 
+    function renderPairedGameCard(gameKey, slipEvalsOnGame) {
+      const g = gameSummaries[gameKey] || scoreboardGames[gameKey];
+      if (!g) return `<div class="spotlight-game"><div class="empty">Loading game (${esc(gameKey)})...</div></div>`;
+      const isLive = g.state === "in";
+      const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
+      const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
+
+      const highlightedRows = slipEvalsOnGame.map(({ leg, res }) => {
+        const cls = res.css === "st-hit" ? "bh-hit" : res.css === "st-miss" ? "bh-miss" : res.css === "st-trail" ? "bh-trail" : "";
+        let leftTxt = esc(leg.description);
+        if (leg.type === "player_prop") {
+          const pStats = findPlayerStats(g, leg.player);
+          const nm = pStats ? pStats.name : leg.player;
+          leftTxt = `<strong>${esc(nm)}</strong>${pStats?.team ? ` (${esc(pStats.team)})` : ""} • ${esc(leg.direction === "under" ? "U" : "O")} ${leg.line} ${esc(leg.stat)}`;
+        }
+        return `
+          <div class="bet-highlight-row ${cls}">
+            <span>${leftTxt}</span>
+            <span class="status-pill ${res.css}">${res.label}</span>
+          </div>`;
+      }).join("");
+
+      return `
+        <div class="spotlight-game">
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
+            <span>${g.league.toUpperCase()} • ${isLive ? '<strong style="color:var(--green)">● LIVE</strong>' : g.state === "post" ? "FINAL" : "UPCOMING"}</span>
+            <span class="sb-clock">${esc(g.statusText)}</span>
+          </div>
+          <div class="scoreboard">
+            <div class="sb-team"><div class="abbr">${esc(g.away.abbr)}</div><div class="name">${awaySub}</div></div>
+            <div class="sb-score">${g.away.score} - ${g.home.score}</div>
+            <div class="sb-team"><div class="abbr">${esc(g.home.abbr)}</div><div class="name">${homeSub}</div></div>
+          </div>
+          <div class="bet-highlight-box">${highlightedRows}</div>
+        </div>`;
+    }
+
     function renderBetslips() {
-      const container = document.getElementById("betslipsContainer"), sweatStrip = document.getElementById("sweatStrip");
+      const card = document.getElementById("activeSlipsCard");
+      const container = document.getElementById("betslipsContainer");
+      const pill = document.getElementById("activeSlipsPill");
+      const sweatStrip = document.getElementById("sweatStrip");
       const collapseBtn = document.getElementById("collapseAllBtn"), archiveBtn = document.getElementById("archiveSettledBtn");
+
       document.getElementById("activeCountBadge").innerText = String(betslips.length);
       document.getElementById("historyCountBadge").innerText = String(slipHistory.length);
+      pill.innerText = String(betslips.length);
+      pill.className = `status-pill ${betslips.length ? "st-hit" : "st-pre"}`;
+
       if (!betslips.length) {
+        card.classList.add("compact-empty");
+        container.style.display = "none";
         sweatStrip.style.display = "none"; collapseBtn.style.display = "none"; archiveBtn.style.display = "none";
-        container.innerHTML = `<div class="empty">No active betslips yet. Upload a screenshot or click "+ Manual Bet" above.</div>`; return;
+        return;
       }
+
+      card.classList.remove("compact-empty");
+      container.style.display = "block";
       let totalRisk = 0, totalToWin = 0, totalLegs = 0, cashedLegs = 0, settledCount = 0;
-      const slipsHtml = betslips.map((slip, sIdx) => {
+
+      const rowsHtml = betslips.map((slip, sIdx) => {
         const evals = slip.legs.map((l, lIdx) => {
           const res = evaluateLeg(l), legUid = `${slip.id}_${lIdx}`;
           if (prevLegStates[legUid] && prevLegStates[legUid] !== "st-hit" && res.css === "st-hit") notifyUser("Leg Cashed! ✅", `${l.description} (${slip.name})`);
@@ -1378,28 +1394,52 @@
         totalRisk += Number(slip.wager) || 0; totalToWin += calcToWin(slip.wager, slip.odds); totalLegs += slip.legs.length; cashedLegs += st.hits;
         const isCollapsed = !!collapsedSlips[slip.id], isSettling = settlingSlipId === slip.id;
         const defRet = st.state === "won" ? ((Number(slip.wager) || 0) + calcToWin(slip.wager, slip.odds)).toFixed(2) : st.state === "push" ? (Number(slip.wager) || 0).toFixed(2) : "0.00";
+
+        // Group THIS slip's evaluated legs by gameKey (live first, then upcoming, then final)
+        const byGame = {};
+        evals.forEach(ev => {
+          const k = ev.leg.gameKey || "unmatched";
+          if (!byGame[k]) byGame[k] = [];
+          byGame[k].push(ev);
+        });
+        const orderedGameKeys = Object.keys(byGame).sort((a, b) => {
+          const ord = { in: 0, pre: 1, post: 2 };
+          const ga = gameSummaries[a] || scoreboardGames[a], gb = gameSummaries[b] || scoreboardGames[b];
+          return (ord[ga?.state] ?? 1) - (ord[gb?.state] ?? 1);
+        });
+
         return `
-          <div class="slip ${st.state === "won" ? "slip-won" : st.state === "lost" ? "slip-lost" : ""} ${isCollapsed ? "collapsed" : ""}">
-            <div class="slip-top">
-              <div><div class="slip-title">${esc(slip.name)} <span style="color:var(--accent); font-size:0.82rem;">(${esc(slip.odds)})</span></div><div class="slip-meta">$${Number(slip.wager).toFixed(2)} wager • <strong>${st.label}</strong></div></div>
-              <div class="slip-actions">
-                <button class="small secondary" onclick="toggleSlipCollapse(${slip.id})">${isCollapsed ? "Expand" : "Minimize"}</button>
-                <button class="small ${st.settled ? "success" : "secondary"}" onclick="openSettleSlip(${slip.id})">Save</button>
-                <button class="small danger" onclick="deleteSlip(${sIdx})">✕</button>
+          <div class="slip-pair-row ${isCollapsed ? "collapsed" : ""}">
+            <!-- LEFT: BETSLIP -->
+            <div class="slip ${st.state === "won" ? "slip-won" : st.state === "lost" ? "slip-lost" : ""}">
+              <div class="slip-top">
+                <div><div class="slip-title">${esc(slip.name)} <span style="color:var(--accent); font-size:0.82rem;">(${esc(slip.odds)})</span></div><div class="slip-meta">$${Number(slip.wager).toFixed(2)} wager • <strong>${st.label}</strong></div></div>
+                <div class="slip-actions">
+                  <button class="small secondary" onclick="toggleSlipCollapse(${slip.id})">${isCollapsed ? "Expand" : "Minimize"}</button>
+                  <button class="small ${st.settled ? "success" : "secondary"}" onclick="openSettleSlip(${slip.id})">Save</button>
+                  <button class="small danger" onclick="deleteSlip(${sIdx})">✕</button>
+                </div>
               </div>
+              ${isSettling ? `<div class="settle-box"><span>Result:</span><select id="settleOutcome_${slip.id}"><option value="won" ${st.state === "won" ? "selected" : ""}>Won</option><option value="lost" ${st.state === "lost" ? "selected" : ""}>Lost</option><option value="push" ${st.state === "push" ? "selected" : ""}>Push / Void</option></select><span>Return ($):</span><input id="settleReturn_${slip.id}" type="number" step="0.01" value="${defRet}" style="width:90px;" /><button class="small success" onclick="confirmSettleSlip(${sIdx})">Confirm</button><button class="small secondary" onclick="settlingSlipId = null; renderBetslips();">Cancel</button></div>` : ""}
+              <div class="slip-legs-wrap">${evals.map(({ leg, res }) => {
+                const g = scoreboardGames[leg.gameKey];
+                return `
+                  <div class="leg">
+                    <div class="leg-top"><div><div class="leg-desc">${esc(leg.description)}</div><div class="leg-game">${g ? `${esc(g.away.abbr)} @ ${esc(g.home.abbr)}` : esc(leg.gameKey)}</div></div><span class="status-pill ${res.css}">${res.label}</span></div>
+                    <div class="progress-wrap"><div class="progress-bar ${res.css === "st-hit" ? "hit" : res.css === "st-miss" ? "miss" : res.css === "st-push" ? "push" : ""}" style="width:${res.pct}%"></div></div>
+                    <div class="leg-stat-line"><span>${esc(res.detail)}</span>${res.pace ? `<span class="pace-tag">${esc(res.pace)}</span>` : `<span>${res.pct}%</span>`}</div>
+                  </div>`;
+              }).join("")}</div>
             </div>
-            ${isSettling ? `<div class="settle-box"><span>Result:</span><select id="settleOutcome_${slip.id}"><option value="won" ${st.state === "won" ? "selected" : ""}>Won</option><option value="lost" ${st.state === "lost" ? "selected" : ""}>Lost</option><option value="push" ${st.state === "push" ? "selected" : ""}>Push / Void</option></select><span>Return ($):</span><input id="settleReturn_${slip.id}" type="number" step="0.01" value="${defRet}" style="width:90px;" /><button class="small success" onclick="confirmSettleSlip(${sIdx})">Confirm</button><button class="small secondary" onclick="settlingSlipId = null; renderBetslips();">Cancel</button></div>` : ""}
-            <div class="slip-legs-wrap">${evals.map(({ leg, res }) => {
-              const g = scoreboardGames[leg.gameKey];
-              return `
-                <div class="leg">
-                  <div class="leg-top"><div><div class="leg-desc">${esc(leg.description)}</div><div class="leg-game">${g ? `${esc(g.away.abbr)} @ ${esc(g.home.abbr)}` : esc(leg.gameKey)}</div></div><span class="status-pill ${res.css}">${res.label}</span></div>
-                  <div class="progress-wrap"><div class="progress-bar ${res.css === "st-hit" ? "hit" : res.css === "st-miss" ? "miss" : res.css === "st-push" ? "push" : ""}" style="width:${res.pct}%"></div></div>
-                  <div class="leg-stat-line"><span>${esc(res.detail)}</span>${res.pace ? `<span class="pace-tag">${esc(res.pace)}</span>` : `<span>${res.pct}%</span>`}</div>
-                </div>`;
-            }).join("")}</div>
+
+            <!-- RIGHT: GAMES FOR THIS SLIP ONLY -->
+            <div class="paired-games-col">
+              <div class="paired-col-label">Live Games for "${esc(slip.name)}" (${orderedGameKeys.length})</div>
+              ${orderedGameKeys.map(gk => renderPairedGameCard(gk, byGame[gk])).join("")}
+            </div>
           </div>`;
       }).join("");
+
       sweatStrip.style.display = "flex";
       document.getElementById("swSlips").innerText = String(betslips.length);
       document.getElementById("swRisk").innerText = `$${totalRisk.toFixed(2)}`;
@@ -1407,7 +1447,7 @@
       document.getElementById("swLegs").innerText = `${cashedLegs}/${totalLegs}`;
       collapseBtn.style.display = betslips.length > 1 ? "inline-block" : "none";
       archiveBtn.style.display = settledCount > 0 ? "inline-block" : "none";
-      container.innerHTML = `<div class="slips-grid">${slipsHtml}</div>`;
+      container.innerHTML = `<div class="paired-slips-stack">${rowsHtml}</div>`;
     }
 
     function toggleSlipCollapse(id) { collapsedSlips[id] = !collapsedSlips[id]; renderBetslips(); }
@@ -1419,7 +1459,7 @@
     }
     function deleteSlip(idx) {
       betslips.splice(idx, 1); localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
-      renderBetslips(); renderActiveGames();
+      renderScoreboard(currentLeagueGames); renderBetslips();
     }
 
     // HISTORY & P&L
@@ -1432,7 +1472,7 @@
       betslips.splice(sIdx, 1); settlingSlipId = null;
       localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
       localStorage.setItem("liveslip_history_v1", JSON.stringify(slipHistory));
-      renderBetslips(); renderActiveGames();
+      renderScoreboard(currentLeagueGames); renderBetslips();
     }
     function archiveAllSettled() {
       const remaining = [];
@@ -1446,7 +1486,7 @@
       betslips = remaining;
       localStorage.setItem("tracked_betslips_v1", JSON.stringify(betslips));
       localStorage.setItem("liveslip_history_v1", JSON.stringify(slipHistory));
-      renderBetslips(); renderActiveGames();
+      renderScoreboard(currentLeagueGames); renderBetslips();
     }
     function renderHistory() {
       const container = document.getElementById("historyContainer");
@@ -1516,16 +1556,15 @@
       try {
         if (forceScoreboard || betslips.length === 0 || Date.now() - lastScoreboardFetchAt >= 30000) {
           const leagues = [...new Set([currentLeague, ...favTeams.map(f => f.league)])];
-          const results = await Promise.all(leagues.map(lg => fetchLeagueScoreboard(lg)));
+          const results = await Promise.all([...leagues.map(lg => fetchLeagueScoreboard(lg)), ensureYesterdayFinals(currentLeague, false)]);
           currentLeagueGames = results[leagues.indexOf(currentLeague)] || [];
           lastScoreboardFetchAt = Date.now();
-          if (yesterdayOpen) await loadAndRenderYesterdayGames(currentLeague, forceScoreboard);
         }
         const favKeys = getFavoriteGamesOnScoreboard().filter(g => g.state === "in" || (g.state === "post" && !gameSummaries[g.key]?.players)).map(g => g.key);
         const slipKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))].filter(key => { const g = gameSummaries[key] || scoreboardGames[key]; return !g || g.state !== "post"; });
         const allKeys = [...new Set([...slipKeys, ...favKeys])];
         await Promise.all([...allKeys.map(key => { const [lg, id] = key.split(":"); return fetchGameSummary(lg, id); }), favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve()]);
-        renderScoreboard(currentLeagueGames); renderFavoriteMonitor(); renderActiveGames(); renderBetslips();
+        renderScoreboard(currentLeagueGames); renderFavoriteMonitor(); renderBetslips();
         if (currentView === "pnl") renderPnL();
         document.getElementById("lastUpdated").innerText = `Updated: ${new Date().toLocaleTimeString()}`;
       } finally { isRefreshing = false; }
@@ -1533,7 +1572,7 @@
     function switchLeague(league) {
       currentLeague = league;
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.league === league));
-      updateYesterdayLabel(); refreshAllTrackedData(true);
+      refreshAllTrackedData(true);
     }
     function triggerRefresh(forceScoreboard = false) { nextRefreshAt = Date.now() + refreshIntervalMs; refreshAllTrackedData(forceScoreboard); }
     function manualRefresh() { triggerRefresh(true); }
