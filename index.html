@@ -56,7 +56,6 @@
     }
     input:focus, select:focus { border-color: var(--accent); }
 
-    /* NAV & SWEAT STRIP */
     .top-bar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .main-nav { display: flex; gap: 5px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 11px; }
     .nav-btn { background: transparent; color: var(--muted); border: none; padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
@@ -67,7 +66,6 @@
     .sweat-chip span { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .sweat-chip strong { font-size: 0.9rem; font-weight: 800; }
 
-    /* MOBILE QUICK-JUMP BAR */
     .mobile-jump-bar {
       display: none; position: sticky; top: 8px; z-index: 40;
       background: rgba(14,21,37,0.95); backdrop-filter: blur(10px); border: 1px solid var(--border-hi);
@@ -83,13 +81,11 @@
     .card.compact-empty .card-header { margin-bottom: 0; }
     .card-header h2 { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
-    /* FOCUS MODE */
     body.focus-mode #section-upload,
     body.focus-mode #section-scoreboard,
     body.focus-mode #section-favs,
     body.focus-mode .mobile-jump-bar { display: none !important; }
 
-    /* SLIM TOP UPLOAD STRIP */
     .upload-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .dropzone-slim {
       flex: 1; min-width: 240px; border: 1.5px dashed var(--border-hi); background: var(--surface-2);
@@ -111,7 +107,6 @@
     .pending-leg-row-grid { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr auto; gap: 6px; align-items: center; }
     @media (max-width: 680px) { .pending-meta, .pending-leg-row-grid { grid-template-columns: 1fr 1fr; } .pending-meta { grid-template-columns: 1fr; } }
 
-    /* PAIRED BETSLIPS & CROSS-TRACK */
     .paired-slips-stack { display: flex; flex-direction: column; gap: 14px; }
     .slip-pair-row {
       display: grid; grid-template-columns: 1fr 1.12fr; gap: 12px; align-items: start;
@@ -123,7 +118,7 @@
     .paired-games-col { display: flex; flex-direction: column; gap: 10px; }
     .paired-col-label { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin-top: 10px; }
+    .spotlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; margin-top: 10px; }
     @media (max-width: 480px) { .spotlight-grid { grid-template-columns: 1fr; } }
     .spotlight-game { background: linear-gradient(145deg, #131d34, #0d1322); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
     .spotlight-game.fav-highlight { border-color: rgba(245,158,11,0.45); }
@@ -147,21 +142,20 @@
     .bet-highlight-row.bh-miss { border-left-color: var(--red); background: rgba(239,68,68,0.08); }
     .bet-highlight-row.bh-trail { border-left-color: var(--amber); background: rgba(245,158,11,0.07); }
 
-    /* FAVORITE TEAM EXPANDED LEADERS */
+    /* FAVORITE TEAM SEASON TOTALS */
     .fav-picker-box { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-top: 9px; gap: 8px; flex-wrap: wrap; align-items: center; }
     .fav-picker-box.open { display: flex; }
     .fav-chips-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .fav-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid rgba(245,158,11,0.38); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #fbbf24; }
     .fav-chip button { background: transparent; color: var(--muted); border: none; padding: 0 2px; font-size: 0.8rem; }
     .fav-chip button:hover { color: #fca5a5; }
-    .fav-offday-line { font-size: 0.76rem; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .fav-next-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; color: var(--text); }
-    .leaders-grid { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .leaders-grid { grid-template-columns: 1fr; } }
-    .leaders-col-title { font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+    .fav-season-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .leaders-col-title { font-size: 0.7rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .fav-leaders-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    @media (max-width: 520px) { .fav-leaders-list { grid-template-columns: 1fr; } }
     .leader-item {
       background: rgba(7,11,20,0.58); border: 1px solid rgba(36,50,79,0.65); border-radius: 7px;
-      padding: 4px 7px; margin-bottom: 4px; font-size: 0.72rem; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; font-size: 0.73rem; display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
     .leader-cat { color: var(--muted); font-weight: 700; white-space: nowrap; }
     .leader-val { color: var(--text); font-weight: 700; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -372,7 +366,6 @@
         </div>
         <div id="favBodyPanel" style="display:none;">
           <div id="favSavedChips" class="fav-chips-row"></div>
-          <div id="favOffDayRow" class="fav-offday-line" style="display:none;"></div>
           <div id="favGamesContainer"></div>
         </div>
       </div>
@@ -408,6 +401,11 @@
 
   <script>
     const SHARED_AI_PROXY_URL = "https://betslip-ai.aydinpatel.workers.dev";
+    const SPORT_PATHS = {
+      nba: "basketball/nba",
+      nfl: "football/nfl",
+      cfb: "football/college-football"
+    };
     const ESPN_ENDPOINTS = {
       nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
       nfl: "https://site.api.espn.com/apis/site/v2/sports/football/nfl",
@@ -477,6 +475,10 @@
     let currentView = "tracker", currentLeague = "nba", scoreboardTab = "upcoming", currentLeagueGames = [];
     let scoreboardGames = {}, gameSummaries = {}, leagueFetchTimes = {};
     let yesterdayCache = {}, leagueTeamsCache = {}, upcomingScanCache = {};
+    let favSeasonStatsCache = {}; // { "nba:2": { ts, postGameId, leaders: [{label, val}] } }
+    let byAthleteCache = {}; // { nba: { ts, athletes: [] } }
+    let prevFavGameStates = {};
+
     let betslips = JSON.parse(localStorage.getItem("tracked_betslips_v1") || "[]");
     let slipHistory = JSON.parse(localStorage.getItem("liveslip_history_v1") || "[]");
     let favTeams = JSON.parse(localStorage.getItem("liveslip_fav_teams_v1") || "[]");
@@ -546,7 +548,7 @@
       return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    // SOUND & ALERTS
+    // KA-CHING SOUND & ALERTS
     function updateAlertBtn() {
       const btn = document.getElementById("alertToggleBtn");
       btn.innerText = soundAlertsEnabled ? "Alerts: ON" : "Alerts: OFF";
@@ -557,30 +559,60 @@
       localStorage.setItem("liveslip_alerts", soundAlertsEnabled ? "1" : "0");
       updateAlertBtn();
       if (soundAlertsEnabled && "Notification" in window && Notification.permission === "default") Notification.requestPermission();
-      if (soundAlertsEnabled) playCashChime();
+      if (soundAlertsEnabled) playKaChingSound();
     }
-    function playCashChime() {
+    function playKaChingSound() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)(), now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = "sine"; osc.frequency.setValueAtTime(freq, now + i * 0.08);
-          gain.gain.setValueAtTime(0.08, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.26);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // "Ka-" mechanical cash drawer click + short latch
+        const bufSize = Math.floor(ctx.sampleRate * 0.045);
+        const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1800, now);
+        filter.Q.setValueAtTime(2.5, now);
+        const clickGain = ctx.createGain();
+        clickGain.gain.setValueAtTime(0.28, now);
+        clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        noise.connect(filter); filter.connect(clickGain); clickGain.connect(ctx.destination);
+        noise.start(now);
+
+        // "-CHING!" shimmering metallic register bell harmonics
+        const bellStart = now + 0.085;
+        [
+          { freq: 1174.66, dur: 0.42, vol: 0.14 },
+          { freq: 1567.98, dur: 0.52, vol: 0.16 },
+          { freq: 2349.32, dur: 0.62, vol: 0.12 },
+          { freq: 3135.96, dur: 0.55, vol: 0.08 }
+        ].forEach(p => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(p.freq, bellStart);
+          g.gain.setValueAtTime(0.001, bellStart);
+          g.gain.linearRampToValueAtTime(p.vol, bellStart + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0008, bellStart + p.dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(bellStart); osc.stop(bellStart + p.dur + 0.02);
         });
       } catch (_) {}
     }
     function notifyUser(title, body) {
       if (!soundAlertsEnabled) return;
-      playCashChime();
+      playKaChingSound();
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body }); } catch (_) {}
       }
     }
 
-    // SCREENSHOT UPLOAD (DROP ANYWHERE) & OCR
+    // SCREENSHOT UPLOAD & OCR
     const dropZone = document.getElementById("dropZone");
     document.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
     document.addEventListener("dragleave", e => { if (!e.relatedTarget) dropZone.classList.remove("dragover"); });
@@ -947,14 +979,14 @@
         const parsed = {
           key: `${league}:${ev.id}`, league, id: ev.id, date: ev.date || "", dateLabel: formatShortDate(ev.date),
           state: st.state || "pre", statusText: st.shortDetail || st.description || "Scheduled",
-          away: { id: String(awayComp.team.id || ""), abbr: awayComp.team.abbreviation, name: awayComp.team.shortDisplayName || awayComp.team.displayName, fullName: awayComp.team.displayName, record: extractRecord(awayComp), linescores: extractLinescores(awayComp), score: parseInt(awayComp.score || "0", 10) },
-          home: { id: String(homeComp.team.id || ""), abbr: homeComp.team.abbreviation, name: homeComp.team.shortDisplayName || homeComp.team.displayName, fullName: homeComp.team.displayName, record: extractRecord(homeComp), linescores: extractLinescores(homeComp), score: parseInt(homeComp.score || "0", 10) }
+          away: { id: String(awayComp.team.id || ""), abbr: awayComp.team.abbreviation, name: awayComp.team.shortDisplayName || awayComp.team.displayName, fullName: awayComp.team.displayName, record: extractRecord(awayComp), linescores: extractLinescores(awayComp), leaders: awayComp.leaders || [], score: parseInt(awayComp.score || "0", 10) },
+          home: { id: String(homeComp.team.id || ""), abbr: homeComp.team.abbreviation, name: homeComp.team.shortDisplayName || homeComp.team.displayName, fullName: homeComp.team.displayName, record: extractRecord(homeComp), linescores: extractLinescores(homeComp), leaders: homeComp.leaders || [], score: parseInt(homeComp.score || "0", 10) }
         };
         const prev = scoreboardGames[parsed.key] || {};
         scoreboardGames[parsed.key] = {
           ...prev, ...parsed,
-          away: { ...(prev.away || {}), ...parsed.away, record: parsed.away.record || prev.away?.record || "", linescores: parsed.away.linescores.length ? parsed.away.linescores : (prev.away?.linescores || []) },
-          home: { ...(prev.home || {}), ...parsed.home, record: parsed.home.record || prev.home?.record || "", linescores: parsed.home.linescores.length ? parsed.home.linescores : (prev.home?.linescores || []) }
+          away: { ...(prev.away || {}), ...parsed.away, record: parsed.away.record || prev.away?.record || "", linescores: parsed.away.linescores.length ? parsed.away.linescores : (prev.away?.linescores || []), leaders: parsed.away.leaders.length ? parsed.away.leaders : (prev.away?.leaders || []) },
+          home: { ...(prev.home || {}), ...parsed.home, record: parsed.home.record || prev.home?.record || "", linescores: parsed.home.linescores.length ? parsed.home.linescores : (prev.home?.linescores || []), leaders: parsed.home.leaders.length ? parsed.home.leaders : (prev.home?.leaders || []) }
         };
         return scoreboardGames[parsed.key];
       });
@@ -984,8 +1016,8 @@
         const data = await res.json();
         const baseGame = scoreboardGames[key] || {
           key, league, id: eventId, date: "", dateLabel: "", state: "pre", statusText: "Scheduled", lastPlay: "",
-          away: { id: "", abbr: "AWY", name: "Away", fullName: "Away", record: "", linescores: [], score: 0 },
-          home: { id: "", abbr: "HME", name: "Home", fullName: "Home", record: "", linescores: [], score: 0 }
+          away: { id: "", abbr: "AWY", name: "Away", fullName: "Away", record: "", linescores: [], leaders: [], score: 0 },
+          home: { id: "", abbr: "HME", name: "Home", fullName: "Home", record: "", linescores: [], leaders: [], score: 0 }
         };
         const comp = data.header?.competitions?.[0];
         if (comp) {
@@ -995,11 +1027,11 @@
           if (comp.date) { baseGame.date = comp.date; baseGame.dateLabel = formatShortDate(comp.date); }
           if (awayComp) {
             const ls = extractLinescores(awayComp);
-            baseGame.away = { id: String(awayComp.team?.id || baseGame.away.id || ""), abbr: awayComp.team?.abbreviation || baseGame.away.abbr, name: awayComp.team?.shortDisplayName || awayComp.team?.displayName || baseGame.away.name, fullName: awayComp.team?.displayName || baseGame.away.fullName, record: extractRecord(awayComp) || baseGame.away.record || "", linescores: ls.length ? ls : (baseGame.away.linescores || []), score: parseInt(awayComp.score || "0", 10) };
+            baseGame.away = { id: String(awayComp.team?.id || baseGame.away.id || ""), abbr: awayComp.team?.abbreviation || baseGame.away.abbr, name: awayComp.team?.shortDisplayName || awayComp.team?.displayName || baseGame.away.name, fullName: awayComp.team?.displayName || baseGame.away.fullName, record: extractRecord(awayComp) || baseGame.away.record || "", linescores: ls.length ? ls : (baseGame.away.linescores || []), leaders: baseGame.away.leaders || [], score: parseInt(awayComp.score || "0", 10) };
           }
           if (homeComp) {
             const ls = extractLinescores(homeComp);
-            baseGame.home = { id: String(homeComp.team?.id || baseGame.home.id || ""), abbr: homeComp.team?.abbreviation || baseGame.home.abbr, name: homeComp.team?.shortDisplayName || homeComp.team?.displayName || baseGame.home.name, fullName: homeComp.team?.displayName || baseGame.home.fullName, record: extractRecord(homeComp) || baseGame.home.record || "", linescores: ls.length ? ls : (baseGame.home.linescores || []), score: parseInt(homeComp.score || "0", 10) };
+            baseGame.home = { id: String(homeComp.team?.id || baseGame.home.id || ""), abbr: homeComp.team?.abbreviation || baseGame.home.abbr, name: homeComp.team?.shortDisplayName || homeComp.team?.displayName || baseGame.home.name, fullName: homeComp.team?.displayName || baseGame.home.fullName, record: extractRecord(homeComp) || baseGame.home.record || "", linescores: ls.length ? ls : (baseGame.home.linescores || []), leaders: baseGame.home.leaders || [], score: parseInt(homeComp.score || "0", 10) };
           }
         }
         let lastPlay = "";
@@ -1144,7 +1176,7 @@
       }).join("");
     }
 
-    // SHRUNK / EXPANDABLE FULL FAVORITE TEAM MONITOR WITH MAJOR STAT LEADERS
+    // FAVORITE TEAM SEASON TOTALS (FAVORITE TEAM ONLY, HIDDEN WHILE LIVE)
     function collectStandingsEntries(node, map) {
       if (!node || typeof node !== "object") return;
       (node.standings?.entries || []).forEach(entry => {
@@ -1222,11 +1254,219 @@
           if (g.state !== "post" || ageHours < 18) { seen.add(g.key); matches.push(g); }
         }
       });
-      return matches.sort((a, b) => {
-        const ord = { in: 0, pre: 1, post: 2 };
-        return (ord[a.state] ?? 1) - (ord[b.state] ?? 1);
+      return matches;
+    }
+
+    function resolveNumericTeamId(fav) {
+      if (/^\d+$/.test(String(fav.id))) return fav.id;
+      const fromStandings = (leagueTeamsCache[fav.league]?.teams || []).find(t => t.abbr.toLowerCase() === fav.abbr.toLowerCase() && /^\d+$/.test(String(t.id)));
+      if (fromStandings) return fromStandings.id;
+      const fromGames = Object.values(scoreboardGames).find(g => g.league === fav.league && (g.away.abbr.toLowerCase() === fav.abbr.toLowerCase() || g.home.abbr.toLowerCase() === fav.abbr.toLowerCase()));
+      if (fromGames) return fromGames.away.abbr.toLowerCase() === fav.abbr.toLowerCase() ? fromGames.away.id : fromGames.home.id;
+      return fav.id || fav.abbr;
+    }
+
+    function extractLeadersFromTeamStatsJson(data, league) {
+      const playerTotals = {};
+      const ensureP = (name) => {
+        if (!playerTotals[name]) playerTotals[name] = { name, PTS:0, REB:0, AST:0, STL:0, BLK:0, PASS_YDS:0, PASS_TD:0, RUSH_YDS:0, RUSH_TD:0, REC_YDS:0, REC_TD:0, TACKLES_TOT:0 };
+        return playerTotals[name];
+      };
+
+      // Format A: results -> categories -> leaders/athletes
+      const results = Array.isArray(data.results) ? data.results : (data.results?.categories ? data.results.categories : []);
+      results.forEach(cat => {
+        const cName = String(cat.name || cat.displayName || "").toLowerCase();
+        const labels = cat.labels || [], names = cat.names || [];
+        (cat.athletes || cat.leaders || []).forEach(row => {
+          const nm = row.athlete?.displayName || row.athlete?.shortName || row.displayName;
+          if (!nm) return;
+          const p = ensureP(nm);
+          const vals = row.totals || row.stats || row.values || [];
+          const gpIdx = names.indexOf("gamesPlayed");
+          const gp = gpIdx !== -1 ? (parseFloat(vals[gpIdx]) || 0) : 0;
+          const count = Math.max(labels.length, names.length, vals.length);
+          for (let i = 0; i < count; i++) {
+            const val = parseFloat(String(vals[i] ?? "").replace(/,/g, "")) || 0;
+            const nKey = String(names[i] || "").toLowerCase();
+            const lKey = String(labels[i] || "").toUpperCase();
+            if (league === "nba") {
+              if (nKey === "points" || lKey === "PTS") p.PTS = Math.max(p.PTS, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
+              else if (nKey === "avgpoints" && gp && !p.PTS) p.PTS = Math.round(val * gp);
+              else if (nKey === "rebounds" || nKey === "totalrebounds" || lKey === "REB") p.REB = Math.max(p.REB, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
+              else if (nKey === "avgrebounds" && gp && !p.REB) p.REB = Math.round(val * gp);
+              else if (nKey === "assists" || lKey === "AST") p.AST = Math.max(p.AST, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
+              else if (nKey === "avgassists" && gp && !p.AST) p.AST = Math.round(val * gp);
+              else if (nKey === "steals" || lKey === "STL") p.STL = Math.max(p.STL, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
+              else if (nKey === "avgsteals" && gp && !p.STL) p.STL = Math.round(val * gp);
+              else if (nKey === "blocks" || lKey === "BLK") p.BLK = Math.max(p.BLK, nKey.startsWith("avg") && gp ? Math.round(val * gp) : val);
+              else if (nKey === "avgblocks" && gp && !p.BLK) p.BLK = Math.round(val * gp);
+            } else {
+              if (cName.includes("passing")) {
+                if (nKey.includes("passingyards") || lKey === "YDS") p.PASS_YDS = Math.max(p.PASS_YDS, val);
+                if (nKey.includes("passingtouchdowns") || lKey === "TD") p.PASS_TD = Math.max(p.PASS_TD, val);
+              } else if (cName.includes("rushing")) {
+                if (nKey.includes("rushingyards") || lKey === "YDS") p.RUSH_YDS = Math.max(p.RUSH_YDS, val);
+                if (nKey.includes("rushingtouchdowns") || lKey === "TD") p.RUSH_TD = Math.max(p.RUSH_TD, val);
+              } else if (cName.includes("receiving")) {
+                if (nKey.includes("receivingyards") || lKey === "YDS") p.REC_YDS = Math.max(p.REC_YDS, val);
+                if (nKey.includes("receivingtouchdowns") || lKey === "TD") p.REC_TD = Math.max(p.REC_TD, val);
+              } else if (cName.includes("defens")) {
+                if (nKey.includes("totaltackles") || lKey === "TOT") p.TACKLES_TOT = Math.max(p.TACKLES_TOT, val);
+              }
+            }
+          }
+        });
+      });
+
+      // Format B: byathlete / root categories + athletes array
+      const rootCats = Array.isArray(data.categories) ? data.categories : [];
+      if (rootCats.length && Array.isArray(data.athletes)) {
+        const catMeta = {};
+        rootCats.forEach(c => { catMeta[c.name] = { labels: c.labels || [], names: c.names || [] }; });
+        data.athletes.forEach(ath => {
+          const nm = ath.athlete?.displayName || ath.athlete?.shortName;
+          if (!nm) return;
+          const p = ensureP(nm);
+          (ath.categories || []).forEach(ac => {
+            const meta = catMeta[ac.name] || { labels: ac.labels || [], names: ac.names || [] };
+            const vals = ac.totals || ac.stats || [];
+            const gpIdx = meta.names.indexOf("gamesPlayed");
+            const gp = gpIdx !== -1 ? (parseFloat(vals[gpIdx]) || 0) : 0;
+            const cName = String(ac.name || "").toLowerCase();
+            vals.forEach((rawV, i) => {
+              const val = parseFloat(String(rawV ?? "").replace(/,/g, "")) || 0;
+              const nKey = String(meta.names[i] || "").toLowerCase();
+              const lKey = String(meta.labels[i] || "").toUpperCase();
+              if (league === "nba") {
+                if (nKey === "points" || lKey === "PTS") p.PTS = Math.max(p.PTS, val);
+                else if (nKey === "avgpoints" && gp && !p.PTS) p.PTS = Math.round(val * gp);
+                else if (nKey === "rebounds" || nKey === "totalrebounds" || lKey === "REB") p.REB = Math.max(p.REB, val);
+                else if (nKey === "avgrebounds" && gp && !p.REB) p.REB = Math.round(val * gp);
+                else if (nKey === "assists" || lKey === "AST") p.AST = Math.max(p.AST, val);
+                else if (nKey === "avgassists" && gp && !p.AST) p.AST = Math.round(val * gp);
+                else if (nKey === "steals" || lKey === "STL") p.STL = Math.max(p.STL, val);
+                else if (nKey === "avgsteals" && gp && !p.STL) p.STL = Math.round(val * gp);
+                else if (nKey === "blocks" || lKey === "BLK") p.BLK = Math.max(p.BLK, val);
+                else if (nKey === "avgblocks" && gp && !p.BLK) p.BLK = Math.round(val * gp);
+              } else {
+                if (cName.includes("pass")) {
+                  if (nKey.includes("yards") || lKey === "YDS") p.PASS_YDS = Math.max(p.PASS_YDS, val);
+                  if (nKey.includes("touchdown") || lKey === "TD") p.PASS_TD = Math.max(p.PASS_TD, val);
+                } else if (cName.includes("rush")) {
+                  if (nKey.includes("yards") || lKey === "YDS") p.RUSH_YDS = Math.max(p.RUSH_YDS, val);
+                  if (nKey.includes("touchdown") || lKey === "TD") p.RUSH_TD = Math.max(p.RUSH_TD, val);
+                } else if (cName.includes("receiv")) {
+                  if (nKey.includes("yards") || lKey === "YDS") p.REC_YDS = Math.max(p.REC_YDS, val);
+                  if (nKey.includes("touchdown") || lKey === "TD") p.REC_TD = Math.max(p.REC_TD, val);
+                } else if (cName.includes("defens")) {
+                  if (nKey.includes("totaltackles") || lKey === "TOT") p.TACKLES_TOT = Math.max(p.TACKLES_TOT, val);
+                }
+              }
+            });
+          });
+        });
+      }
+      return Object.values(playerTotals);
+    }
+
+    function pickTopLeader(players, field) {
+      let best = 0, names = [];
+      players.forEach(p => {
+        const v = p[field] || 0;
+        if (v > 0) {
+          if (v > best) { best = v; names = [p.name]; }
+          else if (v === best) names.push(p.name);
+        }
+      });
+      if (!best) return null;
+      const nm = names.length > 2 ? `${names[0]} +${names.length - 1}` : names.join(", ");
+      return `${nm} (${best.toLocaleString()})`;
+    }
+
+    function formatSeasonLeadersList(players, league, gameFallbackLeaders = []) {
+      const fields = league === "nba"
+        ? [["PTS","PTS"],["REB","REB"],["AST","AST"],["STL","STL"],["BLK","BLK"]]
+        : [["Pass Yds","PASS_YDS"],["Pass TD","PASS_TD"],["Rush Yds","RUSH_YDS"],["Rush TD","RUSH_TD"],["Rec Yds","REC_YDS"],["Rec TD","REC_TD"],["Tackles","TACKLES_TOT"]];
+
+      return fields.map(([label, field]) => {
+        let val = pickTopLeader(players, field);
+        if (!val && gameFallbackLeaders.length) {
+          const mapName = { PTS:"points", REB:"rebounds", AST:"assists", PASS_YDS:"passingYards", RUSH_YDS:"rushingYards", REC_YDS:"receivingYards" }[field];
+          const found = mapName && gameFallbackLeaders.find(l => l.name === mapName)?.leaders?.[0];
+          if (found) val = `${found.athlete?.shortName || found.athlete?.displayName || ""} (${found.displayValue})`;
+        }
+        return { label, val: val || "—" };
       });
     }
+
+    async function fetchFavoriteTeamSeasonTotals(fav, currentPostGameId = "") {
+      const cacheKey = `${fav.league}:${fav.abbr || fav.id}`;
+      const existing = favSeasonStatsCache[cacheKey];
+      const postChanged = currentPostGameId && existing?.postGameId !== currentPostGameId;
+      if (existing && !postChanged && (Date.now() - existing.ts < 300000)) return;
+
+      const teamId = resolveNumericTeamId(fav);
+      const sportPath = SPORT_PATHS[fav.league];
+      let players = [];
+
+      // 1. Try team athlete season statistics (site.web.api.espn.com allows browser CORS)
+      try {
+        const res = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/athletes/statistics`);
+        if (res.ok) players = extractLeadersFromTeamStatsJson(await res.json(), fav.league);
+      } catch (_) {}
+
+      // 2. Fallback to common v3 byathlete filtered for this team (NBA & NFL)
+      if (!players.length && fav.league === "nba") {
+        try {
+          if (!byAthleteCache.nba || (Date.now() - byAthleteCache.nba.ts > 300000)) {
+            const res = await fetch(`https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=600&sort=offensive.avgPoints:desc`);
+            if (res.ok) byAthleteCache.nba = { ts: Date.now(), data: await res.json() };
+          }
+          const d = byAthleteCache.nba?.data;
+          if (d?.athletes) {
+            const filtered = d.athletes.filter(a => String(a.athlete?.teamId) === String(teamId) || (a.athlete?.teamShortName || "").toLowerCase() === fav.abbr.toLowerCase());
+            players = extractLeadersFromTeamStatsJson({ categories: d.categories, athletes: filtered }, "nba");
+          }
+        } catch (_) {}
+      }
+
+      if (!players.length && (fav.league === "nfl" || fav.league === "cfb")) {
+        const cats = ["offense:passing", "offense:rushing", "offense:receiving", "defense:defensive"];
+        const mergedPlayers = {};
+        await Promise.all(cats.map(async cat => {
+          try {
+            const ck = `${fav.league}:${cat}`;
+            if (!byAthleteCache[ck] || (Date.now() - byAthleteCache[ck].ts > 300000)) {
+              const res = await fetch(`https://site.web.api.espn.com/apis/common/v3/sports/${sportPath}/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=500&category=${encodeURIComponent(cat)}`);
+              if (res.ok) byAthleteCache[ck] = { ts: Date.now(), data: await res.json() };
+            }
+            const d = byAthleteCache[ck]?.data;
+            if (d?.athletes) {
+              const filtered = d.athletes.filter(a => String(a.athlete?.teamId) === String(teamId) || (a.athlete?.teamShortName || "").toLowerCase() === fav.abbr.toLowerCase());
+              extractLeadersFromTeamStatsJson({ categories: d.categories, athletes: filtered }, fav.league).forEach(p => {
+                mergedPlayers[p.name] = mergedPlayers[p.name]
+                  ? Object.fromEntries(Object.entries(p).map(([k, v]) => [k, k === "name" ? v : Math.max(v, mergedPlayers[p.name][k] || 0)]))
+                  : p;
+              });
+            }
+          } catch (_) {}
+        }));
+        players = Object.values(mergedPlayers);
+      }
+
+      const todayGame = getFavoriteGamesOnScoreboard().find(g => g.league === fav.league && (teamMatchesFav(g.away, fav) || teamMatchesFav(g.home, fav)));
+      const fallbackLeaders = todayGame && todayGame.state === "pre"
+        ? (teamMatchesFav(todayGame.away, fav) ? todayGame.away.leaders : todayGame.home.leaders)
+        : [];
+
+      favSeasonStatsCache[cacheKey] = {
+        ts: Date.now(),
+        postGameId: currentPostGameId || existing?.postGameId || "",
+        leaders: formatSeasonLeadersList(players, fav.league, fallbackLeaders || [])
+      };
+    }
+
     async function refreshFavOffDaySchedule() {
       const todayFav = getFavoriteGamesOnScoreboard();
       const offLeagues = [...new Set(favTeams.filter(f => !todayFav.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))).map(f => f.league))];
@@ -1239,45 +1479,10 @@
       }));
     }
 
-    function getStatLeader(players, field) {
-      let bestVal = 0, leaders = [];
-      players.forEach(p => {
-        const val = p[field] || 0;
-        if (val > 0) {
-          if (val > bestVal) { bestVal = val; leaders = [p.name]; }
-          else if (val === bestVal) leaders.push(p.name);
-        }
-      });
-      if (!bestVal) return "—";
-      const nm = leaders.length > 2 ? `${leaders[0]} +${leaders.length - 1}` : leaders.join(", ");
-      return `${nm} (${bestVal})`;
-    }
-    function getTeamMajorLeaders(game, teamAbbr) {
-      const players = Object.values(game.players || {}).filter(p => p.team.toLowerCase() === teamAbbr.toLowerCase());
-      if (game.league === "nba") {
-        return [
-          { label: "PTS", val: getStatLeader(players, "PTS") },
-          { label: "REB", val: getStatLeader(players, "REB") },
-          { label: "AST", val: getStatLeader(players, "AST") },
-          { label: "STL", val: getStatLeader(players, "STL") },
-          { label: "BLK", val: getStatLeader(players, "BLK") }
-        ];
-      }
-      return [
-        { label: "Pass Yds", val: getStatLeader(players, "PASS_YDS") },
-        { label: "Pass TD", val: getStatLeader(players, "PASS_TD") },
-        { label: "Rush Yds", val: getStatLeader(players, "RUSH_YDS") },
-        { label: "Rush TD", val: getStatLeader(players, "RUSH_TD") },
-        { label: "Rec Yds", val: getStatLeader(players, "REC_YDS") },
-        { label: "Rec TD", val: getStatLeader(players, "REC_TD") },
-        { label: "Tackles", val: getStatLeader(players, "TACKLES_TOT") }
-      ];
-    }
-
     function renderFavoriteMonitor() {
       const card = document.getElementById("section-favs"), body = document.getElementById("favBodyPanel");
-      const chipsRow = document.getElementById("favSavedChips"), offDayRow = document.getElementById("favOffDayRow");
-      const container = document.getElementById("favGamesContainer"), pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
+      const chipsRow = document.getElementById("favSavedChips"), container = document.getElementById("favGamesContainer");
+      const pill = document.getElementById("favGamesCountPill"), toggleBtn = document.getElementById("toggleFavPanelBtn");
 
       if (!favTeams.length) {
         card.classList.add("compact-empty"); body.style.display = "none"; toggleBtn.style.display = "none";
@@ -1300,30 +1505,43 @@
         `<span class="fav-chip"><span>★ ${f.league.toUpperCase()}: ${esc(f.name || f.abbr)}</span><button title="Remove" onclick="removeFavoriteTeam(${idx})">✕</button></span>`
       ).join("");
 
-      const offDayPills = favTeams.map(f => {
-        if (favGames.some(g => g.league === f.league && (teamMatchesFav(g.away, f) || teamMatchesFav(g.home, f)))) return "";
-        const tmInfo = (leagueTeamsCache[f.league]?.teams || []).find(t => t.abbr.toLowerCase() === f.abbr.toLowerCase() || t.id === f.id);
-        const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
-        const upcoming = (upcomingScanCache[f.league]?.games || []).filter(ug => ug.state === "pre" && (teamMatchesFav(ug.away, f) || teamMatchesFav(ug.home, f)))
-          .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0];
-        return `<span class="fav-next-pill">${esc(upcoming ? `${f.abbr}${rec} • Next: ${upcoming.away.abbr} @ ${upcoming.home.abbr} (${upcoming.statusText})` : `${f.abbr}${rec} • Off today`)}</span>`;
-      }).filter(Boolean);
+      container.innerHTML = `<div class="spotlight-grid">` + favTeams.map(fav => {
+        const gRaw = favGames.find(gm => gm.league === fav.league && (teamMatchesFav(gm.away, fav) || teamMatchesFav(gm.home, fav)));
+        const g = gRaw ? (gameSummaries[gRaw.key] || gRaw) : null;
+        const seasonCache = favSeasonStatsCache[`${fav.league}:${fav.abbr || fav.id}`];
+        const leaders = seasonCache?.leaders || [];
 
-      if (offDayPills.length) { offDayRow.style.display = "flex"; offDayRow.innerHTML = offDayPills.join(""); }
-      else offDayRow.style.display = "none";
+        // If team is NOT playing today (Off Day) -> show favorite team info + next game + Season Totals
+        if (!g) {
+          const tmInfo = (leagueTeamsCache[fav.league]?.teams || []).find(t => t.abbr.toLowerCase() === fav.abbr.toLowerCase() || t.id === fav.id);
+          const rec = tmInfo?.record ? ` (${tmInfo.record})` : "";
+          const upcoming = (upcomingScanCache[fav.league]?.games || []).filter(ug => ug.state === "pre" && (teamMatchesFav(ug.away, fav) || teamMatchesFav(ug.home, fav)))
+            .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0];
 
-      if (!favGames.length) {
-        container.innerHTML = `<div class="empty" style="padding:12px;">None of your favorite teams play today.</div>`;
-        return;
-      }
+          return `
+            <div class="spotlight-game fav-highlight">
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted);">
+                <span>★ ${fav.league.toUpperCase()} • OFF TODAY</span>
+                <span class="sb-clock">${upcoming ? esc(upcoming.statusText) : "No Game Today"}</span>
+              </div>
+              <div style="margin:10px 0 4px;">
+                <div style="font-size:1.08rem; font-weight:800; color:#fbbf24;">${esc(fav.name || fav.abbr)}${esc(rec)}</div>
+                <div style="font-size:0.76rem; color:var(--muted);">${upcoming ? `Next: ${esc(upcoming.away.abbr)} @ ${esc(upcoming.home.abbr)}` : "No upcoming game in next 3 days"}</div>
+              </div>
+              <div class="fav-season-box">
+                <div class="leaders-col-title">${esc(fav.abbr)} Season Totals</div>
+                ${leaders.length ? `<div class="fav-leaders-list">${leaders.map(ld => `<div class="leader-item"><span class="leader-cat">${esc(ld.label)}</span><span class="leader-val">${esc(ld.val)}</span></div>`).join("")}</div>` : `<div style="font-size:0.74rem; color:var(--muted);">Loading season totals...</div>`}
+              </div>
+            </div>`;
+        }
 
-      container.innerHTML = `<div class="spotlight-grid">` + favGames.map(rawG => {
-        const g = gameSummaries[rawG.key] || rawG, isLive = g.state === "in";
-        const aFav = isTeamFav(g.league, g.away), hFav = isTeamFav(g.league, g.home);
+        const isLive = g.state === "in";
+        const aFav = teamMatchesFav(g.away, fav), hFav = teamMatchesFav(g.home, fav);
         const awaySub = isLive ? esc(g.away.name) : `${esc(g.away.name)}${g.away.record ? ` (${esc(g.away.record)})` : ""}`;
         const homeSub = isLive ? esc(g.home.name) : `${esc(g.home.name)}${g.home.record ? ` (${esc(g.home.record)})` : ""}`;
-        const awayLeaders = g.state !== "pre" ? getTeamMajorLeaders(g, g.away.abbr) : [];
-        const homeLeaders = g.state !== "pre" ? getTeamMajorLeaders(g, g.home.abbr) : [];
+
+        // Show Season Totals ONLY for the favorite team, and ONLY when NOT live (pre or post)
+        const showSeasonTotals = g.state !== "in";
 
         return `
           <div class="spotlight-game fav-highlight">
@@ -1338,18 +1556,12 @@
             </div>
             ${renderLinescoreHtml(g)}
             ${(isLive && g.lastPlay) ? `<div class="last-play-line"><strong>Last:</strong> ${esc(g.lastPlay)}</div>` : ""}
-            ${g.state !== "pre" ? `
-              <div class="leaders-grid">
-                <div>
-                  <div class="leaders-col-title">${esc(g.away.abbr)} Leaders</div>
-                  ${awayLeaders.map(ld => `<div class="leader-item"><span class="leader-cat">${esc(ld.label)}</span><span class="leader-val">${esc(ld.val)}</span></div>`).join("")}
-                </div>
-                <div>
-                  <div class="leaders-col-title">${esc(g.home.abbr)} Leaders</div>
-                  ${homeLeaders.map(ld => `<div class="leader-item"><span class="leader-cat">${esc(ld.label)}</span><span class="leader-val">${esc(ld.val)}</span></div>`).join("")}
-                </div>
+            ${showSeasonTotals ? `
+              <div class="fav-season-box">
+                <div class="leaders-col-title">${esc(fav.abbr)} Season Totals${g.state === "post" ? " (Updated)" : ""}</div>
+                ${leaders.length ? `<div class="fav-leaders-list">${leaders.map(ld => `<div class="leader-item"><span class="leader-cat">${esc(ld.label)}</span><span class="leader-val">${esc(ld.val)}</span></div>`).join("")}</div>` : `<div style="font-size:0.74rem; color:var(--muted);">Loading season totals...</div>`}
               </div>
-            ` : `<div style="font-size:0.74rem; color:var(--muted); text-align:center; margin-top:8px;">Stat leaders populate once game starts.</div>`}
+            ` : `<div style="font-size:0.72rem; color:var(--muted); text-align:center; margin-top:8px;">Season totals return once game finishes.</div>`}
           </div>`;
       }).join("") + `</div>`;
     }
@@ -1746,17 +1958,37 @@
           currentLeagueGames = results[leagues.indexOf(currentLeague)] || [];
           lastScoreboardFetchAt = Date.now();
         }
-        const favKeys = !favCollapsed
-          ? getFavoriteGamesOnScoreboard().filter(g => g.state === "in" || (g.state === "post" && !gameSummaries[g.key]?.players)).map(g => g.key)
-          : [];
+        const favGames = getFavoriteGamesOnScoreboard();
+        const favLiveKeys = !favCollapsed ? favGames.filter(g => g.state === "in").map(g => g.key) : [];
         const slipKeys = [...new Set(betslips.flatMap(s => s.legs.map(l => l.gameKey)).filter(Boolean))].filter(key => {
           const g = gameSummaries[key] || scoreboardGames[key];
           return !g || g.state !== "post";
         });
-        const allKeys = [...new Set([...slipKeys, ...favKeys])];
+        const allSummaryKeys = [...new Set([...slipKeys, ...favLiveKeys])];
+
+        // Fetch season totals ONLY for non-live favorite teams when expanded, and refresh if a game just finalized
+        const seasonPromises = !favCollapsed ? favTeams.map(fav => {
+          const fg = favGames.find(gm => gm.league === fav.league && (teamMatchesFav(gm.away, fav) || teamMatchesFav(gm.home, fav)));
+          if (fg && fg.state === "in") {
+            prevFavGameStates[fg.key] = "in";
+            return Promise.resolve();
+          }
+          let postGameId = "";
+          if (fg && fg.state === "post") {
+            postGameId = fg.id;
+            if (prevFavGameStates[fg.key] === "in") {
+              delete byAthleteCache[fav.league];
+              Object.keys(byAthleteCache).forEach(k => { if (k.startsWith(fav.league + ":")) delete byAthleteCache[k]; });
+            }
+            prevFavGameStates[fg.key] = "post";
+          }
+          return fetchFavoriteTeamSeasonTotals(fav, postGameId);
+        }) : [];
+
         await Promise.all([
-          ...allKeys.map(key => { const [lg, id] = key.split(":"); return fetchGameSummary(lg, id); }),
-          favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve()
+          ...allSummaryKeys.map(key => { const [lg, id] = key.split(":"); return fetchGameSummary(lg, id); }),
+          favTeams.length ? refreshFavOffDaySchedule() : Promise.resolve(),
+          ...seasonPromises
         ]);
         renderScoreboard(currentLeagueGames); renderFavoriteMonitor(); renderBetslips();
         if (currentView === "pnl") renderPnL();
@@ -1789,9 +2021,3 @@
   </script>
 </body>
 </html>
-```
-
-Good luck with tonight's slate! Let me know how it performs after the games.
-pixelcade.org
-github.com (MIT)
-github.com (MIT)
